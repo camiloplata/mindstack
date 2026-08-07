@@ -352,19 +352,24 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 <script>
 var GATE_KEY='ms_gate_v1';
 var GATE_PASS='19820619';
+var GATE_TTL=60*60*1000;
 function checkGate(){
   var val=document.getElementById('gateInput').value.trim();
   if(val===GATE_PASS){
-    localStorage.setItem(GATE_KEY,'1');
+    localStorage.setItem(GATE_KEY,Date.now().toString());
     document.getElementById('gate').style.display='none';
   } else {
     document.getElementById('gateError').style.display='block';
   }
 }
+function isGateOpen(){
+  var ts=parseInt(localStorage.getItem(GATE_KEY)||'0');
+  return ts&&(Date.now()-ts)<GATE_TTL;
+}
 document.addEventListener('DOMContentLoaded',function(){
   var inp=document.getElementById('gateInput');
   if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter')checkGate();});
-  if(localStorage.getItem(GATE_KEY)==='1')document.getElementById('gate').style.display='none';
+  if(isGateOpen())document.getElementById('gate').style.display='none';
 });
 </script>
 <header>
