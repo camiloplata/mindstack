@@ -220,7 +220,7 @@ audio{display:none;}
   .sup-modal{width:760px;padding:2rem;}
   .sup-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem;}
   .sup-cols>div:last-child>.sup-l:first-child{margin-top:0;}
-  .sup-pc{display:flex;}
+  .sup-pc.has{display:flex;}
   .sup-modal.done{width:430px;}
 }
 #supOverlay button:focus-visible,.sup-top:focus-visible,.sup-pill:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
@@ -575,7 +575,7 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
         <div class="sup-p"></div>
         <div class="sup-l">1. Elige cuánto</div>
         <div class="sup-amts" id="supAmts"></div>
-        <div class="sup-pc"><img src="apoyo-qr.svg" alt="Código QR que abre esta ventana en el celular"><div><b style="color:var(--text);font-weight:500;">Sigue desde el celular.</b><br>Escanea con la cámara, no con la app del banco, y copia la llave allá.</div></div>
+        <div class="sup-pc" id="supQr"><img alt="Código QR de Bre-B para pagar"><div><b style="color:var(--text);font-weight:500;">O escanea para pagar.</b><br>Abre la app de tu banco, elige pagar con QR y apunta aquí.</div></div>
       </div>
       <div>
         <div class="sup-l">2. Copia mi llave Bre-B</div>
@@ -1821,8 +1821,10 @@ document.addEventListener('click',function(e){
   if(e.target===document.getElementById('platziOverlay'))closePlatziModal();
 });
 
-/* Apoyo por Bre-B. Para apagarlo, dejar la llave vacía. */
-var APOYO={llave:'@JPR982',nombre:'Jose Camilo Plata',valor:5000,banco:0,abierto:false};
+/* Apoyo por Bre-B. Para apagarlo, dejar la llave vacía. qr: imagen del QR oficial que da el banco.
+   La ventana se abre sola tras "minutos" de uso y no vuelve antes de "dias" ("gracias" días si marcó Ya lo envié). dias:0 la apaga. */
+var APOYO_AUTO={minutos:3,dias:7,gracias:90};
+var APOYO={llave:'@JPR982',qr:'',nombre:'Jose Camilo Plata',valor:5000,banco:0,abierto:false};
 var SUP_AMT=[[5000,'Un tinto'],[10000,'Tinto con pandebono'],[20000,'Una ronda de tintos'],[0,'El que tú quieras']];
 var SUP_BANK=[
   ['Nequi',['Entra a <b>Bre-B</b> y elige <b>Envía plata con llaves</b>.','Pega la llave, escribe {v} y toca <b>Seguir</b>.']],
@@ -1864,6 +1866,7 @@ function openSupport(from,noPush){
   document.getElementById('supModal').focus({preventScroll:true});
   if(!noPush)history.pushState(Object.assign({},history.state,{sup:1}),'',location.href);
   supTrack('apoyo_abrir',{origen:from||'enlace'});
+  supWait(APOYO_AUTO.dias);
   supPill();
 }
 function supHide(){
@@ -1905,6 +1908,26 @@ function shareMindStack(from){
   if(matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:'MindStack',text:t,url:u}).catch(function(){});
   navigator.clipboard.writeText(t+' '+u).then(function(){showToast('Enlace copiado');},function(){showToast('No se pudo copiar');});
 }
+/* Apertura automática: cuenta solo uso real y espera una pausa (nada abierto, sin audio, sin escribir) */
+function supMem(v){
+  try{
+    if(v)localStorage.setItem('ms_apoyo',JSON.stringify(v));
+    return JSON.parse(localStorage.getItem('ms_apoyo')||'null')||{uso:0,prox:0};
+  }catch(e){return null;}
+}
+function supWait(d){var m=supMem();if(m)supMem({uso:0,prox:Math.max(m.prox||0,Date.now()+d*864e5)});}
+function supBusy(){
+  var a=document.getElementById('dAudio'),e=document.activeElement,m=document.querySelector('.mini-player');
+  return !!document.querySelector('.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
+}
+var supLast=Date.now();
+function supTick(){
+  var m=supMem(),q=Date.now()-supLast;
+  if(!m||document.hidden||APOYO.abierto)return;
+  var a=document.getElementById('dAudio');
+  if(q<60000||(a&&!a.paused)||ttsBtn){m.uso=(m.uso||0)+5;supMem(m);}
+  if(m.uso>=APOYO_AUTO.minutos*60&&Date.now()>=(m.prox||0)&&q>2000&&q<60000&&!supBusy())openSupport('automatico');
+}
 /* Botón flotante (teléfono): aparece al bajar y se quita si estorba o si ya hay otro botón a la vista */
 function supPill(){
   var p=document.getElementById('supPill'),m=document.querySelector('.mini-player');
@@ -1915,7 +1938,7 @@ if(APOYO.llave){
   document.body.classList.add('sup-on');
   document.getElementById('supKey').textContent=APOYO.llave;
   document.getElementById('supCopy').onclick=document.getElementById('supKeyBtn').onclick=supCopy;
-  document.getElementById('supSent').onclick=function(){supView(true);document.getElementById('supModal').focus({preventScroll:true});supTrack('apoyo_enviado',{valor:APOYO.valor});};
+  document.getElementById('supSent').onclick=function(){supView(true);document.getElementById('supModal').focus({preventScroll:true});supWait(APOYO_AUTO.gracias);supTrack('apoyo_enviado',{valor:APOYO.valor});};
   document.getElementById('supAsk').href=(matchMedia('(pointer:coarse)').matches?'mailto:skmiloplata@gmail.com?subject=':'https://mail.google.com/mail/?view=cm&fs=1&to=skmiloplata@gmail.com&su=')+encodeURIComponent('Un libro para MindStack');
   document.getElementById('supOverlay').onclick=function(e){if(e.target===this)closeSupport();};
   document.addEventListener('keydown',function(e){
@@ -1927,6 +1950,11 @@ if(APOYO.llave){
     else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}
   });
   window.addEventListener('scroll',supPill,{passive:true});
+  if(APOYO.qr){var sq=document.getElementById('supQr');sq.querySelector('img').src=APOYO.qr;sq.classList.add('has');}
+  if(APOYO_AUTO.dias){
+    ['pointerdown','keydown','wheel','touchmove','scroll'].forEach(function(n){window.addEventListener(n,function(){supLast=Date.now();},{passive:true,capture:true});});
+    setInterval(supTick,5000);
+  }
   /* enlace directo ?apoyo=1, o el teléfono recargó la página mientras la persona estaba en su banco */
   if(new URLSearchParams(location.search).get('apoyo')||(history.state&&history.state.sup))setTimeout(function(){openSupport('enlace',true);},0);
 }
