@@ -474,11 +474,11 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 <div class="sup-home"><div class="sup-card sup-grad" id="supHome">
   <svg class="cup" viewBox="0 0 48 48" fill="none" stroke="url(#cupG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>
   <div class="sup-card-b">
-    <div class="sup-card-t">¿Te sirvió MindStack? Invítame un tinto</div>
-    <div class="sup-card-x">Es gratis y sin registro. Tu aporte me ayuda a dedicarle tiempo a los resúmenes de libros que faltan.</div>
+    <div class="sup-card-t">Esta página funciona con tinto</div>
+    <div class="sup-card-x">Lo hago por aprender y compartir, pero el trasnocho exige cafeína en cantidades industriales. Invítame un tinto y sigue aprendiendo.</div>
     <div class="sup-p"></div>
   </div>
-  <button class="btn btn-primary sup-btn" onclick="openSupport('inicio')">Quiero apoyar</button>
+  <button class="btn btn-primary sup-btn" onclick="openSupport('inicio')">Invítame un tinto</button>
 </div></div>
 <div class="guides-section" id="guidesSection">
   <span class="guides-eyebrow">Guías de estudio</span>
@@ -531,7 +531,7 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
     <div class="sup-about">
       <div class="about-divider"></div>
       <div class="about-label">¿Cómo puedes apoyar?</div>
-      <p class="about-body">MindStack es gratis y sin registro. Si te sirve, puedes invitarme un tinto con el valor que quieras.</p>
+      <p class="about-body">Esto es por aprender y compartir, y es gratis. Pero los trasnochos piden tinto: invítame uno, con el valor que quieras.</p>
       <button class="btn btn-primary sup-btn" style="margin-top:1rem;" onclick="openSupport('que_es')">Invítame un tinto</button>
     </div>
     <div class="about-footer">escucha · lee · comparte</div>
@@ -571,7 +571,7 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
     <div id="supMain" class="sup-cols">
       <div>
         <div class="sup-h"><svg class="cup" viewBox="0 0 48 48" fill="none" stroke="url(#cupG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg><h2 id="supTitle">Invítame un tinto</h2></div>
-        <div class="sup-d">MindStack es gratis y sin registro. Si algo de aquí te ahorró tiempo, puedes agradecerlo con lo que quieras.</div>
+        <div class="sup-d">Esto es por aprender y compartir, pero el trasnocho para hacerlo requiere cafeína en cantidades industriales. Invítame un tinto y sigue aprendiendo.</div>
         <div class="sup-p"></div>
         <div class="sup-l">1. Elige cuánto</div>
         <div class="sup-amts" id="supAmts"></div>
@@ -585,13 +585,13 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
         <div class="sup-banks" id="supBanks"></div>
         <ol class="sup-steps" id="supSteps"></ol>
         <button class="btn btn-ghost sup-btn sup-sent" id="supSent">Ya lo envié</button>
-        <div class="sup-note">Es un aporte voluntario: no desbloquea nada, aquí todo está abierto. ¿No puedes ahora? <button class="sup-lk" onclick="shareMindStack('apoyo')">Compartir MindStack</button> también ayuda.</div>
+        <div class="sup-note">Es voluntario: aquí todo es gratis y sigue abierto, con o sin tinto. ¿No puedes ahora? <button class="sup-lk" onclick="shareMindStack('apoyo')">Compartir MindStack</button> también ayuda.</div>
       </div>
     </div>
     <div id="supThanks" class="sup-ty" hidden>
       <svg class="cup" viewBox="0 0 48 48" fill="none" stroke="url(#cupG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>
       <h2>Gracias, de verdad</h2>
-      <div class="sup-d">Ese tinto cae muy bien. Ahora te toca a ti: ¿qué libro quieres que resuma primero?</div>
+      <div class="sup-d">Esta noche se trasnocha con gusto. Ahora te toca a ti: ¿qué libro quieres que resuma primero?</div>
       <a class="btn btn-primary sup-btn" id="supAsk" target="_blank" rel="noopener noreferrer">Pedir un libro</a>
       <button class="btn btn-ghost sup-btn" onclick="shareMindStack('gracias')">Compartir MindStack</button>
     </div>
@@ -1825,7 +1825,7 @@ document.addEventListener('click',function(e){
    La ventana se abre sola tras "minutos" de uso y no vuelve antes de "dias" ("gracias" días si marcó Ya lo envié). dias:0 la apaga. */
 var APOYO_AUTO={minutos:3,dias:7,gracias:90};
 var APOYO={llave:'@JPR982',qr:'',nombre:'Jose Camilo Plata',valor:5000,banco:0,abierto:false};
-var SUP_AMT=[[5000,'Un tinto'],[10000,'Tinto con pandebono'],[20000,'Una ronda de tintos'],[0,'El que tú quieras']];
+var SUP_AMT=[[5000,'Un tinto'],[10000,'Tinto con pandebono'],[20000,'Dosis industrial'],[0,'Tú mides la dosis']];
 var SUP_BANK=[
   ['Nequi',['Entra a <b>Bre-B</b> y elige <b>Envía plata con llaves</b>.','Pega la llave, escribe {v} y toca <b>Seguir</b>.']],
   ['Bancolombia',['Toca <b>Bre-B Tus llaves</b>, luego <b>Transferir plata</b> y <b>Transferir con llaves</b>.','Escribe {v}, toca <b>Continuar</b> y pega la llave.']],
@@ -1847,7 +1847,7 @@ function supProgress(){
   var n=LIB.filter(function(b){return b.hook;}).length,t=LIB.length;
   if(!n||!t)return;
   [].forEach.call(document.querySelectorAll('.sup-p'),function(e){
-    e.innerHTML='<div class="sup-bar"><i style="width:'+(n/t*100).toFixed(1)+'%"></i></div><div class="sup-prog">'+(n<t?'Ya van '+n+' de '+t+' libros con resumen':'Los '+t+' libros ya tienen resumen')+'</div>';
+    e.innerHTML='<div class="sup-bar"><i style="width:'+(n/t*100).toFixed(1)+'%"></i></div><div class="sup-prog">'+(n<t?'Van '+n+' de '+t+' libros con resumen. Faltan '+(t-n)+' y bastante tinto':'Los '+t+' libros ya tienen resumen')+'</div>';
   });
 }
 function supView(done){
@@ -1861,6 +1861,7 @@ function openSupport(from,noPush){
   if(!APOYO.llave||APOYO.abierto)return;
   APOYO.abierto=true;APOYO.foco=document.activeElement;APOYO.scroll=document.body.style.overflow;
   supDraw();supProgress();supView(false);
+  document.getElementById('supTitle').textContent=from==='automatico'?'Pausa para un tinto':'Invítame un tinto';
   document.getElementById('supOverlay').classList.add('open');
   document.body.style.overflow='hidden';
   document.getElementById('supModal').focus({preventScroll:true});
@@ -2334,7 +2335,7 @@ function drawBook(b,fromCourse){
   libSummary(b,sum);
   if(APOYO.llave&&b.hook){
     var sc=libEl('div','sup-card sup-grad sup-inbook');
-    sc.innerHTML='<svg class="cup" viewBox="0 0 48 48" fill="none" stroke="url(#cupG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg><div class="sup-card-b"><div class="sup-card-t">¿Te ahorró tiempo este resumen?</div><div class="sup-card-x">Invítame un tinto y ayúdame con el siguiente.</div></div><button class="btn btn-primary sup-btn">Invítame un tinto</button>';
+    sc.innerHTML='<svg class="cup" viewBox="0 0 48 48" fill="none" stroke="url(#cupG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg><div class="sup-card-b"><div class="sup-card-t">¿Te ahorró tiempo este resumen?</div><div class="sup-card-x">Tú ganaste tiempo y yo perdí sueño. Un tinto y quedamos a mano.</div></div><button class="btn btn-primary sup-btn">Invítame un tinto</button>';
     sc.querySelector('button').onclick=function(){openSupport('libro');};
     p.appendChild(sc);
   }
@@ -2429,7 +2430,7 @@ initStatsMobile();
     </div>
   </div>
   <div class="sup-band" id="supBand">
-    <p>¿Te sirvió algo de lo que encontraste? Invítame un tinto y ayúdame a seguir sumando libros.</p>
+    <p>Hecho con ganas de compartir y niveles cuestionables de cafeína.</p>
     <button class="btn btn-primary" onclick="openSupport('pie')">Invítame un tinto</button>
   </div>
   <div class="footer-slogan">escucha · lee · comparte</div>
