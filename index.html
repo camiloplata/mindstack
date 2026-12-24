@@ -344,6 +344,8 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .lib-lk:hover{background:#7F77DD30;}
 .lib-lk-t{font-size:14px;font-weight:500;color:var(--text);}
 .lib-lk-s{font-size:12px;color:var(--text2);}
+.btn.lib-share{background:#7F77DD25;border:0.5px solid #7F77DDAA;width:100%;justify-content:center;min-height:46px;font-size:15px;margin:0 0 1.75rem;}
+.lib-links+.lib-share{margin-top:-1rem;}
 .lib-sum:not(:empty){margin-bottom:1.75rem;}
 .lib-sum-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
 .lib-sum-hdr .detail-section-title{margin:0;}
@@ -1785,7 +1787,7 @@ function applyBooksData(data){
     return{
       id:p.id,title:libText(r['Título']),orig:libText(r['Título original']),author:libText(r['Autor']),year:libText(r['Primera publicación']),
       tema:(r['Tema'].select&&r['Tema'].select.name)||'',why:libText(r['Por qué leerlo']),
-      video:libHref(r['Video en español']),buy:libHref(r['Comprar en Colombia']),
+      hook:libText(r['Gancho']),video:libHref(r['Video en español']),buy:libHref(r['Comprar en Colombia']),
       courses:((r['Cursos']&&r['Cursos'].multi_select)||[]).map(function(o){return o.name;}),rel:rel
     };
   }).sort(function(a,b){return b.courses.length-a.courses.length||a.title.localeCompare(b.title,'es');});
@@ -1944,6 +1946,104 @@ function libSummary(b,box){
     box.appendChild(libEl('div','lib-off','Resumen propio para orientar la lectura. No reemplaza el libro.'));
   }).catch(function(){delete LIB_SUM[b.id];});
 }
+/* Compartir un libro: tarjeta con imagen y mensaje */
+var LIB_COLOR={'Emociones y desarrollo personal':'#F0997B','Estrategia y negocios':'#EF9F27','Liderazgo y equipos':'#5DCAA5','Inteligencia artificial y tecnología':'#A8D468','Comunicación y negociación':'#5BB8D4','Productividad y hábitos':'#AFA9EC','Decisiones y pensamiento crítico':'#7F77DD','Datos y visualización':'#E89AC4','Finanzas personales':'#EF9F27'};
+function libBookUrl(b){return 'https://camiloplata.github.io/mindstack/?libro='+b.slug;}
+function libHook(b){var l=(b.hook||b.why||b.title).split('\n').map(function(x){return x.trim();}).filter(Boolean);return{big:l[0],small:b.hook?l.slice(1).join(' '):''};}
+function libMsg(b){
+  var h=libHook(b);
+  return h.big+(h.small?' '+h.small:'')+'\n\n“'+b.title+'”, de '+b.author+'. '+(b.hook?'Te dejo el resumen, se lee en 2 minutos:':'Aquí está la ficha:')+'\n'+libBookUrl(b);
+}
+function libLines(x,text,font,max){
+  x.font=font;
+  var out=[],cur='';
+  text.split(/\s+/).forEach(function(w){var t=cur?cur+' '+w:w;if(cur&&x.measureText(t).width>max){out.push(cur);cur=w;}else cur=t;});
+  if(cur)out.push(cur);
+  return out;
+}
+function libFit(x,text,mk,max,maxH,from,to,lh,maxLines){
+  for(var s=from;s>=to;s-=2){
+    var l=libLines(x,text,mk(s),max);
+    var ok=l.every(function(t){return x.measureText(t).width<=max;});
+    if(s===to||(ok&&l.length*s*lh<=maxH&&(!maxLines||l.length<=maxLines))){
+      var n=Math.min(l.length,maxLines||99,Math.max(1,Math.floor(maxH/(s*lh))));
+      if(l.length>n){l=l.slice(0,n);l[n-1]=l[n-1].replace(/[\s,.;:]+$/,'')+'…';}
+      return{l:l,s:s,lh:s*lh,font:mk(s)};
+    }
+  }
+}
+function libCard(b){
+  /* mismos elementos de la página: fondo, encabezado con logo, líneas, tarjeta y borde del buscador */
+  var W=1080,H=1350,M=76,c=document.createElement('canvas'),x,col=LIB_COLOR[b.tema]||'#7F77DD',h=libHook(b),g;
+  c.width=W;c.height=H;x=c.getContext('2d');x.textBaseline='top';
+  var syne=function(s){return '700 '+s+'px Syne, sans-serif';},dm=function(w){return function(s){return w+' '+s+'px "DM Sans", sans-serif';};};
+  function put(f,px,y,color){x.font=f.font;x.fillStyle=color;f.l.forEach(function(t,i){x.fillText(t,px,y+i*f.lh);});return y+f.l.length*f.lh;}
+  function spaced(t,px,y,font,color,sp){x.font=font;x.fillStyle=color;Array.from(t).forEach(function(k){x.fillText(k,px,y);px+=x.measureText(k).width+sp;});return px-sp;}
+  function box(px,y,w,hh,r,fill){x.beginPath();x.roundRect(px,y,w,hh,r);x.fillStyle=fill;x.fill();}
+  function line(y){x.fillStyle='#222222';x.fillRect(0,y,W,2);}
+  x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(0,H,0,0,H,780);g.addColorStop(0,col+'4d');g.addColorStop(0.5,col+'17');g.addColorStop(1,col+'00');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* encabezado */
+  var im=document.querySelector('.logo-icon img'),tx=M;
+  if(im&&im.complete&&im.naturalWidth){
+    x.save();x.beginPath();x.roundRect(M,54,116,116,24);x.clip();x.imageSmoothingQuality='high';x.drawImage(im,M,54,116,116);x.restore();tx=M+142;
+  }
+  spaced('MindStack',tx,66,syne(46),'#f0f0f0',7);
+  x.font=dm(400)(30);x.fillStyle='#8a8a8a';x.fillText('Resúmenes de lo que aprendo',tx,126);
+  line(222);
+  /* gancho */
+  spaced(b.tema.toUpperCase(),M,284,dm(500)(26),col,3);
+  var small=h.small?libFit(x,h.small,dm(400),W-2*M,190,46,34,1.4):null;
+  var big=libFit(x,h.big,syne,W-2*M,560-(small?small.l.length*small.lh+34:0),b.hook?104:78,42,1.14);
+  var y=put(big,M,344,'#f0f0f0');
+  if(small)put(small,M,y+30,'#aaaaaa');
+  /* el libro, sobre una pila de tarjetas */
+  var by=940,bh=208,bw=W-2*M;
+  [[52,34],[26,17]].forEach(function(o){box(M+o[0],by+o[1],bw-2*o[0],bh,22,'#2a2a2a');box(M+o[0]+2,by+o[1]+2,bw-2*o[0]-4,bh-4,20,'#111111');});
+  g=x.createLinearGradient(M,0,W-M,0);['#AFA9EC','#5BB8D4','#5DCAA5','#F0997B','#EF9F27','#AFA9EC'].forEach(function(k,i){g.addColorStop(i/5,k);});
+  box(M,by,bw,bh,24,g);box(M+4,by+4,bw-8,bh-8,20,'#181818');
+  var tt=libFit(x,b.title,syne,bw-96,104,54,32,1.14,2),au=libFit(x,b.author,dm(400),bw-96,42,32,26,1.3,1);
+  var yy=by+(bh-tt.l.length*tt.lh-10-au.lh)/2;
+  yy=put(tt,M+48,yy,'#f0f0f0');put(au,M+48,yy+10,'#aaaaaa');
+  /* pie */
+  spaced('escucha · lee · comparte',M,1230,syne(27),'#f0f0f0',2);
+  x.font=dm(400)(26);x.fillStyle='#aaaaaa';x.textAlign='right';x.fillText('por Camilo Plata',W-M,1230);x.textAlign='left';
+  var u=libBookUrl(b).replace('https://','');x.font=dm(400)(27);
+  if(x.measureText(u).width>W-2*M)u='camiloplata.github.io/mindstack';
+  x.fillText(u,M,1276);
+  return c;
+}
+function libLogo(){var i=document.querySelector('.logo-icon img');return i&&i.decode?i.decode().catch(function(){}):null;}
+function libCardFile(b){
+  if(b.card)return b.card;
+  var fonts=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 80px Syne'),document.fonts.load('400 40px "DM Sans"'),document.fonts.load('500 40px "DM Sans"'),libLogo()]).catch(function(){}):Promise.resolve();
+  return b.card=fonts.then(function(){return new Promise(function(ok,no){
+    libCard(b).toBlob(function(bl){bl?ok(new File([bl],'mindstack-'+b.slug+'.png',{type:'image/png'})):no(new Error('imagen'));},'image/png');
+  });}).catch(function(e){b.card=null;throw e;});
+}
+function shareBook(b){
+  var msg=libMsg(b),phone=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  function plain(){
+    if(phone&&navigator.share)return navigator.share({title:b.title,text:msg}).catch(function(){});
+    return navigator.clipboard.writeText(msg).then(function(){showToast('Mensaje copiado');}).catch(function(){showToast('No se pudo copiar');});
+  }
+  return libCardFile(b).then(function(file){
+    if(phone&&navigator.canShare&&navigator.canShare({files:[file]}))
+      return navigator.share({files:[file],text:msg}).catch(function(e){if(e&&e.name!=='AbortError')return plain();});
+    if(phone)return plain();
+    var a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+    return navigator.clipboard.writeText(msg).then(function(){showToast('Imagen descargada y mensaje copiado');}).catch(function(){showToast('Imagen descargada');});
+  },plain);
+}
+function libShareBtn(b){
+  var e=libEl('button','btn btn-primary lib-share');
+  e.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartir';
+  e.onclick=function(){shareBook(b);};
+  libCardFile(b).catch(function(){}); /* lista antes del toque: el menú del teléfono exige respuesta inmediata */
+  return e;
+}
 function drawBook(b,fromCourse){
   var p=libPanel();
   p.appendChild(libEl('div','detail-cat',b.tema));
@@ -1960,6 +2060,7 @@ function drawBook(b,fromCourse){
     if(b.buy)lk.appendChild(libLink(b.buy,'Comprar en Colombia',(b.buy.indexOf('librerianacional')>0?'Librería Nacional':b.buy.indexOf('buscalibre')>0?'Buscalibre':'Librería')+(/#en-ingles$/.test(b.buy)?', edición en inglés':'')));
     p.appendChild(lk);
   }
+  p.appendChild(libShareBtn(b));
   var sum=libEl('div','lib-sum');
   p.appendChild(sum);
   libSummary(b,sum);
