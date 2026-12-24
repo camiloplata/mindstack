@@ -2151,7 +2151,7 @@ function vidOpen(url,title,color){
   s.innerHTML='';
   var f=document.createElement('iframe');
   f.title='Video: '+title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&hl=es&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&hl=es&enablejsapi=1&origin='+encodeURIComponent(location.origin);
   VID.f=f;
   f.onload=function(){var n=0;clearInterval(VID.t);VID.t=setInterval(function(){
     if(VID.on||n++>40||VID.f!==f){clearInterval(VID.t);return;}
