@@ -485,7 +485,16 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .fx-bom.fx-sacude{animation:fxSacude .6s ease-out;}
 .fx-globo{position:absolute;left:calc(50% + 56px);top:36px;max-width:min(210px,calc(50vw - 68px));background:#fff;color:#0f0f12;font-size:13px;font-weight:500;line-height:1.3;border-radius:12px;padding:7px 11px;opacity:0;transform:translateX(-6px) scale(.94);transform-origin:0 50%;transition:opacity .2s,transform .2s;pointer-events:none;}
 .fx-globo.ver{opacity:1;transform:none;}
-.fx-caja{right:10px;bottom:calc(100% - 5px);width:62px;height:58px;z-index:2;}
+.fx-caja{right:10px;bottom:calc(100% - 5px);width:72px;height:68px;z-index:2;}
+.fx-caja::before{content:'';position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,rgba(239,159,39,.42),rgba(239,159,39,.12) 45%,transparent 70%);animation:fxLate 2.4s ease-in-out infinite;pointer-events:none;}
+.fx-caja svg{position:relative;}
+.fx-caja.vista::before{animation:none;opacity:.35;}
+.fx-caja.asoma svg{animation:fxTiembla .5s ease-in-out 3;}
+.fx-caja.asoma .fx-tapa{transform:translate(-10px,-34px) rotate(-8deg);}.fx-caja.asoma .fx-rayo{opacity:.85;}
+.fx-llama{left:auto;right:92px;top:auto;bottom:calc(100% + 9px);width:max-content;max-width:none;white-space:nowrap;transform:translateX(6px) scale(.94);transform-origin:100% 50%;z-index:3;}
+.fx-llama::after{content:'';position:absolute;right:-5px;top:50%;width:11px;height:11px;margin-top:-5.5px;background:#fff;transform:rotate(45deg);border-radius:2px;}
+@keyframes fxLate{0%,100%{opacity:.45;transform:scale(.88);}50%{opacity:1;transform:scale(1.08);}}
+@keyframes fxTiembla{0%,100%{transform:rotate(0);}25%{transform:rotate(-6deg);}75%{transform:rotate(6deg);}}
 .fx-caja svg{transform-origin:50% 100%;}
 .fx-caja.fx-salta svg{animation:fxSalta .55s ease-out;}
 .fx-tapa{transition:transform .35s cubic-bezier(.3,1.6,.5,1);}
@@ -507,8 +516,8 @@ body.searching .fx-libro{display:none;}
 @keyframes fxSacude{0%,100%{transform:rotate(0);}20%{transform:rotate(10deg);}45%{transform:rotate(-8deg);}70%{transform:rotate(4deg);}}
 @keyframes fxSalta{0%,100%{transform:none;}25%{transform:scale(1.1,.84);}55%{transform:translateY(-9px) scale(.95,1.06);}80%{transform:scale(1.04,.95);}}
 @keyframes fxSale{from{opacity:0;transform:translateY(-10px) scale(.97);}to{opacity:1;transform:none;}}
-@media(max-width:600px){.fx-tira{height:104px;}.fx-bom{width:84px;height:92px;margin-left:-42px;}.fx-globo{left:calc(50% + 46px);top:28px;max-width:calc(50vw - 56px);}.fx-caja{width:54px;height:51px;right:8px;}.fx-libro{flex-direction:column;align-items:stretch;gap:.8rem;}.fx-libro-a .btn{flex:1;justify-content:center;}}
-@media(prefers-reduced-motion:reduce){.fx-mini,.fx-bom,.fx-bom.fx-sacude,.fx-on .fx-mini .fx-luz,.fx-caja.fx-salta svg,.fx-libro{animation:none;}}
+@media(max-width:600px){.fx-tira{height:104px;}.fx-bom{width:84px;height:92px;margin-left:-42px;}.fx-globo{left:calc(50% + 46px);top:28px;max-width:calc(50vw - 56px);}.fx-caja{width:55px;height:52px;right:8px;}.fx-llama{left:auto;top:auto;right:73px;bottom:calc(100% + 5px);max-width:none;}.fx-libro{flex-direction:column;align-items:stretch;gap:.8rem;}.fx-libro-a .btn{flex:1;justify-content:center;}}
+@media(prefers-reduced-motion:reduce){.fx-mini,.fx-bom,.fx-bom.fx-sacude,.fx-on .fx-mini .fx-luz,.fx-caja.fx-salta svg,.fx-caja.asoma svg,.fx-caja::before,.fx-libro{animation:none;}.fx-tapa{transition:none;}}
 @media(max-width:370px){.search-eyebrow{font-size:10px;letter-spacing:.6px;}}
 </style>
 </head>
@@ -2813,7 +2822,8 @@ initStatsMobile();
   var cont=document.querySelector('.search-container'),abierto=false,ultimo=null;
   var caja=el('<button type="button" class="fx-boton fx-caja" aria-label="Abrir el regalo: un libro sorpresa"><svg viewBox="-215 -245 430 405" aria-hidden="true"></svg></button>');
   var res=el('<div class="fx-libro" role="status" hidden></div>');
-  cont.appendChild(caja);cont.insertAdjacentElement('afterend',res);
+  var llama=el('<div class="fx-globo fx-llama" aria-hidden="true"></div>'),veces=0,tl;
+  cont.appendChild(caja);cont.appendChild(llama);cont.insertAdjacentElement('afterend',res);
   var cs=caja.querySelector('svg');
   cs.innerHTML='<path class="fx-rayo" d="M-172-150L-225-330H225L172-150Z" fill="url(#fxR)"/><rect x="-180" y="-150" width="360" height="310" rx="22" fill="#1d1d24" stroke="#5a5a68" stroke-width="7"/><rect x="-24" y="86" width="48" height="74" fill="url(#fxV)"/><g class="fx-cara" transform="translate(0 -20) scale(1.35)"></g>'
     +'<g class="fx-tapa"><rect x="-204" y="-206" width="408" height="72" rx="18" fill="#26262f" stroke="#5a5a68" stroke-width="7"/><rect x="-24" y="-206" width="48" height="72" fill="url(#fxV)"/><g transform="translate(0 -208) scale(.8)" fill="none" stroke="url(#fxH)" stroke-width="20" stroke-linejoin="round"><path d="M0 0C-90-90-150-40-110-4C-90 14-40 10 0 0C90-90 150-40 110-4C90 14 40 10 0 0Z"/></g></g>';
@@ -2836,7 +2846,19 @@ initStatsMobile();
     res.hidden=true;void res.offsetWidth;res.hidden=false;
     return true;
   }
+  /* El regalo se asoma y llama hasta que lo abran (máximo 5 veces por visita) */
+  var FRASES=['Ábreme, no son medias.','Yo sí traigo algo bueno.','Hay un libro para ti.','¿Ni curiosidad te da?','Última oferta: es gratis.'];
+  function calla(){clearTimeout(tl);llama.classList.remove('ver');caja.classList.remove('asoma');}
+  function llamar(){
+    if(abierto||veces<0||veces>=FRASES.length||!LIB.length||document.hidden||APOYO.abierto||document.querySelector('.detail-overlay.open')||document.activeElement===document.getElementById('searchInput')||document.body.classList.contains('searching')||!aLaVista(caja))return false;
+    llama.textContent=FRASES[veces++];llama.classList.add('ver');caja.classList.add('asoma');
+    clearTimeout(tl);tl=setTimeout(calla,4200);
+    return true;
+  }
+  (function turno(ms){setTimeout(function(){if(veces<0||veces>=FRASES.length)return;turno(llamar()?13000:2500);},ms);})(7500);
+  document.getElementById('searchInput').addEventListener('focus',calla);
   caja.onclick=function(){
+    veces=-1;calla();caja.classList.add('vista');
     salta();
     if(abierto){abierto=false;res.hidden=true;}
     else if(sorpresa()){abierto=true;supTrack('adorno',{cual:'regalo'});}
@@ -2855,7 +2877,7 @@ initStatsMobile();
       if(document.hidden||document.querySelector('.detail-overlay.open')||APOYO.abierto)return;
       paso++;
       if(!prendido&&aLaVista(bom)){pintaBom(0,true);setTimeout(function(){pintaBom([9,-9,0][paso%3]);},130);}
-      if(!abierto&&aLaVista(caja)){setTimeout(function(){if(abierto)return;pintaCaja(0,true);setTimeout(function(){pintaCaja([-10,0,10][paso%3]);},130);},900);if(paso%4===3&&!quieto)salta();}
+      if(!abierto&&aLaVista(caja)){setTimeout(function(){if(abierto||caja.classList.contains('asoma'))return;pintaCaja(0,true);setTimeout(function(){pintaCaja([-10,0,10][paso%3]);},130);},900);if(paso%4===3&&!quieto)salta();}
     },3400);
     setTimeout(function(){if(!tv&&aLaVista(bom)&&!document.querySelector('.detail-overlay.open'))habla('¿Qué miras? Ni se te ocurra tocarme.',4200);},2500);
   }
