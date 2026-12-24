@@ -646,6 +646,7 @@ var CACHE_TTL=5*60*1000;
 function applyCoursesData(data){
   allCourses=(data.results||[])
     .filter(function(p){return p.properties&&p.properties.Name&&p.properties.Name.title&&p.properties.Name.title.length>0;})
+    .sort(function(a,b){return new Date(b.created_time||0)-new Date(a.created_time||0);})
     .map(function(p){
       var pr=p.properties;
       return{
@@ -1546,7 +1547,7 @@ function ttsSpeakSegments(segments,idx,btn){
     if(ci>=chunks.length){ttsSpeakSegments(segments,idx+1,btn);return;}
     var u=new SpeechSynthesisUtterance(chunks[ci]);
     u.lang='es-MX';u.rate=1.0;u.pitch=1.0;
-    var v=ttsGetVoice();if(v)u.voice=v;
+    var v=ttsGetVoice();if(v){u.voice=v;u.lang=v.lang;}
     u.onend=function(){if(ttsCancelled)return;speakChunk(ci+1);};
     u.onerror=function(){if(ttsCancelled)return;ttsResetBtn(btn);};
     window.speechSynthesis.speak(u);
@@ -1565,8 +1566,20 @@ function ttsChunkText(text){
 }
 function ttsGetVoice(){
   var voices=window.speechSynthesis.getVoices();
-  return voices.find(function(v){return v.lang==='es-MX';})||
-         voices.find(function(v){return v.lang.startsWith('es');})||null;
+  var best=null,bestScore=-1;
+  voices.forEach(function(v){
+    var lang=(v.lang||'').replace('_','-').toLowerCase();
+    if(lang.indexOf('es')!==0)return;
+    var score=0;
+    if(/natural|neural|premium|enhanced|mejorada/i.test(v.name))score+=100;
+    else if(/google|online/i.test(v.name))score+=50;
+    if(lang==='es-co')score+=9;
+    else if(lang==='es-mx')score+=8;
+    else if(lang==='es-us'||lang==='es-419')score+=7;
+    else if(lang!=='es-es')score+=5;
+    if(score>bestScore){best=v;bestScore=score;}
+  });
+  return best;
 }
 function ttsResetBtn(btn){
   if(btn){btn.innerHTML=TTS_BTN_LABEL;btn.classList.remove('tts-active');}
