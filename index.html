@@ -1276,6 +1276,7 @@ function openDetail(course,autoplay,source){
   panel.appendChild(ext);
 
   document.getElementById('detailOverlay').classList.add('open');
+  document.getElementById('detailOverlay').scrollTop=0;
   history.pushState({courseId:course.id},'','?c='+toSlug(course.title));
   document.body.style.overflow='hidden';
 
@@ -1604,6 +1605,7 @@ function openAbout(){
     });
   }
   document.getElementById('aboutOverlay').classList.add('open');
+  document.getElementById('aboutOverlay').scrollTop=0;
   document.body.style.overflow='hidden';
 }
 function closeAbout(){
@@ -1787,6 +1789,7 @@ function openGuide(guide){
     thanks.style.display='block';
   };
   document.getElementById('guideOverlay').classList.add('open');
+  document.getElementById('guideOverlay').scrollTop=0;
   document.body.style.overflow='hidden';
 }
 function closeGuide(){
@@ -1971,6 +1974,7 @@ function openDict(){
   mp.style.display='none';
   document.getElementById('dictFrame').src='herramientas/diccionario-excel.html';
   document.getElementById('dictOverlay').classList.add('open');
+  document.getElementById('dictOverlay').scrollTop=0;
   document.body.style.overflow='hidden';
 }
 function closeDict(){
@@ -2011,6 +2015,7 @@ function openPlatziModal(courseUrl){
   if(!courseUrl||!/^https?:\/\//i.test(courseUrl))return;
   document.getElementById('platziDirectBtn').href=courseUrl;
   document.getElementById('platziOverlay').classList.add('open');
+  document.getElementById('platziOverlay').scrollTop=0;
 }
 function closePlatziModal(){
   document.getElementById('platziOverlay').classList.remove('open');
@@ -2061,6 +2066,7 @@ function openSupport(from,noPush){
   supDraw();supProgress();supView(false);
   document.getElementById('supTitle').textContent=from==='automatico'?'Pausa para un tinto':'Invítame un tinto';
   document.getElementById('supOverlay').classList.add('open');
+  document.getElementById('supOverlay').scrollTop=0;
   document.body.style.overflow='hidden';
   document.getElementById('supModal').focus({preventScroll:true});
   if(!noPush)history.pushState(Object.assign({},history.state,{sup:1}),'',location.href);
@@ -2390,6 +2396,7 @@ function libShow(){
   var ov=document.getElementById('libOverlay');
   if(!ov.classList.contains('open')&&!document.getElementById('detailOverlay').classList.contains('open'))savedScrollY=window.scrollY;
   ov.classList.add('open');
+  ov.scrollTop=0; // después de mostrarla: oculta, el navegador ignora la orden
   document.body.style.overflow='hidden';
 }
 function libHide(){
