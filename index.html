@@ -211,7 +211,11 @@ audio{display:none;}
 .sup-note{font-size:12px;color:#8a8a8a;line-height:1.6;margin-top:12px;}
 .sup-lk{background:none;border:none;color:#AFA9EC;font:inherit;cursor:pointer;padding:0;text-decoration:underline;}
 .sup-pc{display:none;align-items:center;gap:14px;margin-top:1.15rem;font-size:13px;color:var(--text2);line-height:1.55;}
-.sup-pc img{width:112px;height:112px;border-radius:10px;flex-shrink:0;}
+.sup-pc img{width:212px;height:212px;border-radius:10px;flex-shrink:0;background:#fff;}
+.sup-pc b{display:block;color:var(--text);font-weight:500;font-size:14px;margin-bottom:4px;}
+.sup-qrb{width:100%;margin-top:8px;}
+.sup-qrm{text-align:center;font-size:13px;color:var(--text2);line-height:1.5;margin-top:12px;}
+.sup-qrm img{display:block;width:min(272px,100%);aspect-ratio:1;border-radius:10px;margin:0 auto 8px;background:#fff;}
 .sup-ty{text-align:center;padding:1rem 0 .4rem;}
 .sup-ty .cup{width:60px;height:60px;margin-bottom:10px;}
 .sup-ty h2{font-family:'Syne',sans-serif;font-size:23px;font-weight:700;color:var(--text);margin-bottom:8px;}
@@ -220,7 +224,7 @@ audio{display:none;}
   .sup-modal{width:760px;padding:2rem;}
   .sup-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem;}
   .sup-cols>div:last-child>.sup-l:first-child{margin-top:0;}
-  .sup-pc.has{display:flex;}
+  .sup-pc.has{display:flex;}.sup-qrb,.sup-qrm{display:none;}
   .sup-modal.done{width:430px;}
 }
 #supOverlay button:focus-visible,.sup-top:focus-visible,.sup-pill:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
@@ -575,12 +579,14 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
         <div class="sup-p"></div>
         <div class="sup-l">1. Elige cuánto</div>
         <div class="sup-amts" id="supAmts"></div>
-        <div class="sup-pc" id="supQr"><img alt="Código QR de Bre-B para pagar"><div><b style="color:var(--text);font-weight:500;">O escanea para pagar.</b><br>Abre la app de tu banco, elige pagar con QR y apunta aquí.</div></div>
+        <div class="sup-pc" id="supQr"><img alt="Código QR de Bre-B para pagar a la llave @JPR982"><div><b>O escanea y paga</b>Abre tu banco, elige pagar con QR, apunta aquí y escribe el valor.</div></div>
       </div>
       <div>
         <div class="sup-l">2. Copia mi llave Bre-B</div>
         <button class="sup-key sup-grad" id="supKeyBtn" aria-label="Copiar la llave"><span>Funciona desde bancos y billeteras de Colombia</span><strong id="supKey"></strong></button>
         <button class="btn btn-primary sup-btn sup-copy" id="supCopy" aria-live="polite">Copiar llave</button>
+        <button class="btn btn-ghost sup-btn sup-qrb" id="supQrBtn" aria-expanded="false" aria-controls="supQrM">Ver código QR</button>
+        <div class="sup-qrm" id="supQrM" hidden><img alt="Código QR de Bre-B para pagar a la llave @JPR982"><div>Para pagar desde otro celular: abre tu banco, elige pagar con QR y apunta aquí.</div></div>
         <div class="sup-l">3. Envíalo desde tu banco</div>
         <div class="sup-banks" id="supBanks"></div>
         <ol class="sup-steps" id="supSteps"></ol>
@@ -1824,7 +1830,7 @@ document.addEventListener('click',function(e){
 /* Apoyo por Bre-B. Para apagarlo, dejar la llave vacía. qr: imagen del QR oficial que da el banco.
    La ventana se abre sola tras "minutos" de uso y no vuelve antes de "dias" ("gracias" días si marcó Ya lo envié). dias:0 la apaga. */
 var APOYO_AUTO={minutos:3,dias:7,gracias:90};
-var APOYO={llave:'@JPR982',qr:'',nombre:'Jose Camilo Plata',valor:5000,banco:0,abierto:false};
+var APOYO={llave:'@JPR982',qr:'qr-bre-b.svg',nombre:'Jose Camilo Plata',valor:5000,banco:0,abierto:false};
 var SUP_AMT=[[5000,'Un tinto'],[10000,'Tinto con pandebono'],[20000,'Dosis industrial'],[0,'Tú mides la dosis']];
 var SUP_BANK=[
   ['Nequi',['Entra a <b>Bre-B</b> y elige <b>Envía plata con llaves</b>.','Pega la llave, escribe {v} y toca <b>Seguir</b>.']],
@@ -1951,7 +1957,14 @@ if(APOYO.llave){
     else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}
   });
   window.addEventListener('scroll',supPill,{passive:true});
-  if(APOYO.qr){var sq=document.getElementById('supQr');sq.querySelector('img').src=APOYO.qr;sq.classList.add('has');}
+  if(APOYO.qr){
+    var sq=document.getElementById('supQr'),sm=document.getElementById('supQrM'),sb=document.getElementById('supQrBtn');
+    sq.querySelector('img').src=sm.querySelector('img').src=APOYO.qr;sq.classList.add('has');
+    sb.onclick=function(){
+      sm.hidden=!sm.hidden;sb.setAttribute('aria-expanded',!sm.hidden);sb.textContent=sm.hidden?'Ver código QR':'Ocultar código QR';
+      if(!sm.hidden){sm.scrollIntoView({block:'nearest',behavior:'smooth'});supTrack('apoyo_qr');}
+    };
+  }else document.getElementById('supQrBtn').remove();
   if(APOYO_AUTO.dias){
     ['pointerdown','keydown','wheel','touchmove','scroll'].forEach(function(n){window.addEventListener(n,function(){supLast=Date.now();},{passive:true,capture:true});});
     setInterval(supTick,5000);
