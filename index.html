@@ -2848,25 +2848,26 @@ initStatsMobile();
 
   /* Gestos de vez en cuando, solo si se están viendo */
   function aLaVista(n){var r=n.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight;}
-  if(!quieto){
+  /* Con las animaciones del sistema apagadas quedan parpadeos y frases, sin saltos ni balanceos */
+  {
     var paso=0;
     setInterval(function(){
       if(document.hidden||document.querySelector('.detail-overlay.open')||APOYO.abierto)return;
       paso++;
       if(!prendido&&aLaVista(bom)){pintaBom(0,true);setTimeout(function(){pintaBom([9,-9,0][paso%3]);},130);}
-      if(!abierto&&aLaVista(caja)){setTimeout(function(){if(abierto)return;pintaCaja(0,true);setTimeout(function(){pintaCaja([-10,0,10][paso%3]);},130);},900);if(paso%4===3)salta();}
+      if(!abierto&&aLaVista(caja)){setTimeout(function(){if(abierto)return;pintaCaja(0,true);setTimeout(function(){pintaCaja([-10,0,10][paso%3]);},130);},900);if(paso%4===3&&!quieto)salta();}
     },3400);
     setTimeout(function(){if(!tv&&aLaVista(bom)&&!document.querySelector('.detail-overlay.open'))habla('¿Qué miras? Ni se te ocurra tocarme.',4200);},2500);
   }
 
   /* 3. Bombillo que acompaña al puntero (solo con mouse). La flecha normal se conserva. */
-  if(!quieto&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     var pu=el('<div class="fx-puntero" aria-hidden="true"><svg viewBox="-160 -200 320 416"><path d="M0-142V-200" stroke="#5a5a68" stroke-width="10"/><g></g></svg></div>'),pg=pu.querySelector('g'),luz=null,x=0,y=0,mx=0,my=0,vx=0,corre=false;
     document.body.appendChild(pu);
     var enciende=function(v){if(v!==luz){luz=v;pg.innerHTML=bombillo(v);}};
     enciende(false);
     var cuadro=function(){
-      var dx=mx-x,dy=my-y;x+=dx*.2;y+=dy*.2;vx+=(dx*.2-vx)*.25;
+      var dx=mx-x,dy=my-y,k=quieto?1:.2;x+=dx*k;y+=dy*k;vx=quieto?0:vx+(dx*k-vx)*.25;
       pu.style.transform='translate('+(x+12).toFixed(1)+'px,'+(y+16).toFixed(1)+'px) rotate('+Math.max(-28,Math.min(28,vx*1.6)).toFixed(1)+'deg)';
       if(Math.abs(dx)+Math.abs(dy)+Math.abs(vx)>.15)requestAnimationFrame(cuadro);else corre=false;
     };
