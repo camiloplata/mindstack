@@ -6,7 +6,7 @@
 <meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <title>MindStack — Lo que aprendo, organizado para que a ti también te sirva</title>
 <meta name="description" content="Resúmenes de cursos de tecnología, IA y productividad. Escucha el podcast, lee el resumen y comparte lo que aprendiste.">
-<!-- Temporada: al pasar Reyes, volver a og-image.jpg y a los textos de <title> y description -->
+<!-- Temporada: el 2 de enero de 2027, volver a og-image.jpg y a los textos de <title> y description -->
 <meta property="og:title" content="MindStack: este regalo no se devuelve">
 <meta property="og:description" content="40 cursos y 147 libros para leer o escuchar. Gratis y sin registro.">
 <meta property="og:image" content="https://camiloplata.github.io/mindstack/og-navidad.jpg">
@@ -471,6 +471,45 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .lib-sum .notion-content li strong{color:var(--text);}
 .lib-off{font-size:12px;color:#8a8a8a;padding-top:8px;}
 @media(max-width:600px){.lib-home{padding:1rem 1rem 0.25rem;}.lib-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1.25rem;padding-right:1.25rem;}.lib-chips::-webkit-scrollbar{display:none;}.lib-chip{flex-shrink:0;}.lib-card{width:200px;}.lib-w{font-size:14px;}.lib-a{font-size:13px;}}
+/* Adornos de temporada: salen solos después de FIESTA.hasta */
+.fx-tira{position:relative;height:118px;overflow:hidden;border-bottom:0.5px solid var(--border);}
+.fx-tira>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.fx-luz{transition:opacity .35s;opacity:0;}
+.fx-mini{transform-box:fill-box;transform-origin:50% 0;animation:fxMece 4s ease-in-out infinite alternate;}
+.fx-on .fx-luz{opacity:1;}
+.fx-on .fx-mini .fx-luz{animation:fxTit 2.6s ease-in-out infinite;}
+.fx-boton{position:absolute;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.fx-boton:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;border-radius:10px;}
+.fx-boton svg{display:block;width:100%;height:100%;overflow:visible;}
+.fx-bom{left:50%;top:6px;width:96px;height:104px;margin-left:-48px;transform-origin:50% 0;animation:fxMece 5s ease-in-out infinite alternate;}
+.fx-bom.fx-sacude{animation:fxSacude .6s ease-out;}
+.fx-globo{position:absolute;left:calc(50% + 56px);top:36px;max-width:min(210px,calc(50vw - 68px));background:#fff;color:#0f0f12;font-size:13px;font-weight:500;line-height:1.3;border-radius:12px;padding:7px 11px;opacity:0;transform:translateX(-6px) scale(.94);transform-origin:0 50%;transition:opacity .2s,transform .2s;pointer-events:none;}
+.fx-globo.ver{opacity:1;transform:none;}
+.fx-caja{right:10px;bottom:calc(100% - 5px);width:62px;height:58px;z-index:2;}
+.fx-caja svg{transform-origin:50% 100%;}
+.fx-caja.fx-salta svg{animation:fxSalta .55s ease-out;}
+.fx-tapa{transition:transform .35s cubic-bezier(.3,1.6,.5,1);}
+.fx-caja.abierta .fx-tapa{transform:translate(26px,-34px) rotate(13deg);}
+.fx-rayo{opacity:0;transition:opacity .35s;}.fx-caja.abierta .fx-rayo{opacity:.6;}
+.fx-libro{margin-top:12px;border-radius:14px;border:1.5px solid transparent;background:linear-gradient(#101013,#101013) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;padding:1rem 1.1rem;display:flex;align-items:center;gap:1rem;animation:fxSale .4s cubic-bezier(.3,1.4,.5,1);}
+.fx-libro[hidden]{display:none;}
+.fx-libro-b{flex:1;min-width:0;}
+.fx-libro-s{font-size:13px;color:var(--text2);}
+.fx-libro-t{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;line-height:1.2;margin:3px 0;overflow-wrap:anywhere;}
+.fx-libro-w{font-size:14px;color:var(--text2);line-height:1.5;margin-top:6px;}
+.fx-libro-a{display:flex;gap:8px;flex-shrink:0;}
+.fx-puntero{position:fixed;left:0;top:0;width:40px;height:52px;z-index:9000;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform;}
+.fx-puntero.ver{opacity:1;}
+.fx-puntero svg{display:block;width:100%;height:100%;overflow:visible;}
+body.searching .fx-libro{display:none;}
+@keyframes fxMece{from{transform:rotate(-3deg);}to{transform:rotate(3deg);}}
+@keyframes fxTit{0%,100%{opacity:1;}50%{opacity:.55;}}
+@keyframes fxSacude{0%,100%{transform:rotate(0);}20%{transform:rotate(10deg);}45%{transform:rotate(-8deg);}70%{transform:rotate(4deg);}}
+@keyframes fxSalta{0%,100%{transform:none;}25%{transform:scale(1.1,.84);}55%{transform:translateY(-9px) scale(.95,1.06);}80%{transform:scale(1.04,.95);}}
+@keyframes fxSale{from{opacity:0;transform:translateY(-10px) scale(.97);}to{opacity:1;transform:none;}}
+@media(max-width:600px){.fx-tira{height:104px;}.fx-bom{width:84px;height:92px;margin-left:-42px;}.fx-globo{left:calc(50% + 46px);top:28px;max-width:calc(50vw - 56px);}.fx-caja{width:54px;height:51px;right:8px;}.fx-libro{flex-direction:column;align-items:stretch;gap:.8rem;}.fx-libro-a .btn{flex:1;justify-content:center;}}
+@media(prefers-reduced-motion:reduce){.fx-mini,.fx-bom,.fx-bom.fx-sacude,.fx-on .fx-mini .fx-luz,.fx-caja.fx-salta svg,.fx-libro{animation:none;}}
+@media(max-width:370px){.search-eyebrow{font-size:10px;letter-spacing:.6px;}}
 </style>
 </head>
 <body>
@@ -2108,7 +2147,7 @@ function supCopy(){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(APOYO.llave).then(ok,manual);else manual();
 }
 /* Tarjeta de temporada para compartir la página. Después de "hasta" se comparte solo el texto con el enlace. */
-var FIESTA={img:'mindstack-navidad.jpg',hasta:new Date(2027,0,7),texto:'Este año no regalo medias. Regalo 40 cursos y 147 libros para leer o escuchar, gratis y sin registro:',file:null};
+var FIESTA={img:'mindstack-navidad.jpg',hasta:new Date(2027,0,3),texto:'Este año no regalo medias. Regalo 40 cursos y 147 libros para leer o escuchar, gratis y sin registro:',file:null};
 function fiestaOn(){return FIESTA.img&&Date.now()<FIESTA.hasta;}
 function fiestaFile(){
   if(!fiestaOn())return Promise.resolve(null);
@@ -2692,6 +2731,157 @@ function libRoute(){
 window.addEventListener('popstate',libRoute);
 fetchCourses();
 initStatsMobile();
+
+/* ---------- Adornos de temporada: bombillo, regalo y acompañante del puntero ----------
+   Se quitan solos en FIESTA.hasta. Para quitarlos antes, borre este bloque y el CSS .fx- */
+(function(){
+  if(Date.now()>=FIESTA.hasta)return;
+  var COL=['#AFA9EC','#5BB8D4','#5DCAA5','#A8D468','#EF9F27','#F0997B','#E89AC4'];
+  var VID_='M-62-78C-112-20-104 66 0 168C104 66 112-20 62-78Z',quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild;}
+  /* degradados compartidos */
+  document.body.appendChild(el('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
+    +'<radialGradient id="fxOn" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#FFF1CF"/><stop offset=".45" stop-color="#FFC861"/><stop offset="1" stop-color="#EF9F27"/></radialGradient>'
+    +'<radialGradient id="fxOff" cx=".38" cy=".25" r=".95"><stop offset="0" stop-color="#4a4a55"/><stop offset=".6" stop-color="#2b2b33"/><stop offset="1" stop-color="#1d1d23"/></radialGradient>'
+    +'<radialGradient id="fxHalo"><stop offset="0" stop-color="#EF9F27" stop-opacity=".75"/><stop offset=".45" stop-color="#EF9F27" stop-opacity=".28"/><stop offset="1" stop-color="#EF9F27" stop-opacity="0"/></radialGradient>'
+    +'<linearGradient id="fxH" x1="0" x2="1"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".25" stop-color="#5BB8D4"/><stop offset=".5" stop-color="#5DCAA5"/><stop offset=".75" stop-color="#F0997B"/><stop offset="1" stop-color="#EF9F27"/></linearGradient>'
+    +'<linearGradient id="fxV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".3" stop-color="#5BB8D4"/><stop offset=".55" stop-color="#5DCAA5"/><stop offset="1" stop-color="#EF9F27"/></linearGradient>'
+    +'<linearGradient id="fxR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC861" stop-opacity="0"/><stop offset="1" stop-color="#FFE2A6"/></linearGradient>'
+    +COL.map(function(c,i){return '<radialGradient id="fxh'+i+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".7"/><stop offset=".5" stop-color="'+c+'" stop-opacity=".22"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';}).join('')
+    +'<clipPath id="fxI"><path d="M-70 -27L0 -6V60H-70Z"/></clipPath><clipPath id="fxD"><path d="M70 -27L0 -6V60H70Z"/></clipPath></defs></svg>'));
+  function cara(m,px,cierra){
+    var fel=m==='feliz',w='#f4f4f6',k='#0f0f12',e='';
+    [-1,1].forEach(function(s){
+      var x=s*35;
+      if(fel){e+='<path d="M'+(x-20)+' 6Q'+x+' -22 '+(x+20)+' 6" stroke="'+k+'" stroke-width="10" fill="none" stroke-linecap="round"/>';return;}
+      e+=cierra?'<path d="M'+(x-20)+' 4H'+(x+20)+'" stroke="'+w+'" stroke-width="9" stroke-linecap="round"/>'
+        :'<g clip-path="url(#'+(s<0?'fxI':'fxD')+')"><circle cx="'+x+'" cy="0" r="22" fill="'+w+'"/><circle cx="'+(x+(px||0))+'" cy="4" r="10" fill="'+k+'"/></g>';
+      e+='<path d="M'+(x+s*27)+' -32L'+(x-s*27)+' -9" stroke="'+w+'" stroke-width="12" stroke-linecap="round"/>';
+    });
+    return e+(fel?'<path d="M-30 32Q0 76 30 32Z" fill="'+k+'"/>':'<path d="'+(m==='lado'?'M-22 50Q6 34 26 48':'M-26 54Q0 32 26 54')+'" stroke="'+w+'" stroke-width="9" fill="none" stroke-linecap="round"/>');
+  }
+  function bombillo(on,px,cierra){
+    var c=on?'#FFD68A':'#8d8d9c';
+    return (on?'<circle cy="30" r="260" fill="url(#fxHalo)"/>':'')
+      +'<rect x="-48" y="-142" width="96" height="70" rx="14" fill="#3c3c46"/><path d="M-48-120H48M-48-98H48" stroke="#25252c" stroke-width="7"/>'
+      +'<path d="'+VID_+'" fill="url(#'+(on?'fxOn':'fxOff')+')" stroke="'+(on?'#FFE2A6':'#6a6a78')+'" stroke-width="5"/>'
+      +'<path d="M-66-44C-84-8-78 34-52 72" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity="'+(on?.75:.18)+'"/>'
+      +'<g transform="translate(0 -14)">'+cara(on?'feliz':'bravo',px,cierra)+'</g>'
+      +(on?'<g fill="none" stroke-linecap="round" stroke="'+c+'" stroke-width="15"><path d="M-84 30C-130 20-148-30-150-66"/><path d="M84 30C130 20 148-30 150-66"/></g><circle cx="-150" cy="-72" r="14" fill="'+c+'"/><circle cx="150" cy="-72" r="14" fill="'+c+'"/>'
+        :'<g fill="none" stroke-linecap="round" stroke="'+c+'" stroke-width="15"><path d="M84 32C122 74 92 108 44 96L-46 72"/><path d="M-84 32C-122 74-92 108-44 96L46 72" stroke="#1d1d23" stroke-width="25"/><path d="M-84 32C-122 74-92 108-44 96L46 72"/></g><circle cx="50" cy="71" r="14" fill="'+c+'"/>');
+  }
+
+  /* 1. Cable de luces con el bombillo */
+  var tira=el('<div class="fx-tira"><svg aria-hidden="true"></svg><button type="button" class="fx-boton fx-bom" aria-label="Encender las luces" aria-pressed="false"><svg viewBox="-160 -146 320 340" aria-hidden="true"></svg></button><div class="fx-globo" role="status"></div></div>');
+  document.querySelector('header').insertAdjacentElement('afterend',tira);
+  var cable=tira.querySelector('svg'),bom=tira.querySelector('.fx-bom'),bs=bom.querySelector('svg'),globo=tira.querySelector('.fx-globo'),prendido=false,ancho=0,tg,tv=0;
+  function pintaCable(){
+    var w=tira.clientWidth,h=tira.clientHeight;if(!w||w===ancho)return;ancho=w;
+    var lado=w/2-(w<600?46:58),n=Math.max(1,Math.round(lado/(w<600?200:270))),o='',d='',i=0;
+    [0,1].forEach(function(der){
+      for(var t=0;t<n;t++){
+        var L=lado/n,a=der?w/2+(w<600?46:58)+t*L:t*L,b=a+L,ya=9,sag=w<600?46:58;
+        d+='M'+a+' '+ya+'Q'+(a+L/2)+' '+(ya+sag)+' '+b+' '+ya;
+        [.2,.5,.8].forEach(function(u){
+          var x=a+L*u,y=ya+2*u*(1-u)*sag,c=COL[i%7];
+          o+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><g class="fx-mini" style="animation-delay:-'+(i*.7%4).toFixed(1)+'s"><g transform="translate(0 17) scale(.13)">'
+            +'<rect x="-44" y="-128" width="88" height="56" rx="12" fill="#3a3a42"/><path d="'+VID_+'" fill="#2b2b33"/><g class="fx-luz" style="transition-delay:'+(Math.abs(x-w/2)/w*.9).toFixed(2)+'s;animation-delay:-'+(i*.37%2.6).toFixed(2)+'s"><circle cy="30" r="300" fill="url(#fxh'+(i%7)+')"/><path d="'+VID_+'" fill="'+c+'"/></g>'
+            +'<path d="M-50-30C-66 10-56 50-30 84" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none" opacity=".3"/></g></g></g>';
+          i++;
+        });
+      }
+    });
+    d+='M'+lado+' 9H'+(w-lado);
+    cable.innerHTML='<path d="'+d+'" stroke="#34343d" stroke-width="2.5" fill="none"/>'+o;
+  }
+  pintaCable();addEventListener('resize',pintaCable);
+  function pintaBom(px,c){bs.innerHTML=bombillo(prendido,px,c);}
+  function habla(t,ms){globo.textContent=t;globo.classList.add('ver');clearTimeout(tg);tg=setTimeout(function(){globo.classList.remove('ver');},ms||3200);}
+  pintaBom();
+  bom.onclick=function(){
+    prendido=!prendido;tv++;
+    tira.classList.toggle('fx-on',prendido);
+    bom.setAttribute('aria-pressed',prendido);
+    bom.classList.remove('fx-sacude');void bom.offsetWidth;bom.classList.add('fx-sacude');
+    setTimeout(function(){bom.classList.remove('fx-sacude');},620);
+    pintaBom();
+    habla(prendido?(tv>2?'Decídete, que esto gasta luz.':'Bueno, ya. Felices fiestas.'):'Por fin. Buenas noches.');
+    supTrack('adorno',{cual:'bombillo'});
+  };
+
+  /* 2. Regalo sentado sobre el buscador */
+  var cont=document.querySelector('.search-container'),abierto=false,ultimo=null;
+  var caja=el('<button type="button" class="fx-boton fx-caja" aria-label="Abrir el regalo: un libro sorpresa"><svg viewBox="-215 -245 430 405" aria-hidden="true"></svg></button>');
+  var res=el('<div class="fx-libro" role="status" hidden></div>');
+  cont.appendChild(caja);cont.insertAdjacentElement('afterend',res);
+  var cs=caja.querySelector('svg');
+  cs.innerHTML='<path class="fx-rayo" d="M-172-150L-225-330H225L172-150Z" fill="url(#fxR)"/><rect x="-180" y="-150" width="360" height="310" rx="22" fill="#1d1d24" stroke="#5a5a68" stroke-width="7"/><rect x="-24" y="86" width="48" height="74" fill="url(#fxV)"/><g class="fx-cara" transform="translate(0 -20) scale(1.35)"></g>'
+    +'<g class="fx-tapa"><rect x="-204" y="-206" width="408" height="72" rx="18" fill="#26262f" stroke="#5a5a68" stroke-width="7"/><rect x="-24" y="-206" width="48" height="72" fill="url(#fxV)"/><g transform="translate(0 -208) scale(.8)" fill="none" stroke="url(#fxH)" stroke-width="20" stroke-linejoin="round"><path d="M0 0C-90-90-150-40-110-4C-90 14-40 10 0 0C90-90 150-40 110-4C90 14 40 10 0 0Z"/></g></g>';
+  var cc=cs.querySelector('.fx-cara');
+  function pintaCaja(px,c){cc.innerHTML=cara(abierto?'feliz':'lado',px,c).replace(/#0f0f12/g,abierto?'#f4f4f6':'#0f0f12');}
+  pintaCaja();
+  function salta(){caja.classList.remove('fx-salta');void caja.offsetWidth;caja.classList.add('fx-salta');}
+  function sorpresa(){
+    var l=LIB.filter(function(b){return b.hook&&b!==ultimo;});if(!l.length)l=LIB.filter(function(b){return b!==ultimo;});
+    if(!l.length)return false;
+    var b=ultimo=l[Math.floor(Math.random()*l.length)],t=libEl('div','fx-libro-b'),a=libEl('div','fx-libro-a'),ver=libEl('button','btn btn-primary','Ver el libro'),otro=libEl('button','btn btn-ghost','Otro regalo');
+    res.innerHTML='';
+    t.appendChild(libEl('div','fx-libro-s','Tu regalo no es otro par de medias:'));
+    t.appendChild(libEl('div','fx-libro-t',b.title));
+    t.appendChild(libEl('div','fx-libro-s',b.author));
+    t.appendChild(libEl('div','fx-libro-w',(b.hook||b.why).split('\n')[0]));
+    ver.onclick=function(){supTrack('adorno',{cual:'regalo_ver'});openBook(b);};
+    otro.onclick=function(){salta();sorpresa();};
+    a.appendChild(ver);a.appendChild(otro);res.appendChild(t);res.appendChild(a);
+    res.hidden=true;void res.offsetWidth;res.hidden=false;
+    return true;
+  }
+  caja.onclick=function(){
+    salta();
+    if(abierto){abierto=false;res.hidden=true;}
+    else if(sorpresa()){abierto=true;supTrack('adorno',{cual:'regalo'});}
+    else return;
+    caja.classList.toggle('abierta',abierto);
+    caja.setAttribute('aria-label',abierto?'Cerrar el regalo':'Abrir el regalo: un libro sorpresa');
+    pintaCaja();
+  };
+
+  /* Gestos de vez en cuando, solo si se están viendo */
+  function aLaVista(n){var r=n.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight;}
+  if(!quieto){
+    var paso=0;
+    setInterval(function(){
+      if(document.hidden||document.querySelector('.detail-overlay.open')||APOYO.abierto)return;
+      paso++;
+      if(!prendido&&aLaVista(bom)){pintaBom(0,true);setTimeout(function(){pintaBom([9,-9,0][paso%3]);},130);}
+      if(!abierto&&aLaVista(caja)){setTimeout(function(){if(abierto)return;pintaCaja(0,true);setTimeout(function(){pintaCaja([-10,0,10][paso%3]);},130);},900);if(paso%4===3)salta();}
+    },3400);
+    setTimeout(function(){if(!tv&&aLaVista(bom)&&!document.querySelector('.detail-overlay.open'))habla('¿Qué miras? Ni se te ocurra tocarme.',4200);},2500);
+  }
+
+  /* 3. Bombillo que acompaña al puntero (solo con mouse). La flecha normal se conserva. */
+  if(!quieto&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var pu=el('<div class="fx-puntero" aria-hidden="true"><svg viewBox="-160 -200 320 416"><path d="M0-142V-200" stroke="#5a5a68" stroke-width="10"/><g></g></svg></div>'),pg=pu.querySelector('g'),luz=null,x=0,y=0,mx=0,my=0,vx=0,corre=false;
+    document.body.appendChild(pu);
+    var enciende=function(v){if(v!==luz){luz=v;pg.innerHTML=bombillo(v);}};
+    enciende(false);
+    var cuadro=function(){
+      var dx=mx-x,dy=my-y;x+=dx*.2;y+=dy*.2;vx+=(dx*.2-vx)*.25;
+      pu.style.transform='translate('+(x+12).toFixed(1)+'px,'+(y+16).toFixed(1)+'px) rotate('+Math.max(-28,Math.min(28,vx*1.6)).toFixed(1)+'deg)';
+      if(Math.abs(dx)+Math.abs(dy)+Math.abs(vx)>.15)requestAnimationFrame(cuadro);else corre=false;
+    };
+    document.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      var t=e.target,fuera=!t.closest||t.closest('.detail-overlay,.platzi-overlay,.dict-overlay,.sup-overlay,.fx-bom,input,textarea,iframe');
+      mx=e.clientX;my=e.clientY;
+      if(!pu.classList.contains('ver')){x=mx;y=my;}
+      pu.classList.toggle('ver',!fuera);
+      if(!fuera)enciende(getComputedStyle(t).cursor==='pointer');
+      if(!corre){corre=true;requestAnimationFrame(cuadro);}
+    },{passive:true});
+    document.documentElement.addEventListener('mouseleave',function(){pu.classList.remove('ver');});
+  }
+})();
 </script>
 <div class="platzi-overlay" id="platziOverlay">
   <div class="platzi-modal">
