@@ -183,6 +183,21 @@ audio{display:none;}
 .about-logo-name{font-family:'Syne',sans-serif;font-size:30px;font-weight:700;margin-bottom:10px;}
 .about-tagline{font-size:15px;color:var(--text2);line-height:1.5;max-width:380px;}
 .share-page{display:flex;justify-content:center;padding:0 0 1.75rem;}.share-page .btn.lib-share{margin:0;width:min(360px,100%);}
+/* video flotante */
+.vid{display:none;position:fixed;right:1.5rem;bottom:1.5rem;z-index:290;width:380px;background:var(--bg2);border:1px solid var(--vc,var(--purple));border-radius:14px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.75);}
+.vid.show{display:block;animation:miniIn .2s ease;}
+.vid-bar{display:flex;align-items:center;gap:2px;padding-left:13px;height:44px;}
+.vid-t{flex:1;min-width:0;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vid-bar button,.vid-bar a{width:42px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:var(--text2);cursor:pointer;flex-shrink:0;}
+.vid-bar button:hover,.vid-bar a:hover{color:var(--text);}
+.vid-bar :focus-visible{outline:2px solid #AFA9EC;outline-offset:-3px;border-radius:8px;}
+.vid-s{position:relative;aspect-ratio:16/9;background:#000;}
+.vid-s iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vid-no{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:1rem;text-align:center;font-size:14px;color:var(--text2);line-height:1.5;}
+.vid.big{right:50%;bottom:50%;transform:translate(50%,50%);animation:none;width:min(960px,94vw,calc((100vh - 110px)*16/9));}
+body.vid-on .detail-overlay{padding-bottom:300px;}
+@media(max-width:600px){.vid{left:.5rem;right:.5rem;bottom:.5rem;width:auto;}.vid-big{display:none!important;}}
+.lib-lk-t svg{width:11px;height:11px;margin-right:6px;fill:currentColor;}
 /* apoyo */
 .cup .st{animation:cupSt 2.8s ease-in-out infinite;}.cup .st2{animation-delay:.6s;}
 @keyframes cupSt{0%,100%{opacity:.35;transform:translateY(1.5px);}50%{opacity:1;transform:translateY(-1px);}}
@@ -573,6 +588,14 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
     <button class="detail-close" id="guideClose">← Volver</button>
     <div id="guideModalContent"></div>
   </div>
+</div>
+<div class="vid" id="vid" role="region" aria-label="Reproductor de video">
+  <div class="vid-bar"><span class="vid-t" id="vidT"></span>
+    <a id="vidY" target="_blank" rel="noopener noreferrer" aria-label="Abrir en YouTube" title="Abrir en YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    <button class="vid-big" id="vidB" aria-label="Agrandar" title="Agrandar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg></button>
+    <button id="vidX" aria-label="Cerrar video" title="Cerrar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="vid-s" id="vidS"></div>
 </div>
 <audio id="dAudio" preload="metadata" crossorigin="anonymous"></audio>
 <div id="miniPlayer" class="mini-player">
@@ -1910,6 +1933,7 @@ function ttsCancel(){
   ttsResetBtn(ttsBtn);
 }
 function ttsToggle(btn){
+  vidPause();
   if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){
     window.speechSynthesis.pause();
     btn.innerHTML='▶ Continuar';
@@ -2104,6 +2128,74 @@ function shareMindStack(from){
 }
 /* lista antes del toque: el menú del teléfono exige respuesta inmediata */
 window.addEventListener('load',function(){setTimeout(fiestaFile,4000);});
+/* Video flotante: se reproduce aquí mismo y sigue sonando al navegar por la página */
+var VID={id:'',f:null,on:false};
+var VID_FUERA=['1TPt-GiTg30','paw7_cZoN1Q','cZEqw_uA7PA']; /* su dueño no deja verlos fuera de YouTube */
+function vidId(u){var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m&&VID_FUERA.indexOf(m[1])<0?m[1]:'';}
+function vidCmd(f,a){if(VID.f&&VID.f.contentWindow)VID.f.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'*');}
+function vidPause(){if(VID.f)vidCmd('pauseVideo');}
+function vidQuiet(){ /* un solo sonido a la vez */
+  var a=document.getElementById('dAudio');
+  if(a&&!a.paused)a.pause();
+  if(ttsBtn)ttsCancel();
+}
+function vidOpen(url,title,color){
+  var id=vidId(url),b=document.getElementById('vid'),s=document.getElementById('vidS');
+  if(!id)return false;
+  vidQuiet();hideMiniPlayer(true);
+  if(VID.f&&VID.id===id){vidCmd('playVideo');return true;}
+  VID.id=id;VID.on=false;clearInterval(VID.t);
+  b.style.setProperty('--vc',color||'#7F77DD');
+  document.getElementById('vidT').textContent=title;
+  document.getElementById('vidY').href='https://www.youtube.com/watch?v='+id;
+  s.innerHTML='';
+  var f=document.createElement('iframe');
+  f.title='Video: '+title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&hl=es&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  VID.f=f;
+  f.onload=function(){var n=0;clearInterval(VID.t);VID.t=setInterval(function(){
+    if(VID.on||n++>40||VID.f!==f){clearInterval(VID.t);return;}
+    f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');
+  },250);};
+  s.appendChild(f);
+  b.classList.add('show');document.body.classList.add('vid-on');
+  supPill();supTrack('video_ver',{titulo:title});
+  return true;
+}
+function vidSize(big){
+  var b=document.getElementById('vidB');
+  document.getElementById('vid').classList.toggle('big',big);
+  b.setAttribute('aria-label',big?'Reducir':'Agrandar');b.title=big?'Reducir':'Agrandar';
+}
+function vidClose(){
+  clearInterval(VID.t);VID.id='';VID.f=null;VID.on=false;
+  document.getElementById('vidS').innerHTML='';vidSize(false);
+  document.getElementById('vid').classList.remove('show');document.body.classList.remove('vid-on');
+  supPill();
+}
+window.addEventListener('message',function(e){
+  if(!VID.f||e.source!==VID.f.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;
+  var d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch(x){return;}
+  if(!d||!d.event)return;
+  if(!VID.on){VID.on=true;vidCmd('addEventListener',['onStateChange']);vidCmd('addEventListener',['onError']);}
+  if((d.event==='onStateChange'&&d.info===1)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===1))vidQuiet();
+  if(d.event==='onError'){
+    VID.f=null;
+    document.getElementById('vidS').innerHTML='<div class="vid-no">Este video solo se puede ver en YouTube.<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+VID.id+'">Abrir en YouTube</a></div>';
+  }
+});
+document.getElementById('vidX').onclick=vidClose;
+document.getElementById('vidB').onclick=function(){vidSize(!document.getElementById('vid').classList.contains('big'));};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('vid').classList.contains('big'))vidSize(false);});
+document.getElementById('dAudio').addEventListener('play',function(){if(VID.id)vidClose();});
+/* cualquier enlace a YouTube dentro de una ficha de libro */
+document.getElementById('libPanel').addEventListener('click',function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!vidId(a.href))return;
+  var h=document.querySelector('#libPanel .detail-title'),c=document.querySelector('#libPanel .detail-cat');
+  if(vidOpen(a.href,a.classList.contains('lib-lk')&&h?h.textContent:a.textContent,LIB_COLOR[c&&c.textContent]))e.preventDefault();
+});
 /* Apertura automática: cuenta solo uso real y espera una pausa (nada abierto, sin audio, sin escribir) */
 function supMem(v){
   try{
@@ -2114,7 +2206,7 @@ function supMem(v){
 function supWait(d){var m=supMem();if(m)supMem({uso:0,prox:Math.max(m.prox||0,Date.now()+d*864e5)});}
 function supBusy(){
   var a=document.getElementById('dAudio'),e=document.activeElement,m=document.querySelector('.mini-player');
-  return !!document.querySelector('.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
+  return !!VID.id||!!document.querySelector('.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
 }
 var supLast=Date.now();
 function supTick(){
@@ -2128,7 +2220,7 @@ function supTick(){
 function supPill(){
   var p=document.getElementById('supPill'),m=document.querySelector('.mini-player');
   function seen(id){var r=document.getElementById(id).getBoundingClientRect();return r.height&&r.top<innerHeight-40&&r.bottom>60;}
-  p.classList.toggle('show',!!APOYO.llave&&!APOYO.abierto&&scrollY>260&&!document.body.classList.contains('searching')&&!seen('supHome')&&!seen('supBand')&&!(m&&getComputedStyle(m).display!=='none'));
+  p.classList.toggle('show',!!APOYO.llave&&!APOYO.abierto&&!VID.id&&scrollY>260&&!document.body.classList.contains('searching')&&!seen('supHome')&&!seen('supBand')&&!(m&&getComputedStyle(m).display!=='none'));
 }
 if(APOYO.llave){
   document.body.classList.add('sup-on');
@@ -2526,7 +2618,11 @@ function drawBook(b,fromCourse){
   p.appendChild(m);
   if(b.video||b.buy){
     var lk=libEl('div','lib-links');
-    if(b.video)lk.appendChild(libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':'Video resumen','YouTube, en español'));
+    if(b.video){
+      var vl=libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':'Video resumen',vidId(b.video)?'Míralo aquí, en español':'En YouTube, en español');
+      if(vidId(b.video))vl.firstChild.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>');
+      lk.appendChild(vl);
+    }
     if(b.buy)lk.appendChild(libLink(libBuyUrl(b.buy),'Comprar en Colombia',(b.buy.indexOf('librerianacional')>0?'Librería Nacional':b.buy.indexOf('buscalibre')>0?'Buscalibre':'Librería')+(/#en-ingles$/.test(b.buy)?', edición en inglés':'')));
     p.appendChild(lk);
     if(libIsAfil(b.buy))p.appendChild(libEl('div','lib-afil','Si compras por este enlace, Buscalibre me da una comisión.'));
