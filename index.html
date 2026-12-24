@@ -314,6 +314,33 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
   .footer-icons{justify-content:flex-start;}
   .footer-headline{font-size:18px;}
 }
+.lib-home{padding:1.25rem 2rem 0.25rem;}
+.lib-home:empty{display:none;}
+.lib-home-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:1rem;}
+.lib-card{scroll-snap-align:start;flex-shrink:0;width:220px;background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;color:inherit;font-family:inherit;transition:border-color 0.15s;}
+.lib-card:hover,.lib-item:hover{border-color:var(--purple);}
+.lib-t{font-size:15px;font-weight:500;color:var(--text);line-height:1.35;}
+.lib-a{font-size:12px;color:var(--text3);line-height:1.4;color:#8a8a8a;}
+.lib-w{font-size:13px;color:var(--text2);line-height:1.55;}
+.lib-n{font-size:12px;color:#AFA9EC;margin-top:auto;}
+.lib-search{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:16px;font-family:'DM Sans',sans-serif;outline:none;}
+.lib-search:focus{border-color:var(--purple);}
+.lib-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;}
+.lib-chip{background:var(--bg3);border:0.5px solid var(--border2);border-radius:20px;padding:7px 13px;color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.lib-chip.on{background:#7F77DD30;border-color:var(--purple);color:var(--text);}
+.lib-count{font-size:12px;color:#8a8a8a;margin:10px 0 0;}
+.lib-h{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin:1.5rem 0 10px;}
+.lib-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.lib-item{background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;color:inherit;font-family:inherit;transition:border-color 0.15s;}
+.lib-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-bottom:1.5rem;}
+.lib-meta dt{color:#8a8a8a;}
+.lib-meta dd{color:var(--text2);}
+.lib-rel{background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;}
+.lib-rel-t{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.lib-rel-x{font-size:14px;color:var(--text2);line-height:1.65;}
+.lib-link{background:none;border:none;padding:8px 0 0;color:#AFA9EC;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.lib-off{font-size:12px;color:#8a8a8a;padding-top:8px;}
+@media(max-width:600px){.lib-home{padding:1rem 1rem 0.25rem;}.lib-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1.25rem;padding-right:1.25rem;}.lib-chips::-webkit-scrollbar{display:none;}.lib-chip{flex-shrink:0;}.lib-card{width:200px;}.lib-w{font-size:14px;}.lib-a{font-size:13px;}}
 </style>
 </head>
 <body>
@@ -358,6 +385,7 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
   </div>
 </div>
 <div id="newSection" class="new-section"></div>
+<div id="libHome" class="lib-home"></div>
 <div class="guides-section" id="guidesSection">
   <span class="guides-eyebrow">Guías de estudio</span>
   <div class="guides-header">
@@ -373,6 +401,9 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 </div>
 <div class="detail-overlay" id="detailOverlay">
   <div class="detail-panel" id="detailPanel"></div>
+</div>
+<div class="detail-overlay" id="libOverlay">
+  <div class="detail-panel" id="libPanel"></div>
 </div>
 <div class="detail-overlay" id="aboutOverlay">
   <div class="detail-panel" id="aboutPanel">
@@ -585,7 +616,7 @@ function retryFetch(){
   fetchCourses();
 }
 
-var CACHE_KEY='ms_courses_v2';
+var CACHE_KEY='ms_courses_v3';
 var CACHE_TTL=5*60*1000;
 
 function applyCoursesData(data){
@@ -613,6 +644,7 @@ function applyCoursesData(data){
   searchPlaceholderTimer=setTimeout(cycleSearchPlaceholder,3200);
   renderCategoryCards();
   renderNewSection();
+  applyBooksData(data);
   suppressNextScroll=true;
   filterByCategory('ia');
   if(activeCatKey==='all')suppressNextScroll=false;
@@ -628,6 +660,7 @@ function applyCoursesData(data){
     if(target)openDetail(target);
     else showToast('El curso ya no está disponible.');
   }
+  libRoute();
 }
 
 function fetchCourses(){
@@ -891,6 +924,8 @@ function openDetail(course,autoplay,source){
   subWrap.style.marginBottom='1.5rem';
   subWrap.innerHTML='<div class="detail-section-title">contenido del curso</div><div class="loading"><div class="spinner"></div></div>';
   panel.appendChild(subWrap);
+  var libWrap=libForCourse(course);
+  if(libWrap)panel.appendChild(libWrap);
 
   var ext=document.createElement('div');
   ext.className='detail-external';
@@ -1726,6 +1761,202 @@ function initStatsMobile(){
     },350);
   },3000);
 }
+/* ===== Biblioteca de libros (datos: tabla "Biblioteca" en Notion) ===== */
+var LIB=[],libQuery='',libTema='',LIB_TOP=3;
+function libText(p){return p&&(p.rich_text||p.title)?(p.rich_text||p.title).map(function(x){return x.plain_text;}).join(''):'';}
+function applyBooksData(data){
+  var seen={};
+  LIB=(data.results||[]).filter(function(p){return p.properties&&p.properties['Título']&&p.properties['Título'].title&&p.properties['Título'].title.length&&p.properties['Tema'];}).map(function(p){
+    var r=p.properties,rel={};
+    libText(r['En cada curso']).split('\n').forEach(function(l){var i=l.indexOf('→');if(i>0)rel[l.slice(0,i).trim()]=l.slice(i+1).trim();});
+    return{
+      title:libText(r['Título']),orig:libText(r['Título original']),author:libText(r['Autor']),year:libText(r['Primera publicación']),
+      tema:(r['Tema'].select&&r['Tema'].select.name)||'',why:libText(r['Por qué leerlo']),
+      courses:((r['Cursos']&&r['Cursos'].multi_select)||[]).map(function(o){return o.name;}),rel:rel
+    };
+  }).sort(function(a,b){return b.courses.length-a.courses.length||a.title.localeCompare(b.title,'es');});
+  LIB.forEach(function(b){var s=toSlug(b.title)||'libro';seen[s]=(seen[s]||0)+1;b.slug=seen[s]>1?s+'-'+seen[s]:s;});
+  renderLibHome();
+}
+function libKey(s){return norm(s).replace(/^curso (de|para|del?) /,'').trim();}
+function libFindCourse(name){var k=libKey(name);return allCourses.find(function(c){return libKey(c.title)===k;})||null;}
+function libTimes(n){return n===1?'En 1 curso':'En '+n+' cursos';}
+function libEl(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function libBy(b){return b.author+(b.orig?' · '+b.orig:'');}
+function libItem(b,cls,go){
+  var it=libEl('button',cls);
+  it.appendChild(libEl('span','lib-t',b.title));
+  it.appendChild(libEl('span','lib-a',cls==='lib-card'?b.author:libBy(b)));
+  it.appendChild(libEl('span','lib-w',b.why));
+  if(b.courses.length>1||cls==='lib-card')it.appendChild(libEl('span','lib-n',libTimes(b.courses.length)));
+  it.onclick=go;
+  return it;
+}
+function renderLibHome(){
+  var s=document.getElementById('libHome');
+  if(!s)return;
+  s.innerHTML='';
+  if(!LIB.length)return;
+  var h=libEl('div','lib-home-hdr'),t=libEl('div');
+  t.appendChild(libEl('span','guides-eyebrow','Biblioteca'));
+  t.appendChild(libEl('div','cat-section-hdr-title','Los libros que más recomiendan los cursos'));
+  h.appendChild(t);
+  var btn=libEl('button','btn btn-ghost','Ver los '+LIB.length+' libros');
+  btn.onclick=function(){openLibrary();};
+  h.appendChild(btn);
+  s.appendChild(h);
+  var car=libEl('div','new-carousel');
+  LIB.slice(0,8).forEach(function(b){car.appendChild(libItem(b,'lib-card',function(){openBook(b);}));});
+  s.appendChild(car);
+}
+function libUrl(o){
+  var p=new URLSearchParams(location.search);
+  p.delete('biblioteca');p.delete('libro');
+  Object.keys(o).forEach(function(k){p.set(k,o[k]);});
+  var q=p.toString();
+  return location.pathname+(q?'?'+q:'');
+}
+function libShow(){
+  var ov=document.getElementById('libOverlay');
+  if(!ov.classList.contains('open')&&!document.getElementById('detailOverlay').classList.contains('open'))savedScrollY=window.scrollY;
+  ov.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function libHide(){
+  document.getElementById('libOverlay').classList.remove('open');
+  document.body.style.overflow=document.getElementById('detailOverlay').classList.contains('open')?'hidden':'';
+}
+function libBack(){
+  if(history.state&&history.state.lib){history.back();return;}
+  var p=new URLSearchParams(location.search);
+  if(p.get('libro')&&!p.get('c')){history.replaceState({},'',libUrl({biblioteca:'1'}));drawLibrary();}
+  else{history.replaceState({},'',libUrl({}));libHide();}
+}
+function libPanel(){
+  var p=document.getElementById('libPanel');
+  p.innerHTML='';
+  var c=libEl('button','detail-close','← Volver');
+  c.onclick=libBack;
+  p.appendChild(c);
+  document.getElementById('libOverlay').scrollTop=0;
+  return p;
+}
+function openLibrary(){
+  libQuery='';libTema='';
+  history.pushState({lib:1},'',libUrl({biblioteca:'1'}));
+  drawLibrary();
+}
+function drawLibrary(){
+  var p=libPanel();
+  p.appendChild(libEl('div','detail-title','Biblioteca'));
+  p.appendChild(libEl('div','detail-desc',LIB.length+' libros recomendados en los cursos. Primero van los que aparecen en más cursos.'));
+  var inp=libEl('input','lib-search');
+  inp.type='search';inp.placeholder='Busca por título, autor o curso';inp.setAttribute('aria-label','Buscar libros');inp.value=libQuery;
+  p.appendChild(inp);
+  var chips=libEl('div','lib-chips'),out=libEl('div'),count={};
+  LIB.forEach(function(b){count[b.tema]=(count[b.tema]||0)+1;});
+  [''].concat(Object.keys(count).sort(function(a,b){return count[b]-count[a]||a.localeCompare(b,'es');})).forEach(function(t){
+    var c=libEl('button','lib-chip'+(t===libTema?' on':''),t?t+' ('+count[t]+')':'Todos ('+LIB.length+')');
+    c.setAttribute('aria-pressed',t===libTema);
+    c.onclick=function(){
+      libTema=t;
+      chips.querySelectorAll('.lib-chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+      c.classList.add('on');c.setAttribute('aria-pressed','true');
+      draw();
+    };
+    chips.appendChild(c);
+  });
+  p.appendChild(chips);p.appendChild(out);
+  function list(title,books){
+    if(!books.length)return;
+    if(title)out.appendChild(libEl('div','lib-h',title));
+    var l=libEl('div','lib-list');
+    books.forEach(function(b){l.appendChild(libItem(b,'lib-item',function(){openBook(b);}));});
+    out.appendChild(l);
+  }
+  function draw(){
+    out.innerHTML='';
+    var w=norm(libQuery).trim().split(/\s+/).filter(Boolean);
+    var r=LIB.filter(function(b){
+      if(libTema&&b.tema!==libTema)return false;
+      var h=norm([b.title,b.orig,b.author,b.why,b.tema,b.courses.join(' ')].join(' '));
+      return w.every(function(x){return h.indexOf(x)>=0;});
+    });
+    if(!r.length){out.appendChild(libEl('div','empty','No encontré libros con esa búsqueda.'));return;}
+    if(!w.length&&!libTema){
+      list('Los más recomendados',r.filter(function(b){return b.courses.length>=LIB_TOP;}));
+      list('Los demás',r.filter(function(b){return b.courses.length<LIB_TOP;}));
+    }else{
+      out.appendChild(libEl('div','lib-count',r.length===1?'1 libro':r.length+' libros'));
+      list('',r);
+    }
+  }
+  inp.oninput=function(){libQuery=inp.value;draw();};
+  draw();
+  libShow();
+}
+function openBook(b,fromCourse){
+  var o={libro:b.slug};
+  if(!fromCourse&&new URLSearchParams(location.search).get('biblioteca'))o.biblioteca='1';
+  history.pushState({lib:1,from:fromCourse||''},'',libUrl(o));
+  drawBook(b,fromCourse);
+}
+function drawBook(b,fromCourse){
+  var p=libPanel();
+  p.appendChild(libEl('div','detail-cat',b.tema));
+  p.appendChild(libEl('div','detail-title',b.title));
+  p.appendChild(libEl('div','detail-desc',b.why));
+  var m=libEl('dl','lib-meta');
+  [['Autor',b.author],['Título original',b.orig],['Primera publicación',b.year]].forEach(function(x){
+    if(x[1]){m.appendChild(libEl('dt','',x[0]));m.appendChild(libEl('dd','',x[1]));}
+  });
+  p.appendChild(m);
+  p.appendChild(libEl('div','detail-section-title',b.courses.length===1?'por qué lo recomienda el curso':'por qué lo recomienda cada curso ('+b.courses.length+')'));
+  var l=libEl('div','lib-list');
+  b.courses.slice().sort(function(x,y){
+    return(y===fromCourse)-(x===fromCourse)||(!!libFindCourse(y))-(!!libFindCourse(x));
+  }).forEach(function(n){
+    var r=libEl('div','lib-rel'),c=libFindCourse(n);
+    r.appendChild(libEl('div','lib-rel-t',n));
+    if(b.rel[n])r.appendChild(libEl('div','lib-rel-x',b.rel[n]));
+    if(c&&n!==fromCourse){
+      var a=libEl('button','lib-link','Abrir este curso →');
+      a.onclick=function(){libHide();openDetail(c);};
+      r.appendChild(a);
+    }else if(!c)r.appendChild(libEl('div','lib-off','Este curso aún no está en MindStack.'));
+    l.appendChild(r);
+  });
+  p.appendChild(l);
+  libShow();
+}
+function libForCourse(course){
+  var k=libKey(course.title),name='';
+  var bs=LIB.filter(function(b){return b.courses.some(function(n){if(libKey(n)===k){name=n;return true;}return false;});});
+  if(!bs.length)return null;
+  var w=libEl('div');
+  w.style.marginBottom='1.5rem';
+  w.appendChild(libEl('div','detail-section-title','libros de este curso ('+bs.length+')'));
+  var l=libEl('div','lib-list');
+  function add(arr){arr.forEach(function(b){l.appendChild(libItem(b,'lib-item',function(){openBook(b,name);}));});}
+  add(bs.slice(0,5));
+  w.appendChild(l);
+  if(bs.length>5){
+    var more=libEl('button','lib-link','Ver los '+bs.length+' libros');
+    more.onclick=function(){add(bs.slice(5));more.remove();};
+    w.appendChild(more);
+  }
+  return w;
+}
+function libRoute(){
+  var p=new URLSearchParams(location.search),s=p.get('libro');
+  if(s){
+    var b=LIB.find(function(x){return x.slug===s;});
+    if(b){drawBook(b,(history.state&&history.state.from)||'');return;}
+  }
+  if((s||p.get('biblioteca'))&&LIB.length){drawLibrary();return;}
+  libHide();
+}
+window.addEventListener('popstate',libRoute);
 fetchCourses();
 initStatsMobile();
 </script>
