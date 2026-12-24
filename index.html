@@ -6,13 +6,17 @@
 <meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <title>MindStack — Lo que aprendo, organizado para que a ti también te sirva</title>
 <meta name="description" content="Resúmenes de cursos de tecnología, IA y productividad. Escucha el podcast, lee el resumen y comparte lo que aprendiste.">
-<meta property="og:title" content="MindStack — Lo que aprendo, organizado para que a ti también te sirva">
-<meta property="og:description" content="Resúmenes de cursos de tecnología, IA y productividad. Escucha el podcast, lee el resumen y comparte lo que aprendiste.">
-<meta property="og:image" content="https://camiloplata.github.io/mindstack/og-image.jpg">
+<!-- Temporada: al pasar Reyes, volver a og-image.jpg y a los textos de <title> y description -->
+<meta property="og:title" content="MindStack: este regalo no se devuelve">
+<meta property="og:description" content="40 cursos y 147 libros para leer o escuchar. Gratis y sin registro.">
+<meta property="og:image" content="https://camiloplata.github.io/mindstack/og-navidad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un bombillo navideño feliz sale de un regalo del que vuelan libros y cursos">
 <meta property="og:url" content="https://camiloplata.github.io/mindstack/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://camiloplata.github.io/mindstack/og-image.jpg">
+<meta name="twitter:image" content="https://camiloplata.github.io/mindstack/og-navidad.jpg">
 <link rel="icon" type="image/png" href="logo.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDRZRLKV88"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LDRZRLKV88');</script>
@@ -178,6 +182,7 @@ audio{display:none;}
 .about-logo-img{width:64px;height:64px;border-radius:14px;margin-bottom:1rem;}
 .about-logo-name{font-family:'Syne',sans-serif;font-size:30px;font-weight:700;margin-bottom:10px;}
 .about-tagline{font-size:15px;color:var(--text2);line-height:1.5;max-width:380px;}
+.share-page{display:flex;justify-content:center;padding:0 0 1.75rem;}.share-page .btn{margin:0;width:min(360px,100%);}
 /* apoyo */
 .cup .st{animation:cupSt 2.8s ease-in-out infinite;}.cup .st2{animation-delay:.6s;}
 @keyframes cupSt{0%,100%{opacity:.35;transform:translateY(1.5px);}50%{opacity:1;transform:translateY(-1px);}}
@@ -559,6 +564,7 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
       <p class="about-body">Esto es por aprender y compartir, y es gratis. Pero los trasnochos piden tinto: invítame uno, con el valor que quieras.</p>
       <button class="btn btn-primary sup-btn" style="margin-top:1rem;" onclick="openSupport('que_es')">Invítame un tinto</button>
     </div>
+    <div class="share-page" style="margin-top:2rem;"><button class="btn btn-primary lib-share" onclick="shareMindStack('que_es')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartir MindStack</button></div>
     <div class="about-footer">escucha · lee · comparte</div>
   </div>
 </div>
@@ -2071,12 +2077,33 @@ function supCopy(){
   }
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(APOYO.llave).then(ok,manual);else manual();
 }
-function shareMindStack(from){
-  var u='https://camiloplata.github.io/mindstack/',t='Resúmenes de cursos y libros para leer o escuchar, gratis:';
-  supTrack('apoyo_compartir',{origen:from});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:'MindStack',text:t,url:u}).catch(function(){});
-  navigator.clipboard.writeText(t+' '+u).then(function(){showToast('Enlace copiado');},function(){showToast('No se pudo copiar');});
+/* Tarjeta de temporada para compartir la página. Después de "hasta" se comparte solo el texto con el enlace. */
+var FIESTA={img:'mindstack-navidad.jpg',hasta:new Date(2027,0,7),texto:'Este año no regalo medias. Regalo 40 cursos y 147 libros para leer o escuchar, gratis y sin registro:',file:null};
+function fiestaOn(){return FIESTA.img&&Date.now()<FIESTA.hasta;}
+function fiestaFile(){
+  if(!fiestaOn())return Promise.resolve(null);
+  return FIESTA.file||(FIESTA.file=fetch(FIESTA.img).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return new File([b],FIESTA.img,{type:'image/jpeg'});}).catch(function(){FIESTA.file=null;return null;}));
 }
+function shareMindStack(from){
+  var u='https://camiloplata.github.io/mindstack/',t=fiestaOn()?FIESTA.texto:'Resúmenes de cursos y libros para leer o escuchar, gratis:',msg=t+'\n'+u;
+  var phone=matchMedia('(pointer:coarse)').matches;
+  supTrack('apoyo_compartir',{origen:from});
+  function plain(){
+    if(phone&&navigator.share)return navigator.share({title:'MindStack',text:t,url:u}).catch(function(){});
+    return navigator.clipboard.writeText(msg).then(function(){showToast('Mensaje copiado');},function(){showToast('No se pudo copiar');});
+  }
+  return fiestaFile().then(function(f){
+    if(!f)return plain();
+    if(phone&&navigator.canShare&&navigator.canShare({files:[f]}))
+      return navigator.share({files:[f],text:msg}).catch(function(e){if(e&&e.name!=='AbortError')return plain();});
+    if(phone)return plain();
+    var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+    return navigator.clipboard.writeText(msg).then(function(){showToast('Imagen descargada y mensaje copiado');},function(){showToast('Imagen descargada');});
+  });
+}
+/* lista antes del toque: el menú del teléfono exige respuesta inmediata */
+window.addEventListener('load',function(){setTimeout(fiestaFile,4000);});
 /* Apertura automática: cuenta solo uso real y espera una pausa (nada abierto, sin audio, sin escribir) */
 function supMem(v){
   try{
@@ -2608,6 +2635,7 @@ initStatsMobile();
     <p>Hecho con ganas de compartir y niveles cuestionables de cafeína.</p>
     <button class="btn btn-primary" onclick="openSupport('pie')">Invítame un tinto</button>
   </div>
+  <div class="share-page"><button class="btn btn-primary lib-share" onclick="shareMindStack('pie')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartir MindStack</button></div>
   <div class="footer-slogan">escucha · lee · comparte</div>
   <div class="footer-copy">© 2026 MindStack</div>
 </footer>
