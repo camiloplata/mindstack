@@ -339,6 +339,11 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .lib-rel-t{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px;}
 .lib-rel-x{font-size:14px;color:var(--text2);line-height:1.65;}
 .lib-link{background:none;border:none;padding:8px 0 0;color:#AFA9EC;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.lib-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:1.75rem;}
+.lib-lk{display:flex;flex-direction:column;gap:2px;background:#7F77DD18;border:0.5px solid #7F77DD70;border-radius:10px;padding:12px 14px;text-decoration:none;}
+.lib-lk:hover{background:#7F77DD30;}
+.lib-lk-t{font-size:14px;font-weight:500;color:var(--text);}
+.lib-lk-s{font-size:12px;color:var(--text2);}
 .lib-sum:not(:empty){margin-bottom:1.75rem;}
 .lib-sum-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
 .lib-sum-hdr .detail-section-title{margin:0;}
@@ -1771,6 +1776,7 @@ function initStatsMobile(){
 /* ===== Biblioteca de libros (datos: tabla "Biblioteca" en Notion) ===== */
 var LIB=[],libQuery='',libTema='',LIB_TOP=3;
 function libText(p){return p&&(p.rich_text||p.title)?(p.rich_text||p.title).map(function(x){return x.plain_text;}).join(''):'';}
+function libHref(p){var u=(p&&p.url)||'';return/^https:\/\//i.test(u)?u:'';}
 function applyBooksData(data){
   var seen={};
   LIB=(data.results||[]).filter(function(p){return p.properties&&p.properties['Título']&&p.properties['Título'].title&&p.properties['Título'].title.length&&p.properties['Tema'];}).map(function(p){
@@ -1779,6 +1785,7 @@ function applyBooksData(data){
     return{
       id:p.id,title:libText(r['Título']),orig:libText(r['Título original']),author:libText(r['Autor']),year:libText(r['Primera publicación']),
       tema:(r['Tema'].select&&r['Tema'].select.name)||'',why:libText(r['Por qué leerlo']),
+      video:libHref(r['Video en español']),buy:libHref(r['Comprar en Colombia']),
       courses:((r['Cursos']&&r['Cursos'].multi_select)||[]).map(function(o){return o.name;}),rel:rel
     };
   }).sort(function(a,b){return b.courses.length-a.courses.length||a.title.localeCompare(b.title,'es');});
@@ -1910,6 +1917,12 @@ function openBook(b,fromCourse){
   history.pushState({lib:1,from:fromCourse||''},'',libUrl(o));
   drawBook(b,fromCourse);
 }
+function libLink(u,t,sub){
+  var a=libEl('a','lib-lk');
+  a.href=u.replace(/#(tema|en-ingles)$/,'');a.target='_blank';a.rel='noopener noreferrer';
+  a.appendChild(libEl('span','lib-lk-t',t));a.appendChild(libEl('span','lib-lk-s',sub));
+  return a;
+}
 var LIB_SUM={};
 function libSummary(b,box){
   if(!b.id)return;
@@ -1941,6 +1954,12 @@ function drawBook(b,fromCourse){
     if(x[1]){m.appendChild(libEl('dt','',x[0]));m.appendChild(libEl('dd','',x[1]));}
   });
   p.appendChild(m);
+  if(b.video||b.buy){
+    var lk=libEl('div','lib-links');
+    if(b.video)lk.appendChild(libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':'Video resumen','YouTube, en español'));
+    if(b.buy)lk.appendChild(libLink(b.buy,'Comprar en Colombia',(b.buy.indexOf('librerianacional')>0?'Librería Nacional':b.buy.indexOf('buscalibre')>0?'Buscalibre':'Librería')+(/#en-ingles$/.test(b.buy)?', edición en inglés':'')));
+    p.appendChild(lk);
+  }
   var sum=libEl('div','lib-sum');
   p.appendChild(sum);
   libSummary(b,sum);
