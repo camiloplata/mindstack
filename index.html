@@ -519,6 +519,38 @@ body.searching .fx-libro{display:none;}
 @media(max-width:600px){.fx-tira{height:104px;}.fx-bom{width:84px;height:92px;margin-left:-42px;}.fx-globo{left:calc(50% + 46px);top:28px;max-width:calc(50vw - 56px);}.fx-caja{width:55px;height:52px;right:8px;}.fx-llama{left:auto;top:auto;right:73px;bottom:calc(100% + 5px);max-width:none;}.fx-libro{flex-direction:column;align-items:stretch;gap:.8rem;}.fx-libro-a .btn{flex:1;justify-content:center;}}
 @media(prefers-reduced-motion:reduce){.fx-mini,.fx-bom,.fx-bom.fx-sacude,.fx-on .fx-mini .fx-luz,.fx-caja.fx-salta svg,.fx-caja.asoma svg,.fx-caja::before,.fx-libro{animation:none;}.fx-tapa{transition:none;}}
 @media(max-width:370px){.search-eyebrow{font-size:10px;letter-spacing:.6px;}}
+/* ---------- ¿Qué aprendo hoy? ---------- */
+.hoy{padding:1.5rem 2rem .25rem;}.hoy:empty{display:none;}
+body.searching .hoy{display:none!important;}
+.hoy-c{position:relative;border:1px solid var(--border2);border-radius:18px;background:var(--bg2);padding:1.4rem 1.5rem;overflow:hidden;scroll-margin-top:90px;}
+.hoy-c:before{content:"";position:absolute;left:-60px;top:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(239,159,39,.30),rgba(239,159,39,0) 68%);opacity:0;transition:opacity .5s;pointer-events:none;}
+.hoy-c.on:before{opacity:1;}
+.hoy-top{position:relative;display:flex;align-items:center;gap:1.1rem;}
+.hoy-b{width:84px;height:92px;flex-shrink:0;overflow:visible;}
+.hoy-c.piensa .hoy-b{animation:hoyP .16s linear infinite alternate;}@keyframes hoyP{from{transform:rotate(-4deg);}to{transform:rotate(4deg);}}
+.hoy-c.on .hoy-b{animation:hoyS .5s ease-out;}@keyframes hoyS{0%{transform:scale(.86);}45%{transform:scale(1.12);}100%{transform:none;}}
+.hoy-h{flex:1;min-width:0;}
+.hoy-t{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;line-height:1.25;color:var(--text);outline:none;}
+.hoy-s{font-size:14px;line-height:1.55;color:var(--text2);margin-top:5px;}
+.hoy .hoy-go{min-height:46px;padding:0 22px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;}
+.hoy-body{position:relative;}
+.hoy-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:1.15rem;}
+.hoy-op{display:flex;align-items:center;gap:11px;min-height:58px;padding:10px 14px;text-align:left;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font:500 15px/1.3 'DM Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s;}
+.hoy-op:hover,.hoy-op:focus-visible{border-color:var(--c,var(--purple));background:color-mix(in srgb,var(--c,#7F77DD) 12%,var(--bg3));}
+.hoy-op i{font-style:normal;font-size:21px;flex-shrink:0;}.hoy-op small{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:2px;}
+.hoy-pie{display:flex;justify-content:space-between;gap:12px;margin-top:.7rem;}
+.hoy-l{background:none;border:none;color:var(--text2);font:400 14px 'DM Sans',sans-serif;cursor:pointer;padding:11px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#555;}.hoy-l:hover{color:var(--text);}
+.hoy-r{margin-top:1.15rem;border:1px solid var(--c);border-radius:14px;padding:1.15rem 1.2rem;background:color-mix(in srgb,var(--c) 9%,var(--bg3));animation:hoyIn .35s ease-out;}@keyframes hoyIn{from{opacity:0;transform:translateY(10px);}}
+.hoy-r-k{font-size:13px;color:var(--c);font-weight:500;margin-bottom:6px;}
+.hoy-r-t{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;line-height:1.3;color:var(--text);overflow-wrap:anywhere;}
+.hoy-r-a{font-size:13px;color:var(--text2);margin-top:4px;}
+.hoy-r-p{font-size:15px;line-height:1.55;color:#d4d4d4;margin-top:.7rem;}
+.hoy-r-b{display:flex;gap:9px;flex-wrap:wrap;margin-top:1.05rem;}
+.hoy .hoy-otra{background:transparent;color:var(--text);border:1px solid #3a3a3a;}
+.hoy-3{display:grid;gap:9px;margin-top:1.15rem;}
+@media(max-width:900px){.hoy-ops{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.hoy{padding:1.1rem 1rem .25rem;}.hoy-c{padding:1.15rem 1rem;}.hoy-top{gap:.8rem;}.hoy-b{width:66px;height:74px;}.hoy-t{font-size:19px;}.hoy-ini .hoy-top{flex-wrap:wrap;}.hoy-ini .hoy-go{width:100%;}.hoy-ops{grid-template-columns:minmax(0,1fr);}.hoy-op{min-height:54px;}.hoy-r-b .btn{flex:1 1 auto;}}
+@media(prefers-reduced-motion:reduce){.hoy *{animation:none!important;transition:none!important;}}
 </style>
 </head>
 <body>
@@ -563,6 +595,7 @@ body.searching .fx-libro{display:none;}
   </div>
 </div>
 <div class="sr" id="searchResults" role="region" aria-label="Resultados de la búsqueda"></div>
+<div id="hoy" class="hoy"></div>
 <div id="newSection" class="new-section"></div>
 <div id="libHome" class="lib-home"></div>
 <div class="sup-home"><div class="sup-card sup-grad" id="supHome">
@@ -881,6 +914,7 @@ function applyCoursesData(data){
   renderCategoryCards();
   renderNewSection();
   applyBooksData(data);
+  if(window.HOY&&HOY.pinta)HOY.pinta();
   var ey=document.getElementById('searchEyebrow');
   if(ey)ey.textContent='Busca entre '+allCourses.length+' cursos'+(LIB.length?' y '+LIB.length+' libros':'');
   SR.voc=null;
@@ -2918,6 +2952,171 @@ initStatsMobile();
     },{passive:true});
     document.documentElement.addEventListener('mouseleave',function(){pu.classList.remove('ver');});
   }
+})();
+
+/* ---------- ¿Qué aprendo hoy? ----------
+   Dos preguntas y una sola recomendación. Cada necesidad trae sus cursos en orden (de lo más básico a lo más avanzado)
+   como [título en Notion, razón] y sus libros. Un curso nuevo que no esté aquí entra solo, al final de la necesidad de su categoría. */
+var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'trabajo',tech:'crear'},nec:[
+ {k:'ia',i:'🤖',t:'Usar la IA sin enredos',c:'#A8D468',cs:[
+  ['Curso de Introducción a la Inteligencia Artificial (2026-07)','Es el mejor punto de partida: la usas en tareas reales de tu semana desde la primera clase.'],
+  ['Inteligencia Artificial para Todos','No pide saber nada técnico. Te da la base para entender de qué habla todo el mundo.'],
+  ['Curso de ChatGPT','Es la herramienta más conocida. Aquí le sacas más que respuestas sueltas.'],
+  ['Curso de Pensamiento Crítico para usar Inteligencia Artificial','Antes de creerle todo a la IA, conviene saber cuándo dudar.'],
+  ['Curso de Prompt Engineering','Si la IA te responde cualquier cosa, casi siempre es por cómo le preguntas.'],
+  ['Curso de Gemini','Si vives en Gmail, Docs y Sheets, esta IA ya está ahí esperándote.'],
+  ['Curso de Perplexity AI','Para buscar con fuentes a la vista y dejar de abrir veinte pestañas.'],
+  ['Curso de Claude AI','Para analizar textos, resumir y crear cosas que puedes usar de una vez.'],
+  ['Curso de Claude AI 2026','El paso siguiente: que la IA entregue trabajo terminado, no solo respuestas.'],
+  ['Curso de tips y trucos de IA','Ya la usas. Con estos trucos la vas a usar mejor.']],
+  ls:['Cointeligencia','Inteligencia artificial: guía para seres pensantes','Máquinas predictivas','Superpotencias de la inteligencia artificial','Vida 3.0'],tm:['Inteligencia artificial y tecnología']},
+ {k:'tiempo',i:'⚡',t:'Ahorrar tiempo y automatizar',c:'#5BB8D4',cs:[
+  ['Curso de Gestión Efectiva del Tiempo 1 2019','Primero ordena tu tiempo. Después automatiza lo que sí valga la pena.'],
+  ['Curso de Herramientas No-Code para la Productividad','Quita de encima lo repetitivo sin escribir una línea de código.'],
+  ['Curso de Microsoft 365 Copilot','Si trabajas en Word, Excel y Outlook, aquí se te va buena parte del día.'],
+  ['Notion Second Brain','Un solo lugar para notas, tareas y proyectos, en vez de diez.'],
+  ['Curso de Microsoft Teams','Para que las reuniones y los chats del trabajo te quiten menos tiempo.'],
+  ['Curso de Power Apps y Power Automate','Lo que haces igual todos los días lo puede hacer un flujo por ti.'],
+  ['Automatizaciones con n8n','Conecta tus aplicaciones para que se pasen la información solas.'],
+  ['Copilot studio','Crea un asistente que conozca la información de tu trabajo.'],
+  ['Curso de Claude Duet','Le das el objetivo y el trabajo avanza aunque no estés pendiente.']],
+  ls:['Hábitos atómicos','Organízate con eficacia','Esencialismo','El principio 80/20','El ejecutivo eficaz'],tm:['Productividad y hábitos']},
+ {k:'crear',i:'🛠️',t:'Crear apps y entender la tecnología',c:'#E89AC4',cs:[
+  ['Mindstack: Tu Primer Mapa del Mundo Digital','Empieza por el mapa: qué hay dentro de un computador y para qué sirve cada cosa.'],
+  ['Curso de Fundamentos de Computación e Informática','Lo esencial para manejar tu computador con confianza y más seguro.'],
+  ['Curso de Vibe Coding para Crear Apps sin Programar','Haz tu primera aplicación contándole a la IA lo que quieres.'],
+  ['Curso de Fundamentos de Ingeniería de Software','Cómo funciona de verdad lo que usas todos los días, de internet a los chips.'],
+  ['Curso de Claude Code para No Programadores','Programar sin ser programador: tú explicas y la IA construye.'],
+  ['UX/UI Diseño de experiencias de usuario (UX) e interfaces (UI)','Para que lo que hagas se entienda y dé gusto usarlo.'],
+  ['Curso frontend developer','Si ya programas algo, este es el paso para hacer páginas rápidas y bien hechas.'],
+  ['Desarrollo de Chatbots con OpenAI','El más técnico de la lista: pide saber algo de Python.']],
+  ls:['El método Lean Startup','The Phoenix Project','De cero a uno','Enganchado','Accelerate'],tm:[]},
+ {k:'trabajo',i:'🚀',t:'Crecer en el trabajo y liderar',c:'#F0997B',cs:[
+  ['Curso de Comunicación Asertiva','Decir las cosas claras y sin pelear te sirve desde hoy, con cualquiera.'],
+  ['Curso de optimización de Linkedin','Tu perfil habla por ti cuando no estás. Que diga algo bueno.'],
+  ['Adaptabilidad y Flexibilidad para el Crecimiento Personal','Cuando todo cambia en el trabajo, esto te ayuda a no quedarte quieto.'],
+  ['Curso de Growth Mindset para Equipos','Para probar, aprender y mejorar con tu equipo sin esperar permiso.'],
+  ['Cultura Organizacional','Entiende lo que nadie dice en tu empresa, pero todos hacen.'],
+  ['Filosofía para Managers','Liderar también es hacer buenas preguntas. Los filósofos llevan siglos en eso.'],
+  ['Transformación Digital para Empresas con IA','Si te toca mover a toda una empresa, aquí hay un camino.']],
+  ls:['Inteligencia emocional','Conversaciones difíciles','Las cinco disfunciones de un equipo','Franqueza radical','Rompe la barrera del no'],tm:['Liderazgo y equipos','Comunicación y negociación']},
+ {k:'plata',i:'💰',t:'Manejar mejor la plata y los números',c:'#EF9F27',cs:[
+  ['Curso de Finanzas Personales con Inteligencia Artificial','Empieza por tu bolsillo: averigua a dónde se va tu sueldo.'],
+  ['Curso de Análisis Financiero en Excel','Aprende a leer si un negocio está sano, más allá de si vende.'],
+  ['Inteligencia Artificial para Finanzas','Pon a la IA a ayudarte con los análisis que hoy haces a mano.'],
+  ['Curso de IA para Contabilidad','Menos digitar y cruzar. La IA propone y tú decides.'],
+  ['Curso de Business Intelligence y Deep Research con IA','Convierte datos sueltos en respuestas que puedas sustentar.']],
+  ls:['La psicología del dinero','La bolsa o la vida','El millonario de al lado','Te enseñaré a ser rico','Storytelling con datos'],tm:['Finanzas personales','Datos y visualización']},
+ {k:'estudio',i:'🧠',t:'Estudiar y recordar mejor',c:'#AFA9EC',cs:[
+  ['Curso de Técnicas Efectivas de Estudio','Subrayar no basta. Aquí ves qué sí funciona para que se te quede.'],
+  ['Curso de Comprensión Lectora: Retén lo que Aprendes','Para cuando terminas la página y no te acuerdas de lo que leíste.'],
+  ['Curso para Aprender en Línea Efectivamente','Para terminar los cursos que empiezas, no solo empezarlos.']],
+  ls:['Los desafíos de la memoria','Superficiales','El valor de la atención','Número uno','Enfócate'],tm:[]}
+],min:{"Adiós_al_maquillaje_digital_en_noventa_días":16,"Agentes_de_IA_que_mueven_tu_ratón":23,"Ahorra_dos_semanas_con_Microsoft_365_Copilot":25,"Ciencia_para_no_olvidar_lo_leído":25,"Claves_científicas_para_aprender_de_verdad":30,"Construye_tu_segundo_cerebro_digital_en_Notion":19,"Crea_apps_financieras_con_Vibe_Coding":25,"Crea_flujos_que_razonan_con_n8n":17,"Crea_tu_propia_IA_sin_saber_programar":28,"Cómo_delegar_objetivos_a_la_IA":14,"Cómo_funcionan_los_agentes_y_modelos_IA":13,"Cómo_se_construyen_los_asistentes_de_IA":26,"Cómo_un_simple_click_te_conecta_con_el_mundo":30,"De_simples_chatbots_a_agentes_autónomos":21,"Deja_de_ser_invisible_para_los_reclutadores":16,"Del_silicio_a_la_inteligencia_artificial":16,"Domina_la_IA_con_interrogación_secuencial":22,"Evita_que_la_IA_atrofie_tu_cerebro":18,"Filosofía_para_liderar_donde_el_Excel_falla":32,"Gemini_y_la_oficina_sin_fricción":25,"Hackea_tu_biología_para_dominar_el_cambio":28,"Hardware_software_y_claves_de_ciberseguridad":34,"IA_aplicada_al_análisis_financiero_real":28,"IA_para_decisiones_de_negocio_sin_alucinaciones":34,"Ingeniería_de_instrucciones_y_modelos_de_razonamiento":19,"Inteligencia_artificial_en_el_cierre_contable":20,"La_IA_real_sin_ciencia_ficción":18,"La_IA_solo_amplifica_tus_errores_actuales":17,"La_cultura_real_tras_los_pósteres":17,"La_ingeniería_detrás_de_cada_milisegundo":36,"La_revolución_de_Microsoft_Power_Platform":27,"Neurociencia_y_herramientas_de_comunicación_asertiva":29,"Organiza_Teams_y_automatiza_tu_trabajo":24,"Perplexity_investiga_y_redacta_informes_automáticamente":12,"Por_qué_estar_ocupado_no_es_productivo":19,"Por_qué_la_IA_alucina_por_diseño":22,"Por_qué_quiebran_empresas_rentables_sin_caja":20,"Por_qué_subrayar_no_sirve_para_aprender":23,"Programa_en_lenguaje_natural_con_Claude_Code":31,"Recupera_un_mes_de_vida_con_No-Code":30,"Tus_finanzas_en_piloto_automático_con_IA":25,"UX_y_UI_para_productos_de_IA":17}};
+(function(){
+  var caja=document.getElementById('hoy');if(!caja)return;
+  var FORMAS=[['leer','📖','Leer algo corto','El resumen de un libro, unos 2 minutos'],['oir','🎧','Escuchar','Un podcast, unos 20 minutos'],['curso','🎓','Aprender con calma','Un curso, a tu ritmo']];
+  var nec=null,forma='',vistas=[],turno=0;
+  function memoria(v){try{if(v)localStorage.setItem(HOY.mem,JSON.stringify(v));return JSON.parse(localStorage.getItem(HOY.mem)||'[]')||[];}catch(e){return memoria.v||[];}}
+  /* Bombillo propio: no depende de los adornos de temporada */
+  var F_='M-62-78C-112-20-104 66 0 168C104 66 112-20 62-78Z';
+  function bombi(m){
+    var on=m==='on',ink='#0f0f12',w='#f4f4f6',c=on?'#FFD68A':'#8d8d9c',e='',up=m!=='off';
+    [-1,1].forEach(function(s){var x=s*35;
+      if(on)e+='<path d="M'+(x-20)+' 6Q'+x+' -22 '+(x+20)+' 6" stroke="'+ink+'" stroke-width="10" fill="none" stroke-linecap="round"/>';
+      else e+='<ellipse cx="'+x+'" rx="21" ry="'+(m==='piensa'?24:19)+'" fill="'+w+'"/><circle cx="'+(x+(m==='piensa'?0:6))+'" cy="'+(m==='piensa'?-9:2)+'" r="9" fill="'+ink+'"/><path d="M'+(x-20)+' '+(m==='piensa'?-42:-31)+'Q'+x+' '+(m==='piensa'?-54:-40)+' '+(x+20)+' '+(m==='piensa'?-42:-31)+'" stroke="'+w+'" stroke-width="9" fill="none" stroke-linecap="round"/>';});
+    e+=on?'<path d="M-30 32Q0 76 30 32Z" fill="'+ink+'"/>':m==='piensa'?'<circle cy="52" r="10" fill="'+ink+'" stroke="'+w+'" stroke-width="6"/>':'<path d="M-22 46Q0 60 22 46" stroke="'+w+'" stroke-width="9" fill="none" stroke-linecap="round"/>';
+    return '<defs><radialGradient id="hoyOn" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#FFF1CF"/><stop offset=".45" stop-color="#FFC861"/><stop offset="1" stop-color="#EF9F27"/></radialGradient><radialGradient id="hoyOff" cx=".38" cy=".25" r=".95"><stop offset="0" stop-color="#4a4a55"/><stop offset=".6" stop-color="#2b2b33"/><stop offset="1" stop-color="#1d1d23"/></radialGradient></defs>'
+      +'<rect x="-48" y="-142" width="96" height="70" rx="14" fill="#3c3c46"/><path d="M-48-120H48M-48-98H48" stroke="#25252c" stroke-width="7"/><path d="'+F_+'" fill="url(#'+(on?'hoyOn':'hoyOff')+')" stroke="'+(on?'#FFE2A6':'#6a6a78')+'" stroke-width="5"/><path d="M-66-44C-84-8-78 34-52 72" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity="'+(on?.75:.18)+'"/><g transform="translate(0 -14)">'+e+'</g>'
+      +'<g fill="none" stroke-linecap="round" stroke="'+c+'" stroke-width="15">'+(up?'<path d="M-84 30C-130 20-148-30-150-66"/><path d="M84 30C130 20 148-30 150-66"/>':'<path d="M-84 30C-124 44-138 76-134 108"/><path d="M84 30C124 44 138 76 134 108"/>')+'</g>'
+      +(up?'<circle cx="-150" cy="-72" r="14" fill="'+c+'"/><circle cx="150" cy="-72" r="14" fill="'+c+'"/>':'<circle cx="-134" cy="112" r="14" fill="'+c+'"/><circle cx="134" cy="112" r="14" fill="'+c+'"/>');
+  }
+  function titulo(c){return c.title.replace(/^Curso (de |para )?/,'').replace(/ (1 2019|\(2026-07\))$/,'').replace(/^./,function(x){return x.toUpperCase();});}
+  function pista(c){var n=decodeURIComponent((c.podcast||'').split('?')[0].split('/').pop()).replace(/\.\w+$/,'');return{n:n.normalize('NFC'),t:n.replace(/_/g,' ').trim()};}
+  function pide(n,f){ /* lista ordenada de lo que se puede recomendar */
+    var o=[],ya={};
+    if(f==='leer'){
+      n.ls.forEach(function(t){var b=LIB.find(function(b){return norm(b.title)===norm(t);});if(b){ya[b.slug]=1;o.push(b);}});
+      LIB.forEach(function(b){if(!ya[b.slug]&&n.tm.indexOf(b.tema)>=0)o.push(b);});
+      return o.map(function(b){var h=libHook(b);return{id:'l:'+b.slug,b:b,k:'📖 Lee esto · 2 min',t:b.title,a:b.author,p:h.small?h.big+' '+h.small:h.big,go:'Leer el resumen'};});
+    }
+    n.cs.forEach(function(x){var c=allCourses.find(function(c){return norm(c.title)===norm(x[0]);});if(c){ya[c.id]=1;o.push([c,x[1]]);}});
+    allCourses.forEach(function(c){if(ya[c.id]||HOY.cat[c.cat]!==n.k)return;
+      if(HOY.nec.some(function(m){return m.cs.some(function(x){return norm(x[0])===norm(c.title);});}))return;
+      o.push([c,(c.desc.match(/^.*?[.!?](?=\s|$)/)||[c.desc])[0]]);});
+    return o.filter(function(x){return f!=='oir'||x[0].podcast;}).map(function(x){var c=x[0],q=pista(c),mi=HOY.min[q.n];
+      return f==='oir'?{id:'o:'+c.id,c:c,k:'🎧 Escucha esto'+(mi?' · '+mi+' min':''),t:q.t,a:'Del curso: '+titulo(c),p:x[1],go:'Escuchar ahora'}
+        :{id:'c:'+c.id,c:c,k:'🎓 Haz este curso',t:titulo(c),a:'Con lecturas'+(c.podcast?' y podcast':'')+' en español',p:x[1],go:'Empezar'};});
+  }
+  function escoge(){
+    var l=pide(nec,forma),m=memoria(),usa=function(r){return vistas.some(function(v){return v.id===r.id;});};
+    var r=l.find(function(r){return !usa(r)&&m.indexOf(r.id)<0;});
+    if(!r){var ids=l.map(function(r){return r.id;});m=m.filter(function(x){return ids.indexOf(x)<0;});r=l.find(function(r){return !usa(r);});}
+    if(r){m.push(r.id);memoria.v=m;memoria(m);vistas.push(r);}
+    return r;
+  }
+  function marco(cara,t,s,clase){
+    caja.innerHTML='';
+    var c=libEl('div','hoy-c '+(clase||'')),top=libEl('div','hoy-top'),h=libEl('div','hoy-h'),tt=libEl('div','hoy-t',t),b=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    b.setAttribute('class','hoy-b');b.setAttribute('viewBox','-168 -146 336 320');b.setAttribute('aria-hidden','true');b.innerHTML=bombi(cara);
+    tt.setAttribute('role','heading');tt.setAttribute('aria-level','2');tt.tabIndex=-1;
+    h.appendChild(tt);if(s)h.appendChild(libEl('div','hoy-s',s));
+    top.appendChild(b);top.appendChild(h);c.appendChild(top);caja.appendChild(c);
+    c.top=top;c.foco=tt;return c;
+  }
+  function ver(c){c.foco.focus({preventScroll:true});var y=c.getBoundingClientRect(),H=document.querySelector('header').offsetHeight;if(y.top<H||y.bottom>innerHeight)window.scrollTo({top:Math.max(0,window.scrollY+y.top-H-12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  function op(i,t,s,color,fn){var b=libEl('button','hoy-op'),x=libEl('span','',t);b.type='button';b.style.setProperty('--c',color);var ic=libEl('i','',i);ic.setAttribute('aria-hidden','true');b.appendChild(ic);if(s)x.appendChild(libEl('small','',s));b.appendChild(x);b.onclick=fn;return b;}
+  function enlace(t,fn){var b=libEl('button','hoy-l',t);b.type='button';b.onclick=fn;return b;}
+  function inicio(){
+    if(!allCourses.length)return;
+    nec=null;forma='';vistas=[];turno++;
+    var c=marco('off','¿Qué aprendo hoy?','Hay '+allCourses.length+' cursos'+(LIB.length?' y '+LIB.length+' libros':'')+'. Escoger cansa: dos toques y te digo por dónde arrancar.','hoy-ini');
+    var b=libEl('button','btn btn-primary hoy-go','Escoge por mí');b.type='button';b.onclick=function(){supTrack('que_aprendo',{paso:'abrir'});paso1();};
+    c.top.appendChild(b);return c;
+  }
+  function paso1(){
+    turno++;nec=null;vistas=[];
+    var c=marco('off','¿Qué necesitas ahora?','La primera que se te venga a la cabeza.'),g=libEl('div','hoy-ops'),p=libEl('div','hoy-pie');
+    HOY.nec.forEach(function(n){g.appendChild(op(n.i,n.t,'',n.c,function(){nec=n;supTrack('que_aprendo',{paso:'necesidad',necesidad:n.k});paso2();}));});
+    p.appendChild(enlace('← Volver',function(){ver(inicio());}));p.appendChild(enlace('🎲 Sorpréndeme',function(){
+      nec=HOY.nec[Math.floor(Math.random()*HOY.nec.length)];forma=FORMAS[Math.floor(Math.random()*3)][0];supTrack('que_aprendo',{paso:'necesidad',necesidad:'sorpresa'});piensa();}));
+    c.appendChild(g);c.appendChild(p);ver(c);
+  }
+  function paso2(){
+    turno++;vistas=[];
+    var c=marco('off','¿Cómo lo quieres?',nec.i+' '+nec.t),g=libEl('div','hoy-ops'),p=libEl('div','hoy-pie');
+    FORMAS.forEach(function(f){if(f[0]==='leer'&&!LIB.length)return;g.appendChild(op(f[1],f[2],f[3],nec.c,function(){forma=f[0];supTrack('que_aprendo',{paso:'forma',forma:f[0],necesidad:nec.k});piensa();}));});
+    p.appendChild(enlace('← Volver',paso1));c.appendChild(g);c.appendChild(p);ver(c);
+  }
+  function piensa(){
+    var yo=++turno,c=marco('piensa','Déjame ver…','','piensa');ver(c);
+    setTimeout(function(){if(yo===turno)muestra(escoge());},matchMedia('(prefers-reduced-motion: reduce)').matches?0:750);
+  }
+  function abre(r){
+    supTrack('que_aprendo',{paso:'empezar',que:r.t.slice(0,90),forma:forma,necesidad:nec.k});
+    if(r.b)openBook(r.b);else openDetail(r.c,r.id.charAt(0)==='o');
+  }
+  function muestra(r){
+    if(!r){ver(inicio());return;}
+    var quedan=HOY.max-vistas.length,frase=['Esto es para ti.','¿Y qué tal esta?','La última, que escoger cansa.'][vistas.length-1]||'Esto es para ti.';
+    var c=marco('on',frase,nec.i+' '+nec.t,'on'),x=libEl('div','hoy-r'),b=libEl('div','hoy-r-b'),p=libEl('div','hoy-pie');
+    x.style.setProperty('--c',nec.c);
+    x.appendChild(libEl('div','hoy-r-k',r.k));x.appendChild(libEl('div','hoy-r-t',r.t));x.appendChild(libEl('div','hoy-r-a',r.a));x.appendChild(libEl('div','hoy-r-p',r.p));
+    var go=libEl('button','btn btn-primary hoy-go',r.go);go.type='button';go.onclick=function(){abre(r);};b.appendChild(go);
+    var o=libEl('button','btn hoy-go hoy-otra',quedan>0?'Dame otra':'Ver las tres');o.type='button';o.onclick=function(){supTrack('que_aprendo',{paso:'otra',necesidad:nec.k});if(quedan>0)piensa();else tres();};
+    if(quedan>0&&pide(nec,forma).length>vistas.length||quedan<=0)b.appendChild(o);
+    else if(vistas.length>1){o.textContent='Ver las '+(vistas.length===2?'dos':'tres');o.onclick=tres;b.appendChild(o);}
+    x.appendChild(b);c.appendChild(x);
+    p.appendChild(enlace('Empezar de nuevo',paso1));c.appendChild(p);ver(c);
+  }
+  function tres(){
+    turno++;
+    var c=marco('on','Ya van '+(vistas.length===2?'dos':'tres')+'. Escoge una y arranca.','Cualquiera es mejor que seguir buscando.','on'),g=libEl('div','hoy-3'),p=libEl('div','hoy-pie');
+    vistas.forEach(function(r){g.appendChild(op(r.k.split(' ')[0],r.t,r.a,nec.c,function(){abre(r);}));});
+    p.appendChild(enlace('Empezar de nuevo',paso1));c.appendChild(g);c.appendChild(p);ver(c);
+  }
+  HOY.pinta=function(){if(!nec&&!caja.querySelector('.hoy-ops'))inicio();};
+  if(allCourses.length)HOY.pinta();
 })();
 </script>
 <div class="platzi-overlay" id="platziOverlay">
