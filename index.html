@@ -1856,7 +1856,7 @@ renderGuides();
   });
 })();
 var TTS_BTN_LABEL='<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;opacity:0.85"><rect x="2" y="10" width="3" height="4" rx="1"/><rect x="7" y="7" width="3" height="10" rx="1"/><rect x="12" y="4" width="3" height="16" rx="1"/><rect x="17" y="7" width="3" height="10" rx="1"/></svg> Leer para mí';
-var ttsWakeLock=null,ttsCurrentChunks=null,ttsCurrentIdx=0,ttsCancelled=false,ttsRun=0;
+var ttsWakeLock=null,ttsCurrentChunks=null,ttsCurrentIdx=0,ttsCancelled=false,ttsRun=0,ttsPaused=false,ttsPos=null,ttsU=null;
 var TTS_SPEEDS=[1,1.25,1.5,1.75,2],ttsRate=1.25;
 try{var savedTtsRate=parseFloat(localStorage.getItem('tts_rate'));if(TTS_SPEEDS.indexOf(savedTtsRate)>=0)ttsRate=savedTtsRate;}catch(e){}
 function ttsMakeSpeedBtn(){
@@ -1868,17 +1868,7 @@ function ttsMakeSpeedBtn(){
     ttsRate=TTS_SPEEDS[(TTS_SPEEDS.indexOf(ttsRate)+1)%TTS_SPEEDS.length];
     b.textContent=ttsRate+'x';
     try{localStorage.setItem('tts_rate',String(ttsRate));}catch(e){}
-    if(ttsBtn&&ttsCurrentChunks){
-      ttsRun++;
-      window.speechSynthesis.cancel();
-      ttsBtn.innerHTML='⏸ Pausar';
-      var run=ttsRun;
-      setTimeout(function(){
-        if(run!==ttsRun||!ttsBtn||!ttsCurrentChunks)return;
-        window.speechSynthesis.resume();
-        ttsSpeakSegments(ttsCurrentChunks,ttsCurrentIdx,ttsBtn);
-      },120);
-    }
+    if(ttsBtn&&ttsCurrentChunks&&!ttsPaused){ttsHold();ttsResume();}
   };
   return b;
 }
@@ -1891,13 +1881,10 @@ function ttsReleaseWakeLock(){
 }
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='visible'&&ttsBtn){
+    if(ttsPaused)return;
     ttsRequestWakeLock();
-    window.speechSynthesis.resume();
     setTimeout(function(){
-      if(ttsBtn&&!window.speechSynthesis.speaking&&ttsCurrentChunks){
-        window.speechSynthesis.cancel();
-        ttsSpeakSegments(ttsCurrentChunks,ttsCurrentIdx,ttsBtn);
-      }
+      if(ttsBtn&&!ttsPaused&&!window.speechSynthesis.speaking){ttsHold();ttsResume();}
     },300);
   }
 });
@@ -1924,34 +1911,74 @@ function ttsHighlight(el){
   document.querySelectorAll('.tts-highlight').forEach(function(e){e.classList.remove('tts-highlight');});
   if(el){el.classList.add('tts-highlight');el.scrollIntoView({behavior:'smooth',block:'center'});}
 }
-function ttsSpeakSegments(segments,idx,btn){
+function ttsSpeakSegments(segments,idx,btn,from){ /* from: letra del segmento desde donde sigue */
   if(idx>=segments.length){ttsResetBtn(btn);return;}
   ttsCurrentChunks=segments;
   ttsCurrentIdx=idx;
+  from=from||0;
   var seg=segments[idx];
   ttsHighlight(seg.el);
-  var chunks=ttsChunkText(seg.text);
+  var chunks=ttsChunkText(seg.text.replace(/\s+/g,' ').trim().slice(from));
   var run=++ttsRun;
-  function speakChunk(ci){
+  function speakChunk(ci,at){
     if(ci>=chunks.length){ttsSpeakSegments(segments,idx+1,btn);return;}
-    var u=new SpeechSynthesisUtterance(chunks[ci]);
+    var u=ttsU=new SpeechSynthesisUtterance(chunks[ci]),pos=ttsPos={at:at,text:chunks[ci],rate:ttsRate,t:0,b:-1};
     u.lang='es-MX';u.rate=ttsRate;u.pitch=1.0;
     var v=ttsGetVoice();if(v){u.voice=v;u.lang=v.lang;}
-    u.onend=function(){if(ttsCancelled||run!==ttsRun)return;speakChunk(ci+1);};
-    u.onerror=function(){if(ttsCancelled||run!==ttsRun)return;ttsResetBtn(btn);};
+    u.onstart=function(){pos.t=Date.now();};
+    u.onboundary=function(e){if(e.charIndex>=0)pos.b=e.charIndex;};
+    u.onend=function(){if(ttsCancelled||run!==ttsRun)return;speakChunk(ci+1,at+chunks[ci].length+1);};
+    u.onerror=function(){if(ttsCancelled||run!==ttsRun)return;ttsHold();}; /* p. ej. entra una llamada: queda en pausa donde iba */
     window.speechSynthesis.speak(u);
   }
-  speakChunk(0);
+  speakChunk(0,from);
 }
-function ttsChunkText(text){
-  var parts=text.replace(/([.!?])\s+/g,'$1\n').split('\n');
-  var chunks=[],current='';
-  parts.forEach(function(s){
-    if(current.length+s.length+1>240){if(current)chunks.push(current.trim());current=s;}
-    else{current=current?current+' '+s:s;}
+/* La pausa del navegador se traba con las voces de internet: se detiene la voz, se guarda el punto y se retoma desde esa frase. */
+function ttsPlace(){
+  var p=ttsPos;if(!p)return 0;
+  var n=p.b>=0?p.b:p.t?Math.floor((Date.now()-p.t)/1000*p.rate*11):0; /* sin aviso de la voz: cálculo prudente, para no saltarse nada */
+  var m,re=/[.!?:;]\s/g,ini=0,read=p.text.slice(0,Math.min(n,p.text.length-1));
+  while((m=re.exec(read)))ini=m.index+2;
+  return p.at+ini;
+}
+function ttsHold(){
+  if(!ttsBtn||!ttsCurrentChunks||ttsPaused)return;
+  var from=ttsPlace();
+  ttsPaused=true;ttsPos={at:from,text:'',rate:ttsRate,t:0,b:-1};
+  ttsRun++;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.resume();
+  ttsBtn.innerHTML='▶ Continuar';
+  ttsReleaseWakeLock();
+}
+function ttsResume(){
+  if(!ttsBtn||!ttsCurrentChunks||!ttsPaused)return;
+  ttsPaused=false;
+  ttsBtn.innerHTML='⏸ Pausar';
+  ttsRequestWakeLock();
+  var run=++ttsRun;
+  setTimeout(function(){
+    if(run!==ttsRun||!ttsBtn||!ttsCurrentChunks||ttsPaused)return;
+    ttsSpeakSegments(ttsCurrentChunks,ttsCurrentIdx,ttsBtn,ttsPos?ttsPos.at:0);
+  },120);
+}
+function ttsChunkText(text){ /* trozos de hasta 240 letras; unidos con un espacio dan el mismo texto */
+  var parts=[],chunks=[],current='';
+  text.replace(/([.!?]) /g,'$1\n').split('\n').forEach(function(s){
+    while(s.length>240){
+      var h=s.slice(0,240),k=Math.max(h.lastIndexOf('; '),h.lastIndexOf(', '),h.lastIndexOf(': '))+1;
+      if(k<80)k=h.lastIndexOf(' ');
+      if(k<1)break;
+      parts.push(s.slice(0,k));s=s.slice(k+1);
+    }
+    parts.push(s);
   });
-  if(current)chunks.push(current.trim());
-  return chunks.filter(function(c){return c.length>0;});
+  parts.forEach(function(s){
+    if(current&&current.length+s.length+1>240){chunks.push(current);current=s;}
+    else current=current?current+' '+s:s;
+  });
+  if(current)chunks.push(current);
+  return chunks;
 }
 function ttsGetVoice(){
   var voices=window.speechSynthesis.getVoices();
@@ -1972,7 +1999,7 @@ function ttsGetVoice(){
 }
 function ttsResetBtn(btn){
   if(btn){btn.innerHTML=TTS_BTN_LABEL;btn.classList.remove('tts-active');}
-  ttsBtn=null;
+  ttsBtn=null;ttsPaused=false;ttsPos=null;
   ttsCurrentChunks=null;
   ttsCurrentIdx=0;
   document.querySelectorAll('.tts-highlight').forEach(function(e){e.classList.remove('tts-highlight');});
@@ -1980,27 +2007,14 @@ function ttsResetBtn(btn){
 }
 function ttsCancel(){
   ttsCancelled=true;
+  ttsRun++;
   window.speechSynthesis.cancel();
   ttsResetBtn(ttsBtn);
 }
 function ttsToggle(btn){
   vidPause();
-  if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){
-    window.speechSynthesis.pause();
-    btn.innerHTML='▶ Continuar';
-    return;
-  }
-  if(window.speechSynthesis.paused){
-    window.speechSynthesis.resume();
-    btn.innerHTML='⏸ Pausar';
-    setTimeout(function(){
-      if(ttsBtn&&!window.speechSynthesis.speaking&&ttsCurrentChunks){
-        window.speechSynthesis.cancel();
-        ttsSpeakSegments(ttsCurrentChunks,ttsCurrentIdx,ttsBtn);
-      }
-    },300);
-    return;
-  }
+  if(ttsBtn===btn){if(ttsPaused)ttsResume();else ttsHold();return;}
+  if(ttsBtn)ttsCancel();
   ttsCancelled=false;
   window.speechSynthesis.cancel();
   var contentEl=(btn.closest('.detail-panel')||document).querySelector('.notion-content');
