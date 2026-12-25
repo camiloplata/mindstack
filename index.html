@@ -536,8 +536,13 @@ body.searching .hoy{display:none!important;}
 .hoy-body{position:relative;}
 .hoy-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:1.15rem;}
 .hoy-op{display:flex;align-items:center;gap:11px;min-height:58px;padding:10px 14px;text-align:left;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font:500 15px/1.3 'DM Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s;}
-.hoy-op:hover,.hoy-op:focus-visible{border-color:var(--c,var(--purple));background:color-mix(in srgb,var(--c,#7F77DD) 12%,var(--bg3));}
+.hoy-op:focus-visible,.hoy-op:active{border-color:var(--c,var(--purple));background:color-mix(in srgb,var(--c,#7F77DD) 12%,var(--bg3));}
+@media(hover:hover){.hoy-op:hover{border-color:var(--c,var(--purple));background:color-mix(in srgb,var(--c,#7F77DD) 12%,var(--bg3));}}
 .hoy-op i{font-style:normal;font-size:21px;flex-shrink:0;}.hoy-op small{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:2px;}
+.hoy-sor{position:relative;width:100%;margin-top:9px;min-height:64px;justify-content:center;border:1.5px solid transparent;background:linear-gradient(#1d1a14,#1d1a14) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}
+.hoy-sor:focus-visible,.hoy-sor:active{border-color:transparent;background:linear-gradient(#2b2415,#2b2415) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}
+@media(hover:hover){.hoy-sor:hover{border-color:transparent;background:linear-gradient(#2b2415,#2b2415) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}}
+.hoy-sor i{font-size:26px;}.hoy-sor span{font-size:16px;}
 .hoy-pie{display:flex;justify-content:space-between;gap:12px;margin-top:.7rem;}
 .hoy-l{background:none;border:none;color:var(--text2);font:400 14px 'DM Sans',sans-serif;cursor:pointer;padding:11px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#555;}.hoy-l:hover{color:var(--text);}
 .hoy-r{margin-top:1.15rem;border:1px solid var(--c);border-radius:14px;padding:1.15rem 1.2rem;background:color-mix(in srgb,var(--c) 9%,var(--bg3));animation:hoyIn .35s ease-out;}@keyframes hoyIn{from{opacity:0;transform:translateY(10px);}}
@@ -3078,9 +3083,9 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
     turno++;nec=null;vistas=[];
     var c=marco('off','¿Qué necesitas ahora?','La primera que se te venga a la cabeza.'),g=libEl('div','hoy-ops'),p=libEl('div','hoy-pie');
     HOY.nec.forEach(function(n){g.appendChild(op(n.i,n.t,'',n.c,function(){nec=n;supTrack('que_aprendo',{paso:'necesidad',necesidad:n.k});paso2();}));});
-    p.appendChild(enlace('← Volver',function(){ver(inicio());}));p.appendChild(enlace('🎲 Sorpréndeme',function(){
-      nec=HOY.nec[Math.floor(Math.random()*HOY.nec.length)];forma=FORMAS[Math.floor(Math.random()*3)][0];supTrack('que_aprendo',{paso:'necesidad',necesidad:'sorpresa'});piensa();}));
-    c.appendChild(g);c.appendChild(p);ver(c);
+    p.appendChild(enlace('← Volver',function(){ver(inicio());}));var z=op('🎲','No sé, sorpréndeme','Escojo por ti, sin más preguntas','#EF9F27',function(){
+      nec=HOY.nec[Math.floor(Math.random()*HOY.nec.length)];forma=FORMAS[Math.floor(Math.random()*3)][0];supTrack('que_aprendo',{paso:'necesidad',necesidad:'sorpresa'});piensa();});z.classList.add('hoy-sor');
+    c.appendChild(g);c.appendChild(z);c.appendChild(p);ver(c);
   }
   function paso2(){
     turno++;vistas=[];
