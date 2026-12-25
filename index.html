@@ -467,6 +467,15 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .lib-sum-hdr .detail-section-title{margin:0;}
 .lib-sum-tts{display:flex;gap:8px;align-items:center;}
 .lib-sum h3{font-size:16px;margin-top:1.25rem;}
+.lib-sum h2{font-size:20px;line-height:1.3;margin:1.9rem 0 .5rem;}.lib-sum .notion-content>h2:first-child{margin-top:.75rem;}
+.lib-sum .notion-content blockquote{color:var(--text2);}
+.lib-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:5px;margin:.9rem 0 1rem;scroll-margin-top:16px;}
+.lib-tabs button{min-height:44px;border:none;border-radius:8px;background:none;color:var(--text2);font:500 15px 'DM Sans',sans-serif;cursor:pointer;}
+.lib-tabs small{font-size:13px;font-weight:400;margin-left:7px;opacity:.85;}
+.lib-tabs button[aria-pressed=true]{background:#7F77DD45;color:var(--text);}
+.lib-tabs button:focus-visible,.lib-sigue:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
+.btn.lib-sigue{width:100%;justify-content:center;text-align:center;min-height:50px;font-size:15px;line-height:1.4;margin-top:1.1rem;background:#7F77DD25;border:1px solid #7F77DDAA;color:var(--text);}
+.lib-pod{margin-bottom:1.75rem;}
 .lib-sum .notion-content p,.lib-sum .notion-content li{font-size:16px;line-height:1.7;}
 .lib-sum .notion-content li strong{color:var(--text);}
 .lib-off{font-size:12px;color:#8a8a8a;padding-top:8px;}
@@ -1263,6 +1272,7 @@ document.getElementById('searchClear').addEventListener('click',function(){searc
 
 function openDetail(course,autoplay,source){
   if(!course)return;
+  if(course.libro){openBook(course.libro);return;}
   savedScrollY=window.scrollY;
   detailSource=source||null;
   var da=document.getElementById('dAudio');
@@ -2088,6 +2098,7 @@ function closeDict(){
 }
 
 function handleDetailClose(){
+  libPodSale();
   var da=document.getElementById('dAudio');
   if(da&&!da.paused&&currentCourse&&currentCourse.podcast){
     if(!miniPlayerCourse||miniPlayerCourse.id===currentCourse.id){
@@ -2447,7 +2458,7 @@ function applyBooksData(data){
     return{
       id:p.id,title:libText(r['Título']),orig:libText(r['Título original']),author:libText(r['Autor']),year:libText(r['Primera publicación']),
       tema:(r['Tema'].select&&r['Tema'].select.name)||'',why:libText(r['Por qué leerlo']),
-      hook:libText(r['Gancho']),video:libHref(r['Video en español']),buy:libHref(r['Comprar en Colombia']),
+      hook:libText(r['Gancho']),video:libHref(r['Video en español']),buy:libHref(r['Comprar en Colombia']),pod:libHref(r['Podcast']),
       courses:((r['Cursos']&&r['Cursos'].multi_select)||[]).map(function(o){return o.name;}),rel:rel
     };
   }).sort(function(a,b){return b.courses.length-a.courses.length||a.title.localeCompare(b.title,'es');});
@@ -2503,6 +2514,7 @@ function libShow(){
 function libHide(){
   if(document.getElementById('libOverlay').classList.contains('open'))ttsCancel();
   document.getElementById('libOverlay').classList.remove('open');
+  libPodSale();libPodCursoAbajo();
   document.body.style.overflow=document.getElementById('detailOverlay').classList.contains('open')?'hidden':'';
 }
 function libBack(){
@@ -2512,7 +2524,7 @@ function libBack(){
   else{history.replaceState({},'',libUrl({}));libHide();}
 }
 function libPanel(){
-  ttsCancel();
+  ttsCancel();libPodSale();
   var p=document.getElementById('libPanel');
   p.innerHTML='';
   var c=libEl('button','detail-close','← Volver');
@@ -2588,14 +2600,19 @@ function libLink(u,t,sub){
   return a;
 }
 var LIB_SUM={};
+function libLee(id){ /* {html, fondo}: "fondo" es la subpágina con el resumen detallado, si la hay */
+  return LIB_SUM[id]||(LIB_SUM[id]=fetch(WORKER+'/blocks/'+id.replace(/-/g,'')).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+    var l=d.results||[],f=l.find(function(x){return x.type==='child_page';});
+    return renderBlocks(l).then(function(h){return{html:h,fondo:f?f.id:''};});
+  }).catch(function(e){delete LIB_SUM[id];throw e;}));
+}
+function libMin(html){var d=document.createElement('div');d.innerHTML=html;return Math.max(1,Math.round(d.textContent.split(/\s+/).length/200));}
 function libSummary(b,box){
   if(!b.id)return;
-  var load=LIB_SUM[b.id]||(LIB_SUM[b.id]=fetch(WORKER+'/blocks/'+b.id.replace(/-/g,'')).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){return renderBlocks(d.results||[]);}));
-  load.then(function(html){
-    if(!html||!document.body.contains(box))return;
-    var h=libEl('div','lib-sum-hdr'),c=libEl('div','notion-content');
+  libLee(b.id).then(function(x){
+    if(!x.html||!document.body.contains(box))return;
+    var h=libEl('div','lib-sum-hdr'),c=libEl('div','notion-content'),n=libEl('div','lib-off'),tabs=null,sigue=null,turno=0;
     h.appendChild(libEl('div','detail-section-title','resumen del libro'));
-    c.innerHTML=html;
     if(window.speechSynthesis){
       var t=libEl('button','tts-btn');
       t.innerHTML=TTS_BTN_LABEL;
@@ -2604,9 +2621,71 @@ function libSummary(b,box){
       g.appendChild(t);g.appendChild(ttsMakeSpeedBtn());
       h.appendChild(g);
     }
-    box.appendChild(h);box.appendChild(c);
-    box.appendChild(libEl('div','lib-off','Resumen propio para orientar la lectura. No reemplaza el libro.'));
-  }).catch(function(){delete LIB_SUM[b.id];});
+    function pinta(html,nota){c.innerHTML=html;n.textContent=nota;}
+    function corto(){turno++;pinta(x.html,'Resumen propio para orientar la lectura. No reemplaza el libro.');}
+    box.appendChild(h);
+    if(x.fondo){
+      tabs=libEl('div','lib-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Versión del resumen');
+      [['Corto',libMin(x.html)+' min'],['A fondo','']].forEach(function(o,i){
+        var e=libEl('button','',o[0]);e.type='button';e.appendChild(libEl('small','',o[1]));
+        e.onclick=function(){marca(i);};tabs.appendChild(e);
+      });
+      box.appendChild(tabs);
+      sigue=libEl('button','btn lib-sigue','Seguir a fondo: más ideas, ejemplos y un plan de cuatro semanas');sigue.type='button';
+      sigue.onclick=function(){marca(1);tabs.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});tabs.children[1].focus({preventScroll:true});};
+      libLee(x.fondo).then(function(y){tabs.children[1].lastChild.textContent=libMin(y.html)+' min';}).catch(function(){});
+    }
+    function marca(i){
+      if(ttsBtn)ttsCancel();
+      [].forEach.call(tabs.children,function(e,k){e.setAttribute('aria-pressed',k===i);});
+      sigue.style.display=i?'none':'';
+      if(!i)return corto();
+      var yo=++turno;pinta('<div class="loading"><div class="spinner"></div></div>','');
+      supTrack('libro_fondo',{que:b.title.slice(0,90)});
+      libLee(x.fondo).then(function(y){if(yo===turno)pinta(y.html,'Resumen propio, escrito con las fuentes que ves al final. No reemplaza el libro.');}).catch(function(){if(yo===turno)pinta('<p>No se pudo cargar. Revisa tu conexión y vuelve a tocar «A fondo».</p>','');});
+    }
+    box.appendChild(c);if(sigue)box.appendChild(sigue);box.appendChild(n);
+    if(tabs)marca(0);else corto();
+  }).catch(function(){});
+}
+/* Podcast del libro: usa el mismo audio de la página y sigue en el reproductor pequeño al salir de la ficha */
+var LIB_POD=null,LIB_POD_USO=false;
+function libPodCurso(b){return{id:b.id,title:b.title,podcast:b.pod,cat:'pro',libro:b};}
+function libPodSale(){
+  var b=LIB_POD,da=document.getElementById('dAudio');LIB_POD=null;
+  if(b&&!da.paused&&!miniPlayerCourse)showMiniPlayer(libPodCurso(b),LIB_COLOR[b.tema]||'#7F77DD');
+}
+function libPodcast(b,p){
+  var da=document.getElementById('dAudio'),w=libEl('div','lib-pod'),col=LIB_COLOR[b.tema]||'#7F77DD',sigue=miniPlayerCourse&&miniPlayerCourse.id===b.id;
+  w.style.setProperty('--cat-color',col);
+  w.innerHTML='<div class="detail-section-title">podcast del libro</div><div class="player" style="border:1px solid '+col+';box-shadow:0 0 24px '+col+'40"><div class="player-bar"><div class="player-progress"></div></div><div class="player-controls"><button class="play-btn" aria-label="Reproducir"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time">Escuchar</span><button class="speed-btn" aria-label="Velocidad de reproducción">1x</button></div></div><div class="lib-off">Dos voces hechas con IA conversan sobre este resumen.</div>';
+  p.appendChild(w);
+  var q=function(s){return w.querySelector(s);},btn=q('.play-btn'),ic=q('svg'),tm=q('.player-time');
+  function arma(){setupPlayer(da,btn,ic,q('.player-bar'),q('.player-progress'),tm,q('.speed-btn'));LIB_POD=b;}
+  if(sigue){
+    hideMiniPlayer(false);arma();currentAudio=da;
+    if(!da.paused)ic.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    if(da.duration){q('.player-progress').style.width=(da.currentTime/da.duration*100)+'%';tm.textContent=fmt(da.currentTime)+' / '+fmt(da.duration);}
+    return;
+  }
+  btn.onclick=function(){
+    if(ttsBtn)ttsCancel();vidPause();hideMiniPlayer(true);
+    da.src=b.pod;LIB_POD_USO=true;arma();currentAudio=da;
+    supTrack('libro_podcast',{que:b.title.slice(0,90)});
+    da.play().catch(function(){da.addEventListener('canplay',function(){da.play().catch(function(){});},{once:true});});
+  };
+}
+/* Si debajo había una ficha de curso, su botón vuelve a cargar el podcast del curso */
+function libPodCursoAbajo(){
+  var x=document.getElementById('dPlayBtn'),c=currentCourse;
+  if(!LIB_POD_USO||!x||!c||!c.podcast||!document.getElementById('detailOverlay').classList.contains('open'))return;
+  LIB_POD_USO=false;
+  x.onclick=function(){
+    var da=document.getElementById('dAudio'),g=function(i){return document.getElementById(i);};
+    hideMiniPlayer(true);da.src=driveUrl(c.podcast);currentAudio=da;
+    setupPlayer(da,x,g('dPlayIcon'),g('dBar'),g('dProg'),g('dTime'),g('dSpeedBtn'),g('dVolBtn'),g('dVolSlider'));
+    da.play().catch(function(){da.addEventListener('canplay',function(){da.play().catch(function(){});},{once:true});});
+  };
 }
 /* Compartir un libro: tarjeta con imagen y mensaje */
 var LIB_COLOR={'Emociones y desarrollo personal':'#F0997B','Estrategia y negocios':'#EF9F27','Liderazgo y equipos':'#5DCAA5','Inteligencia artificial y tecnología':'#A8D468','Comunicación y negociación':'#5BB8D4','Productividad y hábitos':'#AFA9EC','Decisiones y pensamiento crítico':'#7F77DD','Datos y visualización':'#E89AC4','Finanzas personales':'#EF9F27'};
@@ -2736,6 +2815,7 @@ function drawBook(b,fromCourse){
     if(libIsAfil(b.buy))p.appendChild(libEl('div','lib-afil','Si compras por este enlace, Buscalibre me da una comisión.'));
   }
   p.appendChild(libShareBtn(b));
+  if(b.pod)libPodcast(b,p);
   var sum=libEl('div','lib-sum');
   p.appendChild(sum);
   libSummary(b,sum);
