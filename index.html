@@ -482,11 +482,11 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 /* Estante de la biblioteca */
 .est-c{border:1px solid var(--border2);border-radius:18px;background:var(--bg2);padding:1.4rem 1.5rem;}
 .est-top{display:flex;align-items:center;gap:16px;margin-bottom:.4rem;}.est-n{font:700 58px/1 'Syne',sans-serif;color:#A8D468;}.est-t{font:700 19px/1.25 'Syne',sans-serif;}.est-x{font-size:14px;line-height:1.5;color:var(--text2);margin-top:4px;}
-.est{position:relative;padding-top:46px;}
+.est{position:relative;padding-top:46px;}@media(hover:none){.est{padding-top:56px;}}
 .est-l{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:10px;padding:0 5px 6px;background:repeating-linear-gradient(#0000 0 54px,#3c3c46 54px 60px,#0000 60px 64px);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 .est-l i{width:7px;flex-grow:1;border-radius:2px 2px 0 0;border-right:1px solid var(--bg2);box-shadow:inset 1.5px 0 #ffffff3d;transition:opacity .15s,transform .15s;}
 .est.sel i{opacity:.2;}.est.sel i.on{opacity:1;transform:translateY(-3px);}
-.est-g{position:absolute;left:0;top:0;white-space:nowrap;background:#fff;color:#0f0f12;font:500 14px/1.3 'DM Sans',sans-serif;border-radius:12px;padding:7px 12px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:2;}.est.sel .est-g{opacity:1;}
+.est-g{position:absolute;left:0;top:0;white-space:nowrap;background:#fff;color:#0f0f12;font:500 14px/1.3 'DM Sans',sans-serif;border-radius:12px;padding:7px 12px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:2;}.est.sel .est-g{opacity:1;}.est-g small{display:block;font-size:13px;font-weight:400;color:#55555f;margin-top:1px;}
 .est-g b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;}.est-g::after{content:"";position:absolute;left:var(--p);bottom:-5px;width:11px;height:11px;margin-left:-5px;background:#fff;transform:rotate(45deg);border-radius:2px;}
 .btn.est-go{width:100%;min-height:52px;justify-content:center;text-align:center;font-size:16px;font-weight:500;border-radius:12px;margin:16px 0 0;line-height:1.3;}
 .est-to{display:block;margin:10px auto 0;}.est-to[hidden]{display:none;}
@@ -2504,22 +2504,25 @@ function renderLibHome(){
   var c=libEl('div','est-c'),e=libEl('div','est'),l=libEl('div','est-l'),g=libEl('div','est-g'),go=libEl('button','btn btn-primary est-go'),to=libEl('button','hoy-l est-to','Ver los '+N+' libros');
   c.innerHTML='<div class="est-top"><div class="est-n">'+N+'</div><div><div class="est-t">libros en la biblioteca</div><div class="est-x">Cada lomo es un libro. '+(matchMedia('(hover:hover)').matches?'Pasa el mouse por un color':'Toca un color')+' y mira de qué tema es.</div></div></div>';
   K.forEach(function(k){T[k].forEach(function(){var i=libEl('i');y=(y*37+17)%101;i.style.cssText='height:'+(33+y%21)+'px;margin-top:'+(21-y%21)+'px;flex-grow:'+(1+y%3*.35)+';background:'+LIB_COLOR[k];i.t=k;l.appendChild(i);});});
-  function abre(t){supTrack('estante',{tema:t||'todos'});openLibrary();if(t){libTema=t;drawLibrary();}}
+  function abre(t){marca('');supTrack('estante',{tema:t||'todos'});openLibrary();if(t){libTema=t;drawLibrary();}}
   function marca(t,x,yy){
     if(t!==sel){sel=t;e.classList.toggle('sel',!!t);[].forEach.call(l.children,function(i){i.classList.toggle('on',i.t===t);});
       go.textContent=t&&!raton?'Ver los '+T[t].length+' de '+t:'Ver los '+N+' libros';to.hidden=!t||raton;
-      if(t){g.innerHTML='<b></b>';g.firstChild.style.background=LIB_COLOR[t];g.appendChild(document.createTextNode(t+' · '+T[t].length+' libros'));}}
+      if(t){g.innerHTML='<b></b>';g.firstChild.style.background=LIB_COLOR[t];g.appendChild(document.createTextNode(t+' · '+T[t].length+' libros'));if(!raton)g.appendChild(libEl('small','','Toca otra vez para verlos'));}}
     if(t){var w=g.offsetWidth,W=e.clientWidth,p=Math.max(0,Math.min(W-w,x-w/2));g.style.left=p+'px';g.style.top=yy+'px';g.style.setProperty('--p',Math.max(14,Math.min(w-14,x-p))+'px');}
   }
   function bajo(ev){ /* el lomo debajo del puntero, o el más cercano de su repisa */
     var r=l.getBoundingClientRect(),q=e.getBoundingClientRect(),fila=Math.max(0,Math.floor((ev.clientY-r.top)/64)),m=null,d=1e9;
     [].forEach.call(l.children,function(i){var a=i.getBoundingClientRect(),f=Math.floor((a.bottom-r.top-1)/64),z=Math.abs(ev.clientX-(a.left+a.right)/2);if(f===fila&&z<d){d=z;m=i;}});
-    return m&&{t:m.t,x:ev.clientX-q.left,y:r.top-q.top+fila*64-40};}
+    return m&&{t:m.t,x:ev.clientX-q.left,y:r.top-q.top+fila*64-(raton?40:58)};}
   l.addEventListener('pointermove',function(ev){if(ev.pointerType!=='mouse')return;raton=true;var b=bajo(ev);if(b)marca(b.t,b.x,b.y);});
   l.addEventListener('pointerleave',function(ev){if(ev.pointerType==='mouse')marca('');});
-  l.addEventListener('click',function(ev){var b=bajo(ev);if(!b)return;if(raton){abre(b.t);return;}marca(b.t,b.x,b.y);});
+  l.addEventListener('click',function(ev){var b=bajo(ev);if(!b)return;if(raton||b.t===sel){abre(b.t);return;}marca(b.t,b.x,b.y);});
   l.addEventListener('pointerdown',function(ev){raton=ev.pointerType==='mouse';});
   go.type=to.type='button';go.textContent='Ver los '+N+' libros';to.hidden=true;go.onclick=function(){abre(raton?'':sel);};to.onclick=function(){abre('');};
+  /* tocar por fuera suelta el color; al deslizar no, porque ahí el navegador manda pointercancel */
+  document.removeEventListener('pointerup',renderLibHome.fuera);
+  document.addEventListener('pointerup',renderLibHome.fuera=function(ev){if(sel&&ev.pointerType!=='mouse'&&!l.contains(ev.target)&&!go.contains(ev.target)&&!to.contains(ev.target))marca('');});
   l.setAttribute('aria-hidden','true');g.setAttribute('role','status');
   e.appendChild(l);e.appendChild(g);c.appendChild(e);c.appendChild(go);c.appendChild(to);s.appendChild(c);
 }
