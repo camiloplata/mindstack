@@ -2261,6 +2261,7 @@ window.addEventListener('load',function(){setTimeout(fiestaFile,4000);});
 /* Video flotante: se reproduce aquí mismo y sigue sonando al navegar por la página */
 var VID={id:'',f:null,on:false};
 var VID_FUERA=['1TPt-GiTg30','paw7_cZoN1Q','cZEqw_uA7PA']; /* su dueño no deja verlos fuera de YouTube */
+var VID_PARTES={'lKqgiUqCxFc':{id:'Orr1XzVkSe4',a:'1 h 31 min',b:'45 min'}}; /* videos que vienen en dos partes */
 function vidId(u){var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m&&VID_FUERA.indexOf(m[1])<0?m[1]:'';}
 function vidCmd(f,a){if(VID.f&&VID.f.contentWindow)VID.f.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'*');}
 function vidPause(){if(VID.f)vidCmd('pauseVideo');}
@@ -2687,20 +2688,32 @@ function libPodSale(){
 function libPodcast(b,p){
   var da=document.getElementById('dAudio'),w=libEl('div','lib-pod'),col=LIB_COLOR[b.tema]||'#7F77DD',sigue=miniPlayerCourse&&miniPlayerCourse.id===b.id;
   w.style.setProperty('--cat-color',col);
-  w.innerHTML='<div class="detail-section-title">podcast del libro</div><div class="player" style="border:1px solid '+col+';box-shadow:0 0 24px '+col+'40"><div class="player-bar"><div class="player-progress"></div></div><div class="player-controls"><button class="play-btn" aria-label="Reproducir"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time">Escuchar</span><button class="speed-btn" aria-label="Velocidad de reproducción">1x</button></div></div>';
+  w.innerHTML='<div class="detail-section-title">podcast del libro</div><div class="player" style="border:1px solid '+col+';box-shadow:0 0 0 1px '+col+'40,0 0 24px '+col+'55"><div class="player-bar"><div class="player-progress"></div></div><div class="player-controls"><button class="play-btn" aria-label="Reproducir"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time">0:00 / 0:00</span><button class="speed-btn" aria-label="Velocidad de reproducción">1x</button><div class="vol-wrap"><button class="vol-icon" aria-label="Silenciar"><svg viewBox="0 0 24 24"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54,8.46a5,5,0,0,1,0,7.07"/></svg></button><input type="range" class="vol-slider" aria-label="Volumen" min="0" max="1" step="0.05" value="1"></div></div></div>';
   p.appendChild(w);
-  var q=function(s){return w.querySelector(s);},btn=q('.play-btn'),ic=q('svg'),tm=q('.player-time');
-  function arma(){setupPlayer(da,btn,ic,q('.player-bar'),q('.player-progress'),tm,q('.speed-btn'));LIB_POD=b;}
+  var q=function(s){return w.querySelector(s);},btn=q('.play-btn'),ic=q('.play-btn svg'),tm=q('.player-time'),vs=q('.vol-slider'),conto=false;
+  if(IS_IOS)q('.vol-wrap').style.display='none';else vs.style.background='linear-gradient(to right,'+col+' 100%,var(--border2) 100%)';
+  function arma(){setupPlayer(da,btn,ic,q('.player-bar'),q('.player-progress'),tm,q('.speed-btn'),q('.vol-icon'),vs);LIB_POD=b;}
+  function cuenta(){if(!conto){conto=true;supTrack('libro_podcast',{que:b.title.slice(0,90)});}}
   if(sigue){
     hideMiniPlayer(false);arma();currentAudio=da;
     if(!da.paused)ic.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
     if(da.duration){q('.player-progress').style.width=(da.currentTime/da.duration*100)+'%';tm.textContent=fmt(da.currentTime)+' / '+fmt(da.duration);}
     return;
   }
+  /* nada más suena ni quedó a medias: se deja cargado de una vez, igual que en los cursos */
+  if(da.paused&&!miniPlayerCourse&&!(document.getElementById('detailOverlay').classList.contains('open')&&da.currentTime>0)){
+    da.src=b.pod;LIB_POD_USO=true;arma();currentAudio=da;
+    var toca=btn.onclick;
+    btn.onclick=function(){if(da.paused){if(ttsBtn)ttsCancel();vidPause();cuenta();}toca();};
+    return;
+  }
+  var mide=new Audio();mide.preload='metadata';
+  mide.onloadedmetadata=function(){if(LIB_POD!==b)tm.textContent='0:00 / '+fmt(mide.duration);mide.removeAttribute('src');};
+  mide.src=b.pod;
   btn.onclick=function(){
     if(ttsBtn)ttsCancel();vidPause();hideMiniPlayer(true);
     da.src=b.pod;LIB_POD_USO=true;arma();currentAudio=da;
-    supTrack('libro_podcast',{que:b.title.slice(0,90)});
+    cuenta();
     da.play().catch(function(){da.addEventListener('canplay',function(){da.play().catch(function(){});},{once:true});});
   };
 }
@@ -2835,9 +2848,15 @@ function drawBook(b,fromCourse){
   if(b.video||b.buy){
     var lk=libEl('div','lib-links');
     if(b.video){
-      var vl=libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':'Video resumen',vidId(b.video)?'Míralo aquí, en español':'En YouTube, en español');
+      var dos=VID_PARTES[vidId(b.video)];
+      var vl=libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':dos?'Video, parte 1':'Video resumen',dos?dos.a+', en español':vidId(b.video)?'Míralo aquí, en español':'En YouTube, en español');
       if(vidId(b.video))vl.firstChild.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>');
       lk.appendChild(vl);
+      if(dos){
+        var v2=libLink('https://www.youtube.com/watch?v='+dos.id,'Video, parte 2',dos.b+', en español');
+        v2.firstChild.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>');
+        lk.appendChild(v2);
+      }
     }
     if(b.buy)lk.appendChild(libLink(libBuyUrl(b.buy),'Comprar en Colombia',(b.buy.indexOf('librerianacional')>0?'Librería Nacional':b.buy.indexOf('buscalibre')>0?'Buscalibre':'Librería')+(/#en-ingles$/.test(b.buy)?', edición en inglés':'')));
     p.appendChild(lk);
