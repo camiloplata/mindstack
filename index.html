@@ -2793,8 +2793,7 @@ function libCard(b){
   yy=put(tt,M+48,yy,'#f0f0f0');put(au,M+48,yy+10,'#aaaaaa');
   /* pie */
   spaced('escucha · lee · comparte',M,1230,syne(27),'#f0f0f0',2);
-  x.font=dm(400)(26);x.fillStyle='#aaaaaa';x.textAlign='right';x.fillText('por Camilo Plata',W-M,1230);x.textAlign='left';
-  var u=libBookUrl(b).replace('https://','');x.font=dm(400)(27);
+  var u=libBookUrl(b).replace('https://','');x.font=dm(400)(27);x.fillStyle='#aaaaaa';
   if(x.measureText(u).width>W-2*M)u='camiloplata.github.io/mindstack';
   x.fillText(u,M,1276);
   return c;
