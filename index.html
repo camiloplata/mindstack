@@ -2032,6 +2032,7 @@ document.addEventListener('visibilitychange',function(){
 });
 /* Títulos que abren una lista de fuentes o enlaces: «Leer para mí» se los salta junto con lo que traen debajo */
 var TTS_FUENTES=/^(\d+[.)]?\s*)?((bibliograf[íi]a|referencias (bibliogr[áa]ficas|recomendadas)|fuentes (consultadas|citadas|recomendadas|y referencias)|obras citadas|para seguir|para profundizar|lecturas recomendadas|recursos (adicionales|recomendados)|enlaces (de inter[ée]s|recomendados))([\s,:][^.]{0,45})?|fuentes|referencias|enlaces|m[áa]s informaci[óo]n)\s*[:.]?$/i;
+var TTS_FUENTES_LINEA=/^(\d+[.)]?\s*)?(fuentes?|referencias?|bibliograf[íi]a|obras citadas|webgraf[íi]a|lecturas recomendadas)(\s[^:.]{0,40})?:\s*\S/i;
 function ttsExtractSegments(container){
   var segments=[],salta=null; /* salta: {n:nivel del título} o {p:true} si lo abrió un párrafo */
   function walk(node){
@@ -2049,6 +2050,11 @@ function ttsExtractSegments(container){
         if(salta&&salta.p&&!(node.querySelector('a')||/^\[?\d+[\].)]|https?:/.test(t)))salta=null;
       }else if(tag==='blockquote'&&salta&&salta.p)salta=null;
       if(salta)return;
+      /* fuentes en el mismo renglón («Fuentes: Autor (2003). Título…») o renglones que son solo enlaces */
+      if(!esTit&&tag!=='blockquote'){
+        var enl=0;Array.prototype.forEach.call(node.querySelectorAll('a'),function(x){enl+=(x.textContent||'').length;});
+        if((TTS_FUENTES_LINEA.test(t)&&(enl||/\((19|20)\d\d[a-z]?\)|https?:|www\./.test(t)))||(enl>20&&enl>=t.length*0.8))return;
+      }
       if(t){
         if((/^h[1-6]$/.test(tag)||tag==='li')&&!/[.!?:,;]$/.test(t))t+='.';
         segments.push({text:t,el:node});
