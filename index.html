@@ -339,6 +339,8 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 .notion-content p{margin-bottom:0.75rem;font-size:17px;}
 .notion-content ul,.notion-content ol{margin:0.5rem 0 0.5rem 1.5rem;}
 .notion-content li{margin-bottom:4px;}
+.notion-content pre.nc-code{background:var(--bg3);border:0.5px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0 12px;overflow-x:auto;font-size:12.5px;line-height:1.55;color:var(--text);white-space:pre;}
+.notion-content pre.nc-code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:none;padding:0;}
 .notion-content blockquote{border-left:3px solid var(--purple);padding-left:1rem;color:var(--text3);margin:1rem 0;}
 .empty{padding:2rem;text-align:center;color:var(--text3);font-size:13px;}
 .error-state{padding:3rem 2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;}
@@ -995,7 +997,16 @@ function retryFetch(){
 var CACHE_KEY='ms_courses_v3';
 var CACHE_TTL=5*60*1000;
 
+/* Cursos ya cargados en Notion que salen solos en una fecha y hora (hora de Colombia). Con ?previa=1 se ven antes. */
+var PROGRAMADOS={'Curso de Lógica de programación':'2026-12-31T08:00:00-05:00'};
+function yaSalio(p){
+  try{
+    var t=p.properties.Name.title[0].plain_text,f=PROGRAMADOS[t];
+    return !f||Date.now()>=Date.parse(f)||/[?&]previa=1/.test(location.search);
+  }catch(e){return true;}
+}
 function applyCoursesData(data){
+  data={results:(data.results||[]).filter(yaSalio)};
   allCourses=(data.results||[])
     .filter(function(p){return p.properties&&p.properties.Name&&p.properties.Name.title&&p.properties.Name.title.length>0;})
     .sort(function(a,b){return new Date(b.created_time||0)-new Date(a.created_time||0);})
@@ -1630,10 +1641,17 @@ async function renderBlocks(blocks){
         return t;
       }).join('');
     }
+    /* título desplegable de Notion: su contenido viene como bloques hijos y aquí se muestra abierto */
+    async function hijos(){
+      if(!b.has_children||!b.id)return '';
+      var d=await fetch(WORKER+'/blocks/'+b.id.replace(/-/g,'')).then(function(r){return r.json();}).catch(function(){return{results:[]};});
+      return renderBlocks(d.results||[]);
+    }
     switch(b.type){
-      case 'heading_1':return '<h1>'+txt(b.heading_1&&b.heading_1.rich_text)+'</h1>';
-      case 'heading_2':return '<h2>'+txt(b.heading_2&&b.heading_2.rich_text)+'</h2>';
-      case 'heading_3':return '<h3>'+txt(b.heading_3&&b.heading_3.rich_text)+'</h3>';
+      case 'heading_1':return '<h1>'+txt(b.heading_1&&b.heading_1.rich_text)+'</h1>'+await hijos();
+      case 'heading_2':return '<h2>'+txt(b.heading_2&&b.heading_2.rich_text)+'</h2>'+await hijos();
+      case 'heading_3':return '<h3>'+txt(b.heading_3&&b.heading_3.rich_text)+'</h3>'+await hijos();
+      case 'code':return '<pre class="nc-code"><code>'+(b.code&&b.code.rich_text||[]).map(function(r){return esc(r.plain_text||'');}).join('')+'</code></pre>';
       case 'paragraph':
         var pc=txt(b.paragraph&&b.paragraph.rich_text);
         if(/^-{3,}$/.test(pc.trim()))return '<hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">';
