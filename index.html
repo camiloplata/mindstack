@@ -492,6 +492,70 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .est-to{display:block;margin:10px auto 0;}.est-to[hidden]{display:none;}
 @media(max-width:600px){.est-c{padding:1.1rem;}.est-n{font-size:50px;}.est-t{font-size:17px;}}
 @media(prefers-reduced-motion:reduce){.est-l i{transition:none;}.est.sel i.on{transform:none;}}
+/* Día de los Inocentes: solo sale el 28 de diciembre de 2026 */
+.inoc{padding:1.5rem 2rem .25rem;}.inoc:empty,body.searching .inoc{display:none!important;}
+.inoc-c{display:flex;align-items:center;gap:1.1rem;border-radius:18px;padding:1.3rem 1.5rem;scroll-margin-top:90px;}
+.inoc-c>svg{width:112px;height:84px;flex-shrink:0;overflow:visible;}
+.inoc-h{flex:1;min-width:0;}
+.inoc-n{display:inline-block;font-size:13px;font-weight:500;color:#0f0f12;background:#EF9F27;border-radius:20px;padding:2px 11px;margin-bottom:7px;}
+.inoc-t{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;line-height:1.25;color:var(--text);}
+.inoc-s{font-size:14px;line-height:1.55;color:var(--text2);margin-top:5px;}
+.inoc .inoc-b,#inocOverlay .inoc-b{min-height:46px;padding:0 22px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;}
+#inocOverlay{overflow-y:auto;overscroll-behavior:contain;}
+#inocOverlay .sup-modal{width:min(430px,100%);padding:1.6rem 1.4rem 1.4rem;overflow:hidden;text-align:center;}
+#inocOverlay .inoc-t{outline:none;padding:0 26px;}
+#inocOverlay svg.inoc-esc{display:block;width:min(100%,310px);height:auto;margin:.5rem auto .25rem;overflow:visible;}
+.inoc-ops{display:grid;gap:9px;margin-top:1.1rem;}
+.inoc-op{display:flex;align-items:center;gap:13px;min-height:60px;padding:9px 14px;text-align:left;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font:500 15px/1.35 'DM Sans',sans-serif;cursor:pointer;}
+.inoc-op:before{content:"";width:27px;height:37px;flex-shrink:0;border-radius:3px 6px 6px 3px;border:1px solid var(--c);border-left-width:6px;background:color-mix(in srgb,var(--c) 22%,transparent);}
+.inoc-op small{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:2px;}
+@media(hover:hover){.inoc-op:hover{border-color:var(--c);}}
+.inoc-op:focus-visible,#inocOverlay button:focus-visible,.inoc button:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
+.inoc-p{font-size:44px;font-weight:500;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums;}
+.inoc-bar{height:12px;border-radius:8px;background:#26262c;overflow:hidden;margin:.7rem 0 .8rem;}
+.inoc-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#EF9F27);transition:width .9s cubic-bezier(.3,.8,.4,1);}
+.inoc-m{min-height:3.1em;font-size:16px;line-height:1.5;color:#e2e2e2;}
+.inoc-f{font-size:13px;color:var(--text2);margin-top:.35rem;}
+.inoc-x{font-size:15px;line-height:1.6;color:#d4d4d4;margin:.6rem 0 1.1rem;}
+.inoc-bs{display:grid;gap:9px;}
+#inocOverlay .inoc-2{background:transparent;color:var(--text);border:1px solid #3a3a3a;}
+.inoc-cab{stroke-dasharray:10 16;animation:inocC .5s linear infinite;}@keyframes inocC{to{stroke-dashoffset:-26;}}
+.inoc-tiem{animation:inocT .14s linear infinite alternate;transform-box:fill-box;transform-origin:50% 60%;}@keyframes inocT{from{transform:rotate(-2.5deg);}to{transform:rotate(2.5deg);}}
+.inoc-rie{animation:inocR .32s ease-in-out 7 alternate;transform-box:fill-box;transform-origin:50% 90%;}@keyframes inocR{from{transform:translateY(0) rotate(-7deg);}to{transform:translateY(-9px) rotate(7deg);}}
+.inoc-pop{animation:inocP .5s cubic-bezier(.2,1.5,.4,1);}@keyframes inocP{from{transform:scale(.6);opacity:0;}}
+.inoc-pap{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:inocF 2.6s linear both;}@keyframes inocF{to{transform:translate(var(--x),640px) rotate(var(--g));opacity:.2;}}
+@media(max-width:600px){.inoc{padding:1.1rem 1rem .25rem;}.inoc-c{flex-wrap:wrap;padding:1.15rem 1rem;gap:.8rem;}.inoc-c>svg{width:92px;height:70px;}.inoc-t{font-size:19px;}.inoc .inoc-b{width:100%;}}
+@media(prefers-reduced-motion:reduce){.inoc-cab,.inoc-tiem,.inoc-rie,.inoc-pop{animation:none;}.inoc-pap{display:none;}.inoc-bar i{transition:none;}}
+/* Ruta de lectura del año */
+.ruta{padding:1.5rem 2rem .25rem;scroll-margin-top:80px;}.ruta:empty{display:none;}body.searching .ruta{display:none!important;}
+.ruta-c{position:relative;border:1.5px solid transparent;border-radius:18px;padding:1.4rem 1.5rem 1.25rem;background:linear-gradient(#101013,#101013) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}
+.ruta-top{display:flex;align-items:center;gap:1.1rem;}.ruta-lib{background:none;border:none;padding:0;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:12px;}.ruta-lib:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}.ruta-lib svg{display:block;width:96px;height:95px;overflow:visible;transform-origin:50% 100%;}.ruta-lib.salta svg{animation:rutaS .55s ease-out;}
+.ruta-h{flex:1;min-width:0;}.ruta-k{font-size:13px;font-weight:500;color:var(--c);margin-bottom:3px;}
+.ruta-t{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;line-height:1.25;}.ruta-s{font-size:14px;line-height:1.55;color:var(--text2);margin-top:5px;}
+.ruta-tira{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:1.2rem 0 1.1rem;}
+.ruta-tira button{background:none;border:none;padding:4px 0;cursor:pointer;color:#8a8a8a;font:400 12px 'DM Sans',sans-serif;min-height:44px;}
+.ruta-tira i{display:block;height:8px;border-radius:8px;background:var(--border2);margin-bottom:7px;}.ruta-tira .ya i{background:var(--c);opacity:.55;}
+.ruta-tira .es{color:var(--text);font-weight:500;}.ruta-tira .es i{background:var(--c);box-shadow:0 0 14px var(--c);}
+.ruta-b{display:flex;gap:9px;flex-wrap:wrap;}.ruta-b .btn{width:auto;flex:0 1 auto;min-height:46px;padding:0 22px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;margin:0;}
+.ruta-o{background:var(--bg3);border:1px solid var(--border2);color:var(--text);}
+.ruta-et{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:2rem 0 2px;}.ruta-es{font-size:14px;color:var(--text2);line-height:1.5;margin-bottom:.9rem;}
+.ruta-p{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;min-height:128px;}
+.ruta-p>svg{position:absolute;left:0;top:0;width:104px;height:100%;overflow:visible;}
+.ruta-n{position:absolute;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;font:500 14px 'DM Sans',sans-serif;background:#1d1d24;border:2.5px solid #5a5a68;color:#c9c9d2;}
+.ruta-p.ya .ruta-n{border-color:var(--c);color:var(--c);}.ruta-p.es .ruta-n{background:none;border:none;width:84px;height:82px;margin:-42px 0 0 -42px;}.ruta-n svg{width:84px;height:82px;overflow:visible;animation:rutaL 2.6s ease-in-out infinite;}
+@keyframes rutaL{50%{transform:translateY(-5px);}}
+.ruta-l{grid-column:2;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border);border-radius:13px;padding:13px 15px;margin:7px 0;color:inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;}
+.ruta-l:hover,.ruta-l:focus-visible{border-color:var(--c);}.ruta-p.es .ruta-l{border:1.5px solid transparent;background:linear-gradient(#17171b,#17171b) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}
+.ruta-l b{font-size:16px;font-weight:500;line-height:1.3;}.ruta-m{font-size:13px;color:var(--c);font-weight:500;}.ruta-a{font-size:13px;color:#9a9a9a;}.ruta-r{font-size:14px;line-height:1.5;color:var(--text2);margin-top:2px;}.ruta-d{font-size:13px;color:#9a9a9a;margin-top:3px;}
+.ruta-fin{margin-top:1.6rem;border-top:1px solid var(--border2);padding-top:1.4rem;}
+@media(max-width:600px){.ruta{padding:1rem 1rem .25rem;}.ruta-c{padding:1.15rem 1.1rem;}.ruta-lib svg{width:78px;height:77px;}.ruta-top{gap:.85rem;}.ruta-t{font-size:19px;}.ruta-b .btn{flex:1 1 100%;}.ruta-p{grid-template-columns:78px minmax(0,1fr);margin-left:-8px;}.ruta-p>svg{width:78px;}.ruta-n{width:44px;height:44px;margin:-22px 0 0 -22px;font-size:13px;}.ruta-p.es .ruta-n{width:70px;height:69px;margin:-36px 0 0 -35px;}.ruta-n svg{width:70px;height:69px;}}
+@media(prefers-reduced-motion:reduce){.ruta-n svg{animation:none;}}
+.ruta-cab{display:flex;align-items:center;gap:14px;margin:0 0 1.2rem -6px;}.ruta-cab svg{width:104px;height:102px;flex-shrink:0;overflow:visible;}
+.ruta-glo{position:relative;background:#fff;color:#0f0f12;font-size:15px;font-weight:500;line-height:1.35;border-radius:13px;padding:10px 14px;max-width:270px;}.ruta-glo::before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;transform:rotate(45deg);border-radius:2px;}
+@keyframes rutaS{0%,100%{transform:none;}25%{transform:scale(1.08,.86);}55%{transform:translateY(-10px) scale(.96,1.05);}80%{transform:scale(1.04,.96);}}
+.ruta-voz{position:absolute;left:78px;top:-26px;max-width:calc(100% - 100px);background:#fff;color:#0f0f12;font-size:14px;font-weight:500;line-height:1.3;border-radius:12px;padding:8px 13px;opacity:0;transform:translateY(6px) scale(.94);transform-origin:0 100%;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2;}.ruta-voz.ver{opacity:1;transform:none;}.ruta-voz::after{content:"";position:absolute;left:16px;bottom:-5px;width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px;}
+.ruta-cal:not(:empty){margin-top:1.1rem;}.ruta-cal .btn{text-decoration:none;}
+@media(prefers-reduced-motion:reduce){.ruta-lib.salta svg{animation:none;}.ruta-voz{transition:none;}}
 /* Adornos de temporada: salen solos después de FIESTA.hasta */
 .fx-tira{position:relative;height:118px;overflow:hidden;border-bottom:0.5px solid var(--border);}
 .fx-tira>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
@@ -621,8 +685,10 @@ body.searching .hoy{display:none!important;}
   </div>
 </div>
 <div class="sr" id="searchResults" role="region" aria-label="Resultados de la búsqueda"></div>
+<div id="inoc" class="inoc"></div>
 <div id="hoy" class="hoy"></div>
 <div id="newSection" class="new-section"></div>
+<div id="ruta" class="ruta"></div>
 <div id="libHome" class="lib-home"></div>
 <div class="sup-home"><div class="sup-card sup-grad" id="supHome">
   <svg class="cup" viewBox="0 0 48 48" fill="none" stroke="url(#cupG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>
@@ -726,6 +792,12 @@ body.searching .hoy{display:none!important;}
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cupG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".35" stop-color="#5BB8D4"/><stop offset=".6" stop-color="#5DCAA5"/><stop offset="1" stop-color="#EF9F27"/></linearGradient></defs></svg>
 <button class="sup-pill sup-grad" id="supPill" onclick="openSupport('flotante')"><svg class="cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>Invítame un tinto</button>
+<div class="platzi-overlay" id="inocOverlay" role="dialog" aria-modal="true" aria-labelledby="inocT">
+  <div class="sup-modal sup-grad">
+    <button class="sup-x" id="inocX" aria-label="Cerrar">×</button>
+    <div id="inocCuerpo"></div>
+  </div>
+</div>
 <div class="platzi-overlay" id="supOverlay" role="dialog" aria-modal="true" aria-labelledby="supTitle">
   <div class="sup-modal sup-grad" id="supModal" tabindex="-1">
     <button class="sup-x" aria-label="Cerrar" onclick="closeSupport()">×</button>
@@ -2528,10 +2600,11 @@ function renderLibHome(){
   document.addEventListener('pointerup',renderLibHome.fuera=function(ev){if(sel&&ev.pointerType!=='mouse'&&!l.contains(ev.target)&&!go.contains(ev.target)&&!to.contains(ev.target))marca('');});
   l.setAttribute('aria-hidden','true');g.setAttribute('role','status');
   e.appendChild(l);e.appendChild(g);c.appendChild(e);c.appendChild(go);c.appendChild(to);s.appendChild(c);
+  if(window.RUTA&&RUTA.pinta)RUTA.pinta();
 }
 function libUrl(o){
   var p=new URLSearchParams(location.search);
-  p.delete('biblioteca');p.delete('libro');
+  p.delete('biblioteca');p.delete('libro');p.delete('ruta');
   Object.keys(o).forEach(function(k){p.set(k,o[k]);});
   var q=p.toString();
   return location.pathname+(q?'?'+q:'');
@@ -2917,6 +2990,7 @@ function libRoute(){
     if(b){drawBook(b,(history.state&&history.state.from)||'');return;}
   }
   if((s||p.get('biblioteca'))&&LIB.length){drawLibrary();return;}
+  if(p.get('ruta')&&window.RUTA&&RUTA.dibuja&&LIB.length){RUTA.dibuja();return;}
   libHide();
 }
 window.addEventListener('popstate',libRoute);
@@ -3252,8 +3326,285 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
     vistas.forEach(function(r){g.appendChild(op(r.k.split(' ')[0],r.t,r.a,nec.c,function(){abre(r);}));});
     p.appendChild(enlace('Empezar de nuevo',paso1));c.appendChild(g);c.appendChild(p);ver(c);
   }
+  HOY.bombi=bombi;
   HOY.pinta=function(){if(!nec&&!caja.querySelector('.hoy-ops'))inicio();};
   if(allCourses.length)HOY.pinta();
+})();
+/* ---------- Día de los Inocentes: "aprende un libro en 3 segundos" ----------
+   Sale solo durante el día INOC.dia, según la hora de cada visitante. Para quitarlo, borre este bloque, el CSS .inoc- y <div id="inoc"> */
+var INOC={dia:new Date(2026,11,28),ver:false,libros:[
+  ['habitos-atomicos','#5DCAA5','Instalando el hábito de madrugar… rechazado por el usuario.'],
+  ['pensar-rapido-pensar-despacio','#AFA9EC','Lo de pensar rápido ya quedó. Lo de pensar despacio se está demorando.'],
+  ['cointeligencia','#5BB8D4','Preguntándole a una IA si esto es posible… dice que sí. Siempre dice que sí.']]};
+(function(){
+  var caja=document.getElementById('inoc'),ov=document.getElementById('inocOverlay'),cu=document.getElementById('inocCuerpo');
+  if(!caja||!ov)return;
+  var turno=0,abierto=false,foco=null,scroll='',cayo=false,quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hoyEs(){var d=Date.now()-INOC.dia;return INOC.ver||(d>=0&&d<864e5);}
+  function boton(t,clase,fn){var b=libEl('button','btn inoc-b '+clase,t);b.type='button';b.onclick=fn;return b;}
+  function titulo(t){var e=libEl('div','inoc-t',t);e.id='inocT';e.setAttribute('role','heading');e.setAttribute('aria-level','2');e.tabIndex=-1;return e;}
+  /* Bombillo conectado a un libro por un cable */
+  function escena(cara,c,clase,pasa){
+    var y=cara==='on'?'':'<path d="M112 38C112-14 296-20 296 62" fill="none" stroke="#3a3a44" stroke-width="9" stroke-linecap="round"/>'+(pasa?'<path class="inoc-cab" d="M296 62C296-20 112-14 112 38" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>':'')+'<rect x="102" y="26" width="20" height="18" rx="4" fill="#5a5a66"/><rect x="286" y="54" width="20" height="16" rx="4" fill="#5a5a66"/>';
+    return '<g transform="translate(296 124) rotate('+(cara==='on'?9:0)+')"><rect x="-40" y="-54" width="80" height="108" rx="7" fill="'+c+'"/><rect x="-40" y="-54" width="15" height="108" rx="5" fill="#000" opacity=".25"/><rect x="-14" y="-34" width="42" height="7" rx="3.5" fill="#fff" opacity=".85"/><rect x="-14" y="-20" width="28" height="6" rx="3" fill="#fff" opacity=".55"/></g>'
+      +y+'<g transform="translate(112 118) scale(.55)"><g class="'+(clase||'')+'">'+HOY.bombi(cara)+'</g></g>';
+  }
+  function svg(cara,c,clase,pasa){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','10 -8 350 232');s.setAttribute('class','inoc-esc');s.setAttribute('aria-hidden','true');s.innerHTML=escena(cara,c,clase,pasa);return s;}
+  function libros(){return INOC.libros.map(function(x){return {b:LIB.find(function(b){return b.slug===x[0];}),c:x[1],m:x[2]};}).filter(function(x){return x.b;});}
+  function pinta(){
+    if(!hoyEs()||!libros().length){caja.innerHTML='';return;}
+    caja.innerHTML='';
+    var c=libEl('div','inoc-c sup-grad'),h=libEl('div','inoc-h'),s=svg(cayo?'on':'off','#5DCAA5','',!cayo);
+    s.removeAttribute('class');c.appendChild(s);
+    if(!cayo)h.appendChild(libEl('span','inoc-n','Nuevo'));
+    h.appendChild(libEl('div','inoc-t',cayo?'Caíste. Ahora te toca hacer caer a alguien':'Aprende un libro en 3\u00a0segundos'));
+    h.appendChild(libEl('div','inoc-s',cayo?'Manda el enlace con cara seria. Solo funciona hoy.':'Ya puedes descargar libros directo al cerebro. Sin leer, sin escuchar y sin efectos secundarios conocidos.'));
+    c.appendChild(h);c.appendChild(cayo?boton('Hacer caer a alguien','btn-primary',comparte):boton('Descargar al cerebro','btn-primary',function(){abre('inicio');}));
+    if(cayo&&INOC.ver){var o=boton('Repetir la broma (solo en el borrador)','',function(){cayo=false;pinta();});o.style.cssText='background:transparent;color:var(--text);border:1px solid #3a3a3a';c.style.flexWrap='wrap';c.appendChild(o);}
+    caja.appendChild(c);
+  }
+  function muestra(){cu.innerHTML='';[].forEach.call(arguments,function(e){if(e)cu.appendChild(e);});ov.scrollTop=0;var t=document.getElementById('inocT');if(t)t.focus({preventScroll:true});}
+  function elige(){
+    turno++;
+    var g=libEl('div','inoc-ops');
+    libros().forEach(function(x){
+      var b=libEl('button','inoc-op'),s=libEl('span','',x.b.title);b.type='button';b.style.setProperty('--c',x.c);
+      s.appendChild(libEl('small','',x.b.author));b.appendChild(s);b.onclick=function(){descarga(x);};g.appendChild(b);
+    });
+    muestra(titulo('¿Qué libro te descargo?'),libEl('div','inoc-s','Uno a la vez, para no recalentar.'),svg('off','#EF9F27'),g);
+  }
+  function descarga(x){
+    var yo=++turno,p=libEl('div','inoc-p','0 %'),bar=libEl('div','inoc-bar'),i=libEl('i'),m=libEl('div','inoc-m'),f=libEl('div','inoc-f','Faltan 3 segundos');
+    supTrack('inocentes',{paso:'descargar',que:x.b.title.slice(0,90)});
+    bar.appendChild(i);m.setAttribute('role','status');
+    muestra(titulo('Descargando a tu cerebro'),libEl('div','inoc-s',x.b.title),svg('piensa',x.c,'inoc-tiem',true),p,bar,m,f);
+    var pasos=[[7,'Buscando tu cerebro…',1500],[21,'Cerebro encontrado. Está lleno de claves viejas.',1900],[38,'Borrando letras de canciones de 2005 para hacer campo…',2000],[57,x.m,2500],[79,'Quitando las ganas de mirar el celular… no se pudo.',2100],[99,'Ya casi. Pon la mente en blanco…',2000],[99,'Tan en blanco no, que da error.',1900]],n=0;
+    (function sigue(){
+      if(yo!==turno)return;
+      if(n===pasos.length)return cae(x);
+      var q=pasos[n++];p.textContent=q[0]+'\u00a0%';i.style.width=q[0]+'%';m.textContent=q[1];
+      f.textContent=n>5?'Faltan 3 segundos. Sí, todavía.':'Faltan 3 segundos';
+      setTimeout(sigue,q[2]);
+    })();
+  }
+  function cae(x){
+    turno++;cayo=true;
+    try{localStorage.setItem('ms_inocente','2026');}catch(e){}
+    supTrack('inocentes',{paso:'cayo'});
+    var t=titulo('¡Pásala por inocente!'),d=libEl('div','inoc-x'),bs=libEl('div','inoc-bs');t.classList.add('inoc-pop');t.style.fontSize='27px';
+    d.appendChild(document.createTextNode('Los libros todavía no entran por cable. Pero el resumen de '));d.appendChild(libEl('b','',x.b.title));d.appendChild(document.createTextNode(' se lee en unos 2 minutos, y eso sí es de verdad.'));
+    bs.appendChild(boton('Leer el resumen de verdad','btn-primary',function(){supTrack('inocentes',{paso:'leer',que:x.b.title.slice(0,90)});cierra(function(){openBook(x.b);});}));
+    bs.appendChild(boton('Hacer caer a alguien','inoc-2',comparte));
+    muestra(svg('on',x.c,'inoc-rie'),t,d,bs);
+    if(!quieto){var C=['#AFA9EC','#5BB8D4','#5DCAA5','#A8D468','#EF9F27','#F0997B','#E89AC4'];
+      for(var k=0;k<34;k++){var e=libEl('span','inoc-pap');e.style.cssText='left:'+Math.random()*100+'%;background:'+C[k%7]+';--x:'+(Math.random()*80-40)+'px;--g:'+(Math.random()*900-450)+'deg;animation-delay:'+(Math.random()*.9)+'s';cu.appendChild(e);}}
+    pinta();
+  }
+  function comparte(){
+    var t='MindStack ahora descarga libros directo al cerebro. Yo ya descargué uno, prueba:',u='https://camiloplata.github.io/mindstack/cerebro/';
+    supTrack('inocentes',{paso:'compartir'});
+    function copia(){var f=function(){showToast('No se pudo copiar');};try{return navigator.clipboard.writeText(t+'\n'+u).then(function(){showToast('Mensaje copiado. Mándalo con cara seria');},f);}catch(e){f();}}
+    if(matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:'MindStack',text:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')copia();});
+    copia();
+  }
+  function abre(de){
+    if(abierto||!libros().length)return;
+    abierto=true;foco=document.activeElement;scroll=document.body.style.overflow;
+    ov.classList.add('open');document.body.style.overflow='hidden';
+    history.pushState(Object.assign({},history.state,{inoc:1}),'',location.href);
+    supTrack('inocentes',{paso:'abrir',origen:de});elige();
+  }
+  var luego=null;
+  function oculta(){
+    if(!abierto)return;
+    abierto=false;turno++;ov.classList.remove('open');cu.innerHTML='';document.body.style.overflow=scroll||'';
+    if(foco&&foco.isConnected&&foco.focus)foco.focus({preventScroll:true});
+    var f=luego;luego=null;if(f)setTimeout(f,0);
+  }
+  function cierra(f){luego=typeof f==='function'?f:null;if(history.state&&history.state.inoc)history.back();else oculta();}
+  document.getElementById('inocX').onclick=function(){cierra();};
+  ov.addEventListener('click',function(e){if(e.target===ov)cierra();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&abierto){e.stopImmediatePropagation();cierra();}},true);
+  window.addEventListener('popstate',function(e){if(abierto){e.stopImmediatePropagation();oculta();}},true);
+  if(!INOC.ver)try{cayo=localStorage.getItem('ms_inocente')==='2026';}catch(e){}
+  var q=new URLSearchParams(location.search),directo=q.get('cerebro'),previo=HOY.pinta;
+  if(directo){q.delete('cerebro');q=q.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:''));}
+  function listo(){pinta();if(directo&&hoyEs()&&libros().length){directo=null;abre('enlace');}}
+  HOY.pinta=function(){previo();listo();};
+  if(allCourses.length)listo();
+})();
+
+/* ---------- Ruta de lectura del año ----------
+   Un libro por mes, con su personaje. Sale sola desde RUTA.desde y cambia de mes con la fecha del visitante.
+   Para otro año: cambie anio, desde y la lista l. */
+var RUTA={desde:new Date(2026,11,30),anio:2027,ver:false,mes:null,frases:[['Las excusas también las leo.','Ábreme en enero. O antes, no me ofendo.','Este año sí, ¿cierto?'],['Una página. Solo una.','El celular puede esperar. Yo no.','No me uses de pisapapeles.']],et:[
+ ['Arranca','De enero a marzo. Primero el hábito, después la concentración y las ganas de seguir.'],
+ ['Conecta','De abril a junio. Con la IA, con lo que sientes y con los demás.'],
+ ['Decide','De julio a septiembre. Entiende cómo escoges y aprende a dar la cara.'],
+ ['Construye','De octubre a diciembre. Prueba tus ideas, mira hacia dónde va el mundo y no aflojes.']],
+ l:[['Hábitos atómicos','Empieza pequeño: con este armas el hábito de leer los otros once.'],
+ ['Enfócate','Ya arrancaste. Ahora aparta un rato al día sin celular.'],
+ ['Mindset: la actitud del éxito','A estas alturas se acaba la gasolina de enero. Este te ayuda a seguir cuando algo sale mal.'],
+ ['Cointeligencia','Aprende a trabajar con la IA sin dejarle todo a ella.'],
+ ['Inteligencia emocional','Entender lo que sientes antes de que decida por ti.'],
+ ['Obtenga el sí','Para pedir, negociar y llegar a acuerdos sin pelear.'],
+ ['Pensar rápido, pensar despacio','Es el más citado en los cursos y también es largo. Mitad de año es buen momento para leerlo sin afán.'],
+ ['Un pequeño empujón','Kahneman te mostró en qué fallas al decidir. Aquí ves cómo ponértela fácil.'],
+ ['Dare to Lead','Para liderar con menos miedo, tengas un equipo grande o a nadie a cargo.'],
+ ['El método Lean Startup','¿Esa idea que tienes guardada? Pruébala en pequeño antes de meterle plata.'],
+ ['La ola que viene','Para levantar la cabeza y ver hacia dónde va la tecnología.'],
+ ['Grit: el poder de la pasión y la perseverancia','Cierra el año con el tema que te trajo hasta aquí: no soltar.']]};
+/* Personaje: mismo trazo del bombillo y el regalo, pero no depende de los adornos de temporada (viewBox -168 -146 336 330) */
+function libroRuta(feliz,px,cierra){
+  var w='#f4f4f6',k='#0f0f12',reta=feliz==='reta',b=feliz?'#c9c9d6':'#8d8d9c',e='',brazo='<g fill="none" stroke-linecap="round" stroke="'+b+'" stroke-width="15">';
+  [-1,1].forEach(function(s){var x=s*35;
+    if(reta){e+=(cierra?'<path d="M'+(x-20)+' 4H'+(x+20)+'" stroke="'+w+'" stroke-width="9" stroke-linecap="round"/>':'<circle cx="'+x+'" cy="2" r="22" fill="'+w+'"/><circle cx="'+(x+(px==null?-8:px))+'" cy="4" r="10.5" fill="'+k+'"/>')+('<path d="'+(s<0?'M-58-25Q-36-32-15-24':'M14-42Q36-60 58-42')+'" stroke="'+w+'" stroke-width="11" fill="none" stroke-linecap="round"/>');return;}
+    if(feliz){e+='<path d="M'+(x-20)+' 6Q'+x+' -22 '+(x+20)+' 6" stroke="'+w+'" stroke-width="10" fill="none" stroke-linecap="round"/>';return;}
+    e+=(cierra?'<path d="M'+(x-20)+' 4H'+(x+20)+'" stroke="'+w+'" stroke-width="9" stroke-linecap="round"/>':'<g clip-path="url(#'+(s<0?'lrI':'lrD')+')"><circle cx="'+x+'" cy="0" r="22" fill="'+w+'"/><circle cx="'+(x+(px==null?7:px))+'" cy="4" r="10" fill="'+k+'"/></g>')+'<path d="M'+(x+s*27)+' -32L'+(x-s*27)+' -9" stroke="'+w+'" stroke-width="12" stroke-linecap="round"/>';});
+  e+=reta?'<path d="M-22 44Q6 58 30 36" stroke="'+w+'" stroke-width="10" fill="none" stroke-linecap="round"/>':feliz?'<path d="M-30 34Q0 80 30 34Z" fill="'+w+'"/>':'<path d="M-22 50Q6 34 26 48" stroke="'+w+'" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  return '<defs><linearGradient id="lrV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".3" stop-color="#5BB8D4"/><stop offset=".6" stop-color="#5DCAA5"/><stop offset="1" stop-color="#EF9F27"/></linearGradient><linearGradient id="lrH" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".25" stop-color="#5BB8D4"/><stop offset=".5" stop-color="#5DCAA5"/><stop offset=".75" stop-color="#F0997B"/><stop offset="1" stop-color="#EF9F27"/></linearGradient>'
+    +'<radialGradient id="lrT" cx=".35" cy=".2" r="1"><stop offset="0" stop-color="#4a4a55"/><stop offset=".55" stop-color="#2b2b33"/><stop offset="1" stop-color="#1d1d23"/></radialGradient><radialGradient id="lrL"><stop offset="0" stop-color="#EF9F27" stop-opacity="'+(feliz?.6:.4)+'"/><stop offset=".5" stop-color="#EF9F27" stop-opacity=".16"/><stop offset="1" stop-color="#EF9F27" stop-opacity="0"/></radialGradient>'
+    +'<clipPath id="lrI"><path d="M-70-27L0-6V60H-70Z"/></clipPath><clipPath id="lrD"><path d="M70-27L0-6V60H70Z"/></clipPath></defs>'
+    +'<circle cy="10" r="225" fill="url(#lrL)"/>'
+    +'<path d="M46 116V170L61 156L76 170V116Z" fill="url(#lrV)"/>'
+    +'<rect x="-82" y="-112" width="186" height="238" rx="15" fill="#1d1d24" stroke="#5a5a68" stroke-width="5"/><path d="M-70-100H92V112H-70Z" fill="#c9c9d2"/><path d="M80-100V112M87-100V112" stroke="#8d8d9c" stroke-width="2.5"/><path d="M-70 105H92" stroke="#8d8d9c" stroke-width="2.5"/>'
+    +'<rect x="-100" y="-128" width="174" height="228" rx="15" fill="url(#lrT)" stroke="'+(feliz?'url(#lrH)':'#6a6a78')+'" stroke-width="'+(feliz?7:5)+'"/><path d="M-76-125V97" stroke="#15151a" stroke-width="6"/><path d="M-88-104V60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".2"/>'
+    +'<path d="M46-125H62V97H46Z" fill="url(#lrV)"/><g transform="translate(-14 -34) scale(.98)">'+e+'</g>'
+    +(reta?brazo+'<path d="M104 26C146 40 146 78 108 84"/><path d="M-100 30C-122 44-142 36-154 18"/><path d="M-162 10L-190-6" stroke-width="13"/></g><circle cx="106" cy="84" r="14" fill="'+b+'"/><circle cx="-160" cy="12" r="15" fill="'+b+'"/>'
+      :feliz?brazo+'<path d="M-100 26C-138 18-150-22-150-54"/><path d="M104 26C138 18 150-22 150-54"/></g><circle cx="-150" cy="-60" r="14" fill="'+b+'"/><circle cx="150" cy="-60" r="14" fill="'+b+'"/>'
+      :brazo+'<path d="M104 30C140 66 108 92 58 82L-38 62"/><path d="M-100 30C-138 66-108 92-58 82L40 62" stroke="#1d1d23" stroke-width="25"/><path d="M-100 30C-138 66-108 92-58 82L40 62"/></g><circle cx="44" cy="61" r="14" fill="'+b+'"/>');
+}
+
+(function(){
+  var caja=document.getElementById('ruta'),M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],U='https://camiloplata.github.io/mindstack/';if(!caja)return;
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,libro=null,dicho=0,alegre=0,tg,imagen=null;
+  RUTA.on=function(){return RUTA.ver||Date.now()>=RUTA.desde;};
+  function may(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+  function mes(){if(RUTA.mes!=null)return RUTA.mes;var d=new Date();return d.getFullYear()<RUTA.anio?-1:d.getFullYear()>RUTA.anio?12:d.getMonth();}
+  function libros(){return RUTA.l.map(function(x){return LIB.find(function(b){return norm(b.title)===norm(x[0]);});});}
+  function completa(){var L=libros();return RUTA.on()&&L.every(Boolean)?L:null;}
+  function col(b){return LIB_COLOR[b.tema]||'#7F77DD';}
+  function corto(b){return b.title.split(':')[0];}
+  function guia(feliz,px,cierra){return '<svg viewBox="-168 -146 336 330" aria-hidden="true">'+(feliz==='reta'?'<g transform="scale(-1 1)">'+libroRuta(feliz,px,cierra)+'</g>':libroRuta(feliz,px,cierra))+'</svg>';} /* en la página el texto va a la derecha: el libro se voltea para señalarlo */
+  function boton(t,c,fn){var b=libEl('button','btn '+c,t);b.type='button';b.onclick=fn;return b;}
+  function brinca(){if(!libro||quieto)return;libro.classList.remove('salta');void libro.offsetWidth;libro.classList.add('salta');}
+  function cara(px,c){if(libro)libro.innerHTML=guia(mes()>=0||alegre>0||'reta',px,c);}
+  RUTA.pinta=function(){
+    var L=completa(),m=mes();caja.innerHTML='';libro=null;if(!L)return;
+    var b=L[m],c=libEl('div','ruta-c'),top=libEl('div','ruta-top'),h=libEl('div','ruta-h'),ti=libEl('div','ruta-tira'),bs=libEl('div','ruta-b'),g=libEl('div','ruta-voz');
+    c.style.setProperty('--c',b?col(b):'#EF9F27');
+    libro=libEl('button','ruta-lib');libro.type='button';libro.setAttribute('aria-label','Hablar con el libro');alegre=0;cara();g.setAttribute('role','status');
+    libro.onclick=function(){
+      var f=RUTA.frases[mes()<0?0:1];g.textContent=f[dicho++%f.length];g.classList.add('ver');alegre=1;cara();brinca();clearTimeout(tg);
+      tg=setTimeout(function(){g.classList.remove('ver');alegre=0;cara();},2800);supTrack('ruta',{paso:'personaje'});
+    };
+    top.appendChild(libro);
+    h.appendChild(libEl('div','ruta-k',b?'El libro de '+M[m]:'12 libros para '+RUTA.anio));
+    h.appendChild(libEl('div','ruta-t',b?corto(b):m<0?'Un libro al mes. Yo te digo cuál.':'Llegaste al final de la ruta'));
+    h.appendChild(libEl('div','ruta-s',b?RUTA.l[m][1]:m<0?'Sí, ya sé: este año sí vas a leer. Arrancamos en enero con '+corto(L[0])+', y cada libro trae resumen y podcast por si un mes no te alcanza el tiempo.':'Los doce siguen aquí para cuando quieras volver.'));
+    top.appendChild(h);c.appendChild(top);c.appendChild(g);
+    M.forEach(function(n,i){var x=libEl('button',i<m?'ya':i===m?'es':'');x.type='button';x.setAttribute('aria-label',may(n)+': '+corto(L[i]));x.innerHTML='<i></i>'+n.charAt(0).toUpperCase();x.style.setProperty('--c',col(L[i]));x.onclick=function(){supTrack('ruta',{paso:'mes',que:n});openBook(L[i]);};ti.appendChild(x);});
+    c.appendChild(ti);
+    if(b)bs.appendChild(boton('Abrir el libro de '+M[m],'btn-primary',function(){supTrack('ruta',{paso:'libro_del_mes'});openBook(b);}));
+    bs.appendChild(boton('Ver la ruta completa',b?'ruta-o':'btn-primary',RUTA.abre));c.appendChild(bs);caja.appendChild(c);
+  };
+  /* parpadea, mira a los lados y a veces brinca, solo si se está viendo */
+  var paso=0;setInterval(function(){
+    if(!libro||alegre||document.hidden||APOYO.abierto||document.querySelector('.detail-overlay.open,.platzi-overlay.open'))return;
+    var r=libro.getBoundingClientRect();if(r.bottom<70||r.top>innerHeight)return;
+    paso++;if(mes()<0){cara(0,true);setTimeout(function(){if(!alegre)cara([8,-8,0][paso%3]);},130);}
+    if(paso%3===0)brinca();
+  },3300);
+  RUTA.abre=function(){supTrack('ruta',{paso:'abrir'});RUTA.y=0;history.pushState({lib:1},'',libUrl({ruta:RUTA.anio}));RUTA.dibuja();};
+  RUTA.dibuja=function(){
+    var L=completa();if(!L){libHide();return;}
+    var m=mes(),p=libPanel(),ch=innerWidth<=600,W=ch?78:104,A=ch?14:22,cab=libEl('div','ruta-cab'),yo=document.getElementById('libOverlay');
+    cab.innerHTML=guia(m>=0||'reta');cab.appendChild(libEl('div','ruta-glo',m<0?'¿Doce? Tranquilo, empieza por uno.':m>11?'Doce de doce. Quién lo diría.':m===0?'Bueno, arrancaste. Ahora no me dejes en la mesa de noche.':'Vas en el '+(m+1)+' de 12. Sigue, que yo te espero.'));p.appendChild(cab);
+    p.appendChild(libEl('div','detail-title','12 libros para '+RUTA.anio));
+    p.appendChild(libEl('div','detail-desc','Son los que más se repiten en los cursos de MindStack, puestos en un orden que ayuda: lo que aprendes en un mes te sirve para el siguiente.'));
+    L.forEach(function(b,i){
+      if(i%3===0){p.appendChild(libEl('div','ruta-et',RUTA.et[i/3][0]));p.appendChild(libEl('div','ruta-es',RUTA.et[i/3][1]));}
+      var f=libEl('div','ruta-p '+(i<m?'ya':i===m?'es':'')),x=W/2+(i%2?A:-A),t=i%3!==0,z=i%3!==2,n=libEl('div','ruta-n'),l=libEl('button','ruta-l');
+      f.style.setProperty('--c',col(b));
+      /* camino punteado que serpentea de un mes al siguiente */
+      f.innerHTML='<svg viewBox="0 0 '+W+' 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+(t?'M'+W/2+' 0Q'+x+' 22 '+x+' 50':'')+(z?'M'+x+' 50Q'+x+' 78 '+W/2+' 100':'')+'" fill="none" stroke="'+(i<m?col(b):'#4a4a52')+'" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+      n.style.left=x+'px';if(i===m)n.innerHTML=guia(true);else n.textContent=may(M[i].slice(0,3));n.setAttribute('aria-hidden','true');
+      l.type='button';l.appendChild(libEl('span','ruta-m',may(M[i])+(i===m?' · vas aquí':'')));l.appendChild(libEl('b','',corto(b)));l.appendChild(libEl('span','ruta-a',b.author));l.appendChild(libEl('span','ruta-r',RUTA.l[i][1]));l.appendChild(libEl('span','ruta-d',libTimes(b.courses.length)+' · resumen'+(b.pod?' y podcast':'')));
+      l.onclick=function(){RUTA.y=yo.scrollTop;supTrack('ruta',{paso:'mes',que:M[i]});openBook(b);};f.appendChild(n);f.appendChild(l);p.appendChild(f);
+    });
+    var z=libEl('div','ruta-fin'),bs=libEl('div','ruta-b'),cal=libEl('div','ruta-cal');z.appendChild(libEl('div','ruta-et','¿Te le mides?')).style.marginTop=0;
+    z.appendChild(libEl('div','ruta-es',m<11?'Ponlo en tu calendario y el primero de cada mes te avisa qué libro toca.':'Reta a alguien a hacer la ruta contigo.'));
+    if(m<11)bs.appendChild(boton('Ponerlo en mi calendario','btn-primary',function(){
+      if(cal.firstChild){cal.innerHTML='';return;}
+      var a=libEl('a','btn ruta-o','Google Calendar');a.href=google(L,m);a.target='_blank';a.rel='noopener noreferrer';a.onclick=function(){supTrack('ruta',{paso:'calendario',cual:'google'});};
+      cal.appendChild(libEl('div','ruta-es','¿Cuál usas?'));var d=libEl('div','ruta-b');d.appendChild(a);d.appendChild(boton('iPhone, Outlook u otro','ruta-o',function(){supTrack('ruta',{paso:'calendario',cual:'archivo'});RUTA.archivo(ics(L,m));}));cal.appendChild(d);cal.scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'});
+    }));
+    bs.appendChild(boton('Retar a alguien',m<11?'ruta-o':'btn-primary',function(){supTrack('ruta',{paso:'retar'});RUTA.reta();}));
+    z.appendChild(bs);z.appendChild(cal);p.appendChild(z);libShow();yo.scrollTop=RUTA.y||0;
+    tarjeta().catch(function(){}); /* lista antes del toque: el menú del teléfono exige respuesta inmediata */
+  };
+  /* Calendario: un aviso el primero de cada mes que falte */
+  function dos(n){return('0'+n).slice(-2);}
+  function lista(L,m){return L.map(function(b,i){return i>m?may(M[i])+': '+corto(b):'';}).filter(Boolean).join('\n');}
+  function google(L,m){
+    var d=RUTA.anio+dos(m+2);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Hoy toca libro nuevo')+'&dates='+d+'01/'+d+'02&recur='+encodeURIComponent('RRULE:FREQ=MONTHLY;COUNT='+(11-m))+'&details='+encodeURIComponent(lista(L,m)+'\n\nResúmenes y podcasts: '+U+'?ruta='+RUTA.anio);
+  }
+  function ics(L,m){
+    function t(s){return s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');}
+    function dobla(s){var o='',n=0,e=new TextEncoder();Array.from(s).forEach(function(k){var w=e.encode(k).length;if(n+w>73){o+='\r\n ';n=1;}o+=k;n+=w;});return o;}
+    var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MindStack//Ruta de lectura//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+    L.forEach(function(b,i){if(i<=m)return;var d=RUTA.anio+dos(i+1);
+      o.push('BEGIN:VEVENT','UID:ruta-'+d+'@mindstack','DTSTAMP:20261225T120000Z','DTSTART;VALUE=DATE:'+d+'01','DTEND;VALUE=DATE:'+d+'02','TRANSP:TRANSPARENT','SUMMARY:'+t('Libro de '+M[i]+': '+corto(b)),'DESCRIPTION:'+t(RUTA.l[i][1]+'\nResumen y podcast: '+U+'?biblioteca=1&libro='+b.slug),'URL:'+U+'?biblioteca=1&libro='+b.slug,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('Libro de '+M[i]+': '+corto(b)),'TRIGGER:PT8H','END:VALARM','END:VEVENT');});
+    o.push('END:VCALENDAR');return o.map(dobla).join('\r\n')+'\r\n';
+  }
+  RUTA.archivo=function(s){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar;charset=utf-8'}));a.download='12-libros-'+RUTA.anio+'.ics';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},20000);showToast('Abre el archivo para guardar los avisos');
+  };
+  /* Imagen para retar a alguien, con los mismos elementos de las demás tarjetas */
+  function tarjeta(){
+    if(imagen)return imagen;
+    var L=libros(),f=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 80px Syne'),document.fonts.load('400 40px "DM Sans"'),document.fonts.load('500 40px "DM Sans"'),libLogo()]).catch(function(){}):Promise.resolve();
+    return imagen=f.then(function(){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="-240 -240 480 480">'+libroRuta('reta')+'</svg>');});}).then(function(pj){return new Promise(function(ok,no){
+      var W=1080,H=1350,N=76,c=document.createElement('canvas'),x,g,im=document.querySelector('.logo-icon img'),tx=N;c.width=W;c.height=H;x=c.getContext('2d');x.textBaseline='top';
+      function s(z){return '700 '+z+'px Syne, sans-serif';}function d(w,z){return w+' '+z+'px "DM Sans", sans-serif';}
+      function sep(t,px,y,font,color,sp){x.font=font;x.fillStyle=color;Array.from(t).forEach(function(k){x.fillText(k,px,y);px+=x.measureText(k).width+sp;});}
+      function box(px,y,w,h,r,fill){x.beginPath();x.roundRect(px,y,w,h,r);x.fillStyle=fill;x.fill();}
+      x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);
+      if(im&&im.complete&&im.naturalWidth){x.save();x.beginPath();x.roundRect(N,54,116,116,24);x.clip();x.imageSmoothingQuality='high';x.drawImage(im,N,54,116,116);x.restore();tx=N+142;}
+      sep('MindStack',tx,66,s(46),'#f0f0f0',7);x.font=d(400,30);x.fillStyle='#8a8a8a';x.fillText('Resúmenes de lo que aprendo',tx,126);x.fillStyle='#222222';x.fillRect(0,222,W,2);
+      g=x.createLinearGradient(N,0,W-N,0);['#AFA9EC','#5BB8D4','#5DCAA5','#F0997B','#EF9F27'].forEach(function(k,i){g.addColorStop(i/4,k);});
+      x.drawImage(pj,480,730,660,660);
+      function lin(L,y,font,color,lh){x.font=font;x.fillStyle=color;L.forEach(function(t,i){x.fillText(t,N,y+i*lh);});}
+      lin(['Excusas que no','valen en '+RUTA.anio],272,s(80),'#f0f0f0',90);
+      box(N,480,W-2*N,362,26,g);box(N+4,484,W-2*N-8,354,22,'#141417');
+      ['No tengo tiempo','Estoy esperando la película','Empiezo el lunes','Me dormí en la página dos'].forEach(function(t,i){
+        var y=514+i*78,w;x.font=d(500,42);x.fillStyle=i<3?'#a3a3ab':'#f0f0f0';x.fillText(t,N+44,y);w=x.measureText(t).width;
+        if(i<3){x.fillStyle='#F0997B';x.fillRect(N+38,y+25,w+14,4);}else{x.font=d(400,32);x.fillStyle='#EF9F27';x.fillText('(esta sí se perdona)',N+64+w,y+7);}
+      });
+      lin(['12 libros,','uno al mes.'],920,s(62),'#f0f0f0',74);
+      g=x.createLinearGradient(N,0,N+430,0);['#AFA9EC','#5BB8D4','#5DCAA5'].forEach(function(k,i){g.addColorStop(i/2,k);});
+      lin(['¿Te le mides?'],1094,s(52),g,60);
+      sep('escucha · lee · comparte',N,1254,s(29),'#f0f0f0',2);
+      c.toBlob(function(b){b?ok(new File([b],'reto-12-libros-'+RUTA.anio+'.png',{type:'image/png'})):no(new Error('imagen'));},'image/png');
+    });}).catch(function(e){imagen=null;throw e;});
+  }
+  RUTA.tarjeta=tarjeta;
+  RUTA.reta=function(){
+    var u=U+'?ruta='+RUTA.anio,t='Te reto: 12 libros en '+RUTA.anio+', uno al mes. Cada uno trae su resumen y su podcast, gratis y sin registro. ¿Te le mides?',msg=t+'\n'+u,ph=matchMedia('(pointer:coarse)').matches;
+    function plano(){
+      if(ph&&navigator.share)return navigator.share({title:'MindStack',text:t,url:u}).catch(function(){});
+      return navigator.clipboard.writeText(msg).then(function(){showToast('Mensaje copiado');},function(){showToast('No se pudo copiar');});
+    }
+    return tarjeta().then(function(f){
+      if(ph&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:msg}).catch(function(e){if(e&&e.name!=='AbortError')return plano();});
+      if(ph)return plano();
+      var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+      return navigator.clipboard.writeText(msg).then(function(){showToast('Imagen descargada y mensaje copiado');},function(){showToast('Imagen descargada');});
+    },plano);
+  };
+  if(LIB.length){RUTA.pinta();if(new URLSearchParams(location.search).get('ruta'))libRoute();}
 })();
 </script>
 <div class="platzi-overlay" id="platziOverlay">
