@@ -1997,7 +1997,9 @@ renderGuides();
 })();
 var TTS_BTN_LABEL='<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;opacity:0.85"><rect x="2" y="10" width="3" height="4" rx="1"/><rect x="7" y="7" width="3" height="10" rx="1"/><rect x="12" y="4" width="3" height="16" rx="1"/><rect x="17" y="7" width="3" height="10" rx="1"/></svg> Leer para mí';
 var ttsWakeLock=null,ttsCurrentChunks=null,ttsCurrentIdx=0,ttsCancelled=false,ttsRun=0,ttsPaused=false,ttsPos=null,ttsU=null;
-var TTS_SPEEDS=[1,1.25,1.5,1.75,2],ttsRate=1.25;
+/* En iPhone y iPad el salto de 1 a 1.25 es muy brusco: ahí hay pasos intermedios */
+var TTS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var TTS_SPEEDS=TTS_IOS?[1,1.1,1.15,1.2,1.25,1.5]:[1,1.25,1.5,1.75,2],ttsRate=TTS_IOS?1.1:1.25;
 try{var savedTtsRate=parseFloat(localStorage.getItem('tts_rate'));if(TTS_SPEEDS.indexOf(savedTtsRate)>=0)ttsRate=savedTtsRate;}catch(e){}
 function ttsMakeSpeedBtn(){
   var b=document.createElement('button');
