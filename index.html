@@ -2273,7 +2273,7 @@ function vidQuiet(){ /* un solo sonido a la vez */
 function vidOpen(url,title,color){
   var id=vidId(url),b=document.getElementById('vid'),s=document.getElementById('vidS');
   if(!id)return false;
-  vidQuiet();hideMiniPlayer(true);
+  vidQuiet();if(miniPlayerCourse)hideMiniPlayer(true); /* sin mini abierto, el reproductor de la ficha queda listo para seguir */
   if(VID.f&&VID.id===id){vidCmd('playVideo');return true;}
   VID.id=id;VID.on=false;clearInterval(VID.t);
   b.style.setProperty('--vc',color||'#7F77DD');
