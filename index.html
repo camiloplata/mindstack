@@ -2261,7 +2261,9 @@ window.addEventListener('load',function(){setTimeout(fiestaFile,4000);});
 /* Video flotante: se reproduce aquí mismo y sigue sonando al navegar por la página */
 var VID={id:'',f:null,on:false};
 var VID_FUERA=['1TPt-GiTg30','paw7_cZoN1Q','cZEqw_uA7PA']; /* su dueño no deja verlos fuera de YouTube */
-var VID_PARTES={'lKqgiUqCxFc':{id:'Orr1XzVkSe4',a:'1 h 31 min',b:'45 min'}}; /* videos que vienen en dos partes */
+var VID_PARTES={ /* videos que vienen en varias partes: [id, duración]; la primera es la que está en Notion */
+  'lKqgiUqCxFc':[['lKqgiUqCxFc','1 h 31 min'],['Orr1XzVkSe4','45 min']],
+  'ZnpFkdgFns4':[['ZnpFkdgFns4','19 min'],['FqH2_qId3D4','18 min'],['nCaTxR_yj9I','25 min'],['aA4MfWwEv7E','29 min']]};
 function vidId(u){var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m&&VID_FUERA.indexOf(m[1])<0?m[1]:'';}
 function vidCmd(f,a){if(VID.f&&VID.f.contentWindow)VID.f.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'*');}
 function vidPause(){if(VID.f)vidCmd('pauseVideo');}
@@ -2849,14 +2851,14 @@ function drawBook(b,fromCourse){
     var lk=libEl('div','lib-links');
     if(b.video){
       var dos=VID_PARTES[vidId(b.video)];
-      var vl=libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':dos?'Video, parte 1':'Video resumen',dos?dos.a+', en español':vidId(b.video)?'Míralo aquí, en español':'En YouTube, en español');
+      var vl=libLink(b.video,/#tema$/.test(b.video)?'Video sobre el tema':dos?'Video, parte 1':'Video resumen',dos?dos[0][1]+', en español':vidId(b.video)?'Míralo aquí, en español':'En YouTube, en español');
       if(vidId(b.video))vl.firstChild.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>');
       lk.appendChild(vl);
-      if(dos){
-        var v2=libLink('https://www.youtube.com/watch?v='+dos.id,'Video, parte 2',dos.b+', en español');
+      if(dos)dos.slice(1).forEach(function(x,i){
+        var v2=libLink('https://www.youtube.com/watch?v='+x[0],'Video, parte '+(i+2),x[1]+', en español');
         v2.firstChild.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>');
         lk.appendChild(v2);
-      }
+      });
     }
     if(b.buy)lk.appendChild(libLink(libBuyUrl(b.buy),'Comprar en Colombia',(b.buy.indexOf('librerianacional')>0?'Librería Nacional':b.buy.indexOf('buscalibre')>0?'Buscalibre':'Librería')+(/#en-ingles$/.test(b.buy)?', edición en inglés':'')));
     p.appendChild(lk);
