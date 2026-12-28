@@ -999,12 +999,8 @@ var CACHE_TTL=5*60*1000;
 
 /* Cursos ya cargados en Notion que salen solos en una fecha y hora (hora de Colombia). Con ?previa=1 se ven antes. */
 var PROGRAMADOS={'Curso de Lógica de programación':'2026-12-31T08:00:00-05:00','Curso de Finanzas Corporativas para no Financieros con IA':'2027-01-01T20:00:00-05:00'};
-function yaSalio(p){
-  try{
-    var t=p.properties.Name.title[0].plain_text,f=PROGRAMADOS[t];
-    return !f||Date.now()>=Date.parse(f)||/[?&]previa=1/.test(location.search);
-  }catch(e){return true;}
-}
+function cursoSalio(t){var f=PROGRAMADOS[t];return !f||Date.now()>=Date.parse(f)||/[?&]previa=1/.test(location.search);}
+function yaSalio(p){try{return cursoSalio(p.properties.Name.title[0].plain_text);}catch(e){return true;}}
 function applyCoursesData(data){
   data={results:(data.results||[]).filter(yaSalio)};
   allCourses=(data.results||[])
@@ -1417,12 +1413,14 @@ function openDetail(course,autoplay,source){
   if(course.podcast){
     var pw=document.createElement('div');
     pw.style.marginBottom='1.5rem';
-    pw.innerHTML='<div class="detail-section-title">podcast del curso</div><div class="player"><div class="player-bar" id="dBar"><div class="player-progress" id="dProg"></div></div><div class="player-controls"><button class="play-btn" id="dPlayBtn" aria-label="Reproducir"><svg id="dPlayIcon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time" id="dTime">0:00 / 0:00</span><button class="speed-btn" id="dSpeedBtn" aria-label="Velocidad de reproducción">1x</button><div class="vol-wrap"><button class="vol-icon" id="dVolBtn" aria-label="Silenciar"><svg viewBox="0 0 24 24"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54,8.46a5,5,0,0,1,0,7.07"/></svg></button><input type="range" class="vol-slider" id="dVolSlider" aria-label="Volumen" min="0" max="1" step="0.05" value="1"></div></div></div>';
+    var cpp=cursoPartes(course),cua=Math.max(0,cursoParte(course,course.podcast));
+    pw.innerHTML='<div class="detail-section-title">podcast del curso'+(cpp?' en '+cpp.length+' partes':'')+'</div>'+(cpp?podPartesHtml(cpp,cua,catColor):'')+'<div class="player"><div class="player-bar" id="dBar"><div class="player-progress" id="dProg"></div></div><div class="player-controls"><button class="play-btn" id="dPlayBtn" aria-label="Reproducir"><svg id="dPlayIcon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time" id="dTime">0:00 / 0:00</span><button class="speed-btn" id="dSpeedBtn" aria-label="Velocidad de reproducción">1x</button><div class="vol-wrap"><button class="vol-icon" id="dVolBtn" aria-label="Silenciar"><svg viewBox="0 0 24 24"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54,8.46a5,5,0,0,1,0,7.07"/></svg></button><input type="range" class="vol-slider" id="dVolSlider" aria-label="Volumen" min="0" max="1" step="0.05" value="1"></div></div></div>';
     var playerEl=pw.querySelector('.player');
     pw.style.setProperty('--cat-color',catColor);
     playerEl.style.border='1px solid '+catColor;
     playerEl.style.boxShadow='0 0 0 1px '+catColor+'40, 0 0 24px '+catColor+'55';
     panel.appendChild(pw);
+    if(cpp)[].forEach.call(pw.querySelectorAll('.lib-partes button'),function(x,i){x.onclick=function(){if(x.getAttribute('aria-pressed')!=='true')cursoIr(course,i);};});
     if(!IS_IOS){var s=document.getElementById('dVolSlider');if(s){s.style.background='linear-gradient(to right,'+catColor+' 100%,var(--border2) 100%)';}}
     if(resuming){
       setupPlayer(da,document.getElementById('dPlayBtn'),document.getElementById('dPlayIcon'),document.getElementById('dBar'),document.getElementById('dProg'),document.getElementById('dTime'),document.getElementById('dSpeedBtn'),document.getElementById('dVolBtn'),document.getElementById('dVolSlider'));
@@ -2381,7 +2379,8 @@ var VID_PARTES={ /* videos que vienen en varias partes: [id, duración]; la prim
   'lKqgiUqCxFc':[['lKqgiUqCxFc','1 h 31 min'],['Orr1XzVkSe4','45 min']],
   'ZnpFkdgFns4':[['ZnpFkdgFns4','19 min'],['FqH2_qId3D4','18 min'],['nCaTxR_yj9I','25 min'],['aA4MfWwEv7E','29 min']]};
 var POD_PARTES={ /* podcasts en varias partes: [archivo, título, duración]; la clave es el archivo de la primera, el que está en Notion */
-  '07_Pensar_rapido_parte_1.m4a':[['07_Pensar_rapido_parte_1.m4a','Los dos sistemas y los atajos de la mente','13 min'],['07_Pensar_rapido_parte_2.m4a','El exceso de confianza y las decisiones','14 min'],['07_Pensar_rapido_parte_3.m4a','Los dos yo y cómo usar el libro','19 min']]};
+  '07_Pensar_rapido_parte_1.m4a':[['07_Pensar_rapido_parte_1.m4a','Los dos sistemas y los atajos de la mente','13 min'],['07_Pensar_rapido_parte_2.m4a','El exceso de confianza y las decisiones','14 min'],['07_Pensar_rapido_parte_3.m4a','Los dos yo y cómo usar el libro','19 min']],
+  'Logica_de_programacion_parte_1.m4a':[['Logica_de_programacion_parte_1.m4a','Pensar en orden y guardar bien los datos',''],['Logica_de_programacion_parte_2.m4a','Textos, decisiones y repeticiones',''],['Logica_de_programacion_parte_3.m4a','Funciones, errores y cómo dirigir a la IA','']]};
 function vidId(u){var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m&&VID_FUERA.indexOf(m[1])<0?m[1]:'';}
 function vidCmd(f,a){if(VID.f&&VID.f.contentWindow)VID.f.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'*');}
 function vidPause(){if(VID.f)vidCmd('pauseVideo');}
@@ -2594,6 +2593,8 @@ function applyBooksData(data){
       hook:libText(r['Gancho']),video:libHref(r['Video en español']),buy:libHref(r['Comprar en Colombia']),pod:libHref(r['Podcast']),
       courses:((r['Cursos']&&r['Cursos'].multi_select)||[]).map(function(o){return o.name;}),rel:rel
     };
+  }).filter(function(b){ /* no anuncia cursos que todavía no salen; un libro que solo viene de ellos sale con el curso */
+    var n=b.courses.length;b.courses=b.courses.filter(cursoSalio);return !n||b.courses.length;
   }).sort(function(a,b){return b.courses.length-a.courses.length||a.title.localeCompare(b.title,'es');});
   LIB.forEach(function(b){var s=toSlug(b.title)||'libro';seen[s]=(seen[s]||0)+1;b.slug=seen[s]>1?s+'-'+seen[s]:s;});
   renderLibHome();
@@ -2806,12 +2807,33 @@ function libPodSale(){
   var b=LIB_POD,da=document.getElementById('dAudio');LIB_POD=null;
   if(b&&!da.paused&&!miniPlayerCourse)showMiniPlayer(libPodCurso(b),LIB_COLOR[b.tema]||'#7F77DD');
 }
+function podPartesHtml(pp,cual,col){return '<div class="lib-partes">'+pp.map(function(x,i){return '<button type="button" aria-pressed="'+(i===cual)+'"'+(i===cual?' style="background:'+col+'45"':'')+'><b>Parte '+(i+1)+'</b><span>'+esc(x[1])+'</span>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>';}).join('')+'</div>';}
+/* Cursos con podcast en varias partes: mismas filas que en los libros; course.podcast apunta a la parte escogida */
+function cursoPartes(c){return c&&c.podcast&&!c.libro?POD_PARTES[decodeURIComponent((c.pod0||c.podcast).split('?')[0].split('/').pop())]:null;}
+function cursoParte(c,u){var k=-1;(cursoPartes(c)||[]).forEach(function(x,i){if((u||'').indexOf(x[0])>=0)k=i;});return k;}
+function cursoPon(c,i){var pp=cursoPartes(c);c.pod0=c.pod0||c.podcast;c.podcast=c.pod0.slice(0,c.pod0.lastIndexOf('/')+1)+pp[i][0];}
+function cursoIr(c,i){
+  var da=document.getElementById('dAudio'),g=function(x){return document.getElementById(x);},r=da.playbackRate,col=(CATS[c.cat]||{}).color||'#7F77DD';
+  if(ttsBtn)ttsCancel();vidPause();hideMiniPlayer(true);da.pause();
+  cursoPon(c,i);LIB_POD=null;LIB_POD_USO=false;
+  da.defaultPlaybackRate=r;da.src=driveUrl(c.podcast);currentAudio=da;
+  setupPlayer(da,g('dPlayBtn'),g('dPlayIcon'),g('dBar'),g('dProg'),g('dTime'),g('dSpeedBtn'),g('dVolBtn'),g('dVolSlider'));
+  da.defaultPlaybackRate=1;
+  [].forEach.call(document.querySelectorAll('#detailPanel .lib-partes button'),function(x,k){x.setAttribute('aria-pressed',k===i);x.style.background=k===i?col+'45':'';});
+  da.play().catch(function(){da.addEventListener('canplay',function(){da.play().catch(function(){});},{once:true});});
+}
+document.getElementById('dAudio').addEventListener('ended',function(){
+  var da=this,m=miniPlayerCourse,c=m||currentCourse,k=cursoParte(c,da.src),pp=cursoPartes(c);
+  if(k<0||k>=pp.length-1)return;
+  if(m){var r=da.playbackRate;cursoPon(c,k+1);da.defaultPlaybackRate=r;da.src=driveUrl(c.podcast);da.defaultPlaybackRate=1;da.play().catch(function(){});}
+  else if(document.getElementById('detailOverlay').classList.contains('open')&&document.getElementById('dPlayBtn'))cursoIr(c,k+1);
+});
 function libPodcast(b,p,viejo){
   var da=document.getElementById('dAudio'),w=libEl('div','lib-pod'),col=LIB_COLOR[b.tema]||'#7F77DD',sigue=miniPlayerCourse&&miniPlayerCourse.id===b.id;
   var pp=POD_PARTES[(b.pod0||b.pod).split('/').pop()],base='',cual=0;
   if(pp){b.pod0=b.pod0||b.pod;base=b.pod0.slice(0,b.pod0.lastIndexOf('/')+1);pp.forEach(function(x,i){if(b.pod.indexOf(x[0])>=0)cual=i;});}
   w.style.setProperty('--cat-color',col);
-  w.innerHTML='<div class="detail-section-title">podcast del libro'+(pp?' en '+pp.length+' partes':'')+'</div>'+(pp?'<div class="lib-partes">'+pp.map(function(x,i){return '<button type="button" aria-pressed="'+(i===cual)+'"'+(i===cual?' style="background:'+col+'45"':'')+'><b>Parte '+(i+1)+'</b><span>'+esc(x[1])+'</span>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>';}).join('')+'</div>':'')+'<div class="player" style="border:1px solid '+col+';box-shadow:0 0 0 1px '+col+'40,0 0 24px '+col+'55"><div class="player-bar"><div class="player-progress"></div></div><div class="player-controls"><button class="play-btn" aria-label="Reproducir"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time">0:00 / 0:00</span><button class="speed-btn" aria-label="Velocidad de reproducción">1x</button><div class="vol-wrap"><button class="vol-icon" aria-label="Silenciar"><svg viewBox="0 0 24 24"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54,8.46a5,5,0,0,1,0,7.07"/></svg></button><input type="range" class="vol-slider" aria-label="Volumen" min="0" max="1" step="0.05" value="1"></div></div></div>';
+  w.innerHTML='<div class="detail-section-title">podcast del libro'+(pp?' en '+pp.length+' partes':'')+'</div>'+(pp?podPartesHtml(pp,cual,col):'')+'<div class="player" style="border:1px solid '+col+';box-shadow:0 0 0 1px '+col+'40,0 0 24px '+col+'55"><div class="player-bar"><div class="player-progress"></div></div><div class="player-controls"><button class="play-btn" aria-label="Reproducir"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button><span class="player-time">0:00 / 0:00</span><button class="speed-btn" aria-label="Velocidad de reproducción">1x</button><div class="vol-wrap"><button class="vol-icon" aria-label="Silenciar"><svg viewBox="0 0 24 24"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54,8.46a5,5,0,0,1,0,7.07"/></svg></button><input type="range" class="vol-slider" aria-label="Volumen" min="0" max="1" step="0.05" value="1"></div></div></div>';
   if(viejo)p.replaceChild(w,viejo);else p.appendChild(w);
   var q=function(s){return w.querySelector(s);},btn=q('.play-btn'),ic=q('.play-btn svg'),tm=q('.player-time'),vs=q('.vol-slider'),conto=false;
   if(IS_IOS)q('.vol-wrap').style.display='none';else vs.style.background='linear-gradient(to right,'+col+' 100%,var(--border2) 100%)';
@@ -3259,6 +3281,7 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
  {k:'crear',i:'🛠️',t:'Crear apps y entender la tecnología',c:'#E89AC4',cs:[
   ['Mindstack: Tu Primer Mapa del Mundo Digital','Empieza por el mapa: qué hay dentro de un computador y para qué sirve cada cosa.'],
   ['Curso de Fundamentos de Computación e Informática','Lo esencial para manejar tu computador con confianza y más seguro.'],
+  ['Curso de Lógica de programación','La IA ya escribe el código. Aquí aprendes a decirle bien qué hacer y a notar cuándo se equivoca.'],
   ['Curso de Vibe Coding para Crear Apps sin Programar','Haz tu primera aplicación contándole a la IA lo que quieres.'],
   ['Curso de diseño de páginas web con Claude Design','Para que tu página no se vea igual a todas. Y no tienes que saber de diseño.'],
   ['Curso de Fundamentos de Ingeniería de Software','Cómo funciona de verdad lo que usas todos los días, de internet a los chips.'],
@@ -3279,6 +3302,7 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
   ls:['Inteligencia emocional','Conversaciones difíciles','Las cinco disfunciones de un equipo','Franqueza radical','Rompe la barrera del no'],tm:['Liderazgo y equipos','Comunicación y negociación']},
  {k:'plata',i:'💰',t:'Manejar mejor la plata y los números',c:'#EF9F27',cs:[
   ['Curso de Finanzas Personales con Inteligencia Artificial','Empieza por tu bolsillo: averigua a dónde se va tu sueldo.'],
+  ['Curso de Finanzas Corporativas para no Financieros con IA','Para entender los números de tu empresa y defender un proyecto sin ser financiero.'],
   ['Curso de Análisis Financiero en Excel','Aprende a leer si un negocio está sano, más allá de si vende.'],
   ['Inteligencia Artificial para Finanzas','Pon a la IA a ayudarte con los análisis que hoy haces a mano.'],
   ['Curso de IA para Contabilidad','Menos digitar y cruzar. La IA propone y tú decides.'],
@@ -3310,7 +3334,7 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
       +(up?'<circle cx="-150" cy="-72" r="14" fill="'+c+'"/><circle cx="150" cy="-72" r="14" fill="'+c+'"/>':'<circle cx="-134" cy="112" r="14" fill="'+c+'"/><circle cx="134" cy="112" r="14" fill="'+c+'"/>');
   }
   function titulo(c){return c.title.replace(/^Curso (de |para )?/,'').replace(/ (1 2019|\(2026-07\))$/,'').replace(/^./,function(x){return x.toUpperCase();});}
-  function pista(c){var n=decodeURIComponent((c.podcast||'').split('?')[0].split('/').pop()).replace(/\.\w+$/,'');return{n:n.normalize('NFC'),t:n.replace(/_/g,' ').trim()};}
+  function pista(c){var n=decodeURIComponent((c.pod0||c.podcast||'').split('?')[0].split('/').pop()).replace(/\.\w+$/,'');return{n:n.normalize('NFC'),t:n.replace(/_/g,' ').trim()};}
   function pide(n,f){ /* lista ordenada de lo que se puede recomendar */
     var o=[],ya={};
     if(f==='leer'){
