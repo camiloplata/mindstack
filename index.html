@@ -2380,7 +2380,8 @@ var VID_PARTES={ /* videos que vienen en varias partes: [id, duración]; la prim
   'ZnpFkdgFns4':[['ZnpFkdgFns4','19 min'],['FqH2_qId3D4','18 min'],['nCaTxR_yj9I','25 min'],['aA4MfWwEv7E','29 min']]};
 var POD_PARTES={ /* podcasts en varias partes: [archivo, título, duración]; la clave es el archivo de la primera, el que está en Notion */
   '07_Pensar_rapido_parte_1.m4a':[['07_Pensar_rapido_parte_1.m4a','Los dos sistemas y los atajos de la mente','13 min'],['07_Pensar_rapido_parte_2.m4a','El exceso de confianza y las decisiones','14 min'],['07_Pensar_rapido_parte_3.m4a','Los dos yo y cómo usar el libro','19 min']],
-  'Logica_de_programacion_parte_1.m4a':[['Logica_de_programacion_parte_1.m4a','Pensar en orden y guardar bien los datos',''],['Logica_de_programacion_parte_2.m4a','Textos, decisiones y repeticiones',''],['Logica_de_programacion_parte_3.m4a','Funciones, errores y cómo dirigir a la IA','']]};
+  'Logica_de_programacion_parte_1.m4a':[['Logica_de_programacion_parte_1.m4a','Pensar en orden y guardar bien los datos','17 min'],['Logica_de_programacion_parte_2.m4a','Textos, decisiones y repeticiones','19 min'],['Logica_de_programacion_parte_3.m4a','Funciones, errores y cómo dirigir a la IA','17 min']],
+  'Finanzas_corporativas_parte_1.m4a':[['Finanzas_corporativas_parte_1.m4a','Entender los números de una empresa','17 min'],['Finanzas_corporativas_parte_2.m4a','Decidir, presentar y hacer seguimiento','17 min']]};
 function vidId(u){var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m&&VID_FUERA.indexOf(m[1])<0?m[1]:'';}
 function vidCmd(f,a){if(VID.f&&VID.f.contentWindow)VID.f.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'*');}
 function vidPause(){if(VID.f)vidCmd('pauseVideo');}
