@@ -2403,9 +2403,10 @@ var VIAJE=(function(){
   /* la página, su letra y el catálogo */
   function casa(caja,alto){
     var l=[RAIZ,WORKER+'/courses',new URL('logo-192.png',location.href).href,new URL('herramientas/diccionario-excel.html',location.href).href];
-    document.querySelectorAll('link[href*="fonts.googleapis"][rel=stylesheet]').forEach(function(x){l.push(x.href);});
-    performance.getEntriesByType('resource').forEach(function(x){if(/fonts\.gstatic\.com/.test(x.name)&&l.indexOf(x.name)<0)l.push(x.name);});
-    return Promise.all(l.map(function(u,i){return fetch(u,{signal:alto,cache:i?'default':'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return caja.put(u,r);}).catch(function(e){if(i<2)throw e;});}));
+    var letra=document.querySelector('link[href*="fonts.googleapis"][rel=stylesheet]');
+    return(letra?fetch(letra.href,{signal:alto}).then(function(r){return r.text();}).then(function(t){ /* los archivos de letra salen de la hoja de Google; basta el alfabeto latino */
+      l.push(letra.href);t.split('/* ').forEach(function(q){var m=/^latin \*\//.test(q)&&q.match(/https:\/\/fonts\.gstatic\.com[^)'"]+/);if(m&&l.indexOf(m[0])<0)l.push(m[0]);});
+    }).catch(function(e){if(alto.aborted)throw e;}):Promise.resolve()).then(function(){return Promise.all(l.map(function(u,i){return fetch(u,{signal:alto,cache:i?'default':'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return caja.put(u,r);}).catch(function(e){if(i<2)throw e;});}));});
   }
   function espera(){ /* el que atiende sin internet debe quedar listo antes de decir «guardado» */
     return navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(){
