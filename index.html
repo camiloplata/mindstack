@@ -2531,14 +2531,21 @@ function supBusy(){
   var a=document.getElementById('dAudio'),e=document.activeElement,m=document.querySelector('.mini-player');
   return !!VID.id||!!document.querySelector('.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
 }
-var supLast=Date.now(),supPend=false; /* supPend: en esta visita hubo algo en «Sigue donde ibas»; la ventana espera a otra */
+/* supPend: en esta visita hubo algo en «Sigue donde ibas» y la ventana espera a otra visita. Máximo 7 días (m.esp = desde cuándo
+   espera): pasado ese tiempo se abre aunque haya pendientes, pero solo si la persona ya retomó algo (supRetomo) y volvió al inicio. */
+var supLast=Date.now(),supPend=false,supRetomo=false,SUP_ESPERA=7*864e5;
 function supTick(){
   var m=supMem(),q=Date.now()-supLast;
   if(!m||document.hidden||APOYO.abierto)return;
   if(SIGUE.hay())supPend=true;
   var a=document.getElementById('dAudio');
   if(q<60000||(a&&!a.paused)||ttsBtn){m.uso=(m.uso||0)+5;supMem(m);}
-  if(m.uso>=APOYO_AUTO.minutos*60&&Date.now()>=(m.prox||0)&&q>2000&&q<60000&&!supPend&&!supBusy())openSupport('automatico');
+  if(m.uso<APOYO_AUTO.minutos*60||Date.now()<(m.prox||0))return;
+  if(supPend){
+    if(!m.esp){m.esp=Date.now();supMem(m);}
+    if(!supRetomo||Date.now()-m.esp<SUP_ESPERA)return;
+  }
+  if(q>2000&&q<60000&&!supBusy())openSupport('automatico');
 }
 /* Botón flotante (teléfono): aparece al bajar y se quita si estorba o si ya hay otro botón a la vista */
 function supPill(){
@@ -3174,7 +3181,7 @@ function libRoute(){
    a[id de curso o libro] = {s:audio, p:parte o -1, t:segundo, d:duración, ts}
    l[id de curso] = {id:bloque, b:título, n:número, de:total, i:párrafo, f:fracción leída, m:minutos, ts} */
 var SIGUE=(function(){
-  var K='ms_sigue',MIN=20,FIN=25,G={a:{},l:{}},va=null,ult=0,da=document.getElementById('dAudio');
+  var K='ms_sigue',MIN=20,FIN=25,G={a:{},l:{}},va=null,ult=0,aviso=false,da=document.getElementById('dAudio');
   try{var x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.a&&x.l)G=x;}catch(e){}
   function guarda(){
     var v=Date.now()-120*864e5;
@@ -3204,6 +3211,7 @@ var SIGUE=(function(){
     else return;
     guarda();
   }
+  da.addEventListener('play',function(){if(aviso)supRetomo=true;}); /* sonó algo que estaba a medias */
   da.addEventListener('timeupdate',function(){if(!da.paused&&Date.now()-ult>5000){ult=Date.now();anota();}});
   da.addEventListener('pause',function(){anota();pinta();});
   da.addEventListener('ended',function(){anota(true);},true);
@@ -3216,9 +3224,9 @@ var SIGUE=(function(){
     if(e.type==='canplay')ya=true;
     var c=sonando(),g=c&&G.a[c.id];
     if(!g||g.s!==clave(da.src)||g.t<MIN||da.currentTime>1)return;
-    ya=true;da.currentTime=g.t;nota(g.t);
+    ya=true;da.currentTime=g.t;nota(g.t);aviso=true;
   }
-  da.addEventListener('loadstart',function(){ya=false;});
+  da.addEventListener('loadstart',function(){ya=aviso=false;});
   da.addEventListener('loadedmetadata',retoma);
   da.addEventListener('canplay',retoma);
   function nota(t){
@@ -3242,14 +3250,23 @@ var SIGUE=(function(){
   function lee(cid,subs,idx,cont,min){
     var ov=document.getElementById('detailOverlay'),listo=false,t0=Date.now(),reloj=0,g=G.l[cid],mio=g&&g.id===subs[idx].id,yo=va&&va.cid===cid;
     function hijo(i){return cont.children[Math.min(i,cont.children.length-1)];}
-    function salta(i){var h=hijo(i);if(h)ov.scrollTop+=h.getBoundingClientRect().top-90;}
+    /* se repite mientras el panel termina de abrirse, salvo que la persona ya esté moviendo la página */
+    function salta(i){
+      var h=hijo(i),toco=false,ev=['wheel','touchstart','pointerdown','keydown'];if(!h)return;
+      function ve(){if(!toco&&document.body.contains(h)){var d=h.getBoundingClientRect().top-90;if(Math.abs(d)>1)ov.scrollTop+=d;}}
+      function quieto(){toco=true;}
+      ve();
+      setTimeout(function(){ev.forEach(function(n){ov.addEventListener(n,quieto,{passive:true,once:true});});},0);
+      [60,200,400,700,1100].forEach(function(t){setTimeout(ve,t);});
+      setTimeout(function(){ev.forEach(function(n){ov.removeEventListener(n,quieto);});},1200);
+    }
     va=null;
     if(mio&&g.i>1){
       if(yo)salta(g.i);
       else{
         var n=libEl('div','sig-nota'),b=libEl('button','','Seguir donde ibas');b.type='button';n.style.margin='-1.1rem 0 1rem';
         n.appendChild(libEl('span','','Ibas en el '+Math.round(g.f*100)+' %'));n.appendChild(b);
-        b.onclick=function(){salta(g.i);n.remove();};cont.parentNode.insertBefore(n,cont);
+        b.onclick=function(){supRetomo=true;salta(g.i);n.remove();};cont.parentNode.insertBefore(n,cont);
       }
     }
     function mira(){
@@ -3292,6 +3309,7 @@ var SIGUE=(function(){
     return o.sort(function(p,q){return q.ts-p.ts;}).slice(0,3);
   }
   function abre(x){
+    supRetomo=true;
     supTrack('sigue',{tipo:x.z==='a'?'podcast':'lectura',que:x.c.title.slice(0,90)});
     if(x.z==='l'){va={cid:x.id,id:G.l[x.id].id};openDetail(x.c);return;}
     if(x.c.libro)openBook(x.c.libro);else openDetail(x.c);
