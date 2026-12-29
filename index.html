@@ -665,6 +665,32 @@ html[data-lc=claro] .leyendo .tts-highlight{background:rgba(15,110,86,.13);outli
 .lec-c em{font-style:normal;width:100%;text-align:center;}
 .lec-c button[aria-pressed=true] span{border:3px solid #5DCAA5;}.lec-c button[aria-pressed=true] em{font-weight:600;}.lec-c button[aria-pressed=true] em::before{content:'✓ ';}
 .lec .lec-r{display:block;width:100%;height:44px;margin-top:6px;background:none;border:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;}.lec .lec-r:disabled{opacity:.45;text-decoration:none;cursor:default;}
+/* Guardar para el viaje */
+.via-b{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:9px 14px;margin:0 0 1.5rem;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font:500 15px/1.35 'DM Sans',sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.via-b svg{width:22px;height:22px;flex-shrink:0;color:var(--teal);}.via-b small{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:1px;}.via-b span{flex:1;min-width:0;}
+.via-b.si{border-color:var(--teal);}
+@media(hover:hover){.via-b:hover{border-color:var(--text3);}}
+.via-b:focus-visible,.via button:focus-visible,.via-c button:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
+.via-o{position:fixed;inset:0;z-index:540;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;}.via-o[hidden]{display:none;}
+@media(min-width:601px){.via-o{align-items:center;}}
+.via{width:min(440px,100%);max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#1c1c20;border:1px solid #6b6b74;border-radius:20px 20px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));color:#f0f0f0;outline:none;}
+@media(min-width:601px){.via{border-radius:20px;padding-bottom:18px;}}
+.via-h{display:flex;align-items:center;justify-content:space-between;}.via-h b{font:700 18px 'Syne',sans-serif;}
+.via-h button{width:44px;height:44px;margin-right:-12px;background:none;border:none;color:#f0f0f0;font-size:24px;cursor:pointer;}
+.via p{font-size:14px;line-height:1.5;color:#c9c9cf;margin:0 0 12px;}
+.via-r{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-top:1px solid #3a3a42;font-size:15px;line-height:1.35;}
+.via-r>span{flex:1;min-width:0;}.via-r small{display:block;font-size:13px;color:#c0c0c8;}.via-r em{font-style:normal;font-size:14px;color:#c9c9cf;white-space:nowrap;}
+.via-r input{width:24px;height:24px;margin:0;accent-color:#5DCAA5;flex-shrink:0;}
+.via-r button{min-height:44px;padding:0 14px;background:none;border:1px solid #7b7b85;border-radius:10px;color:#f0f0f0;font:500 14px 'DM Sans',sans-serif;cursor:pointer;}
+.via-g{width:100%;min-height:50px;margin-top:10px;border:none;border-radius:12px;background:#5DCAA5;color:#08130f;font:600 16px 'DM Sans',sans-serif;cursor:pointer;}
+.via-g.no{background:none;border:1px solid #7b7b85;color:#f0f0f0;font-weight:500;}
+.via-p{height:8px;border-radius:4px;background:#3a3a42;overflow:hidden;margin:14px 0 8px;}.via-p i{display:block;height:100%;width:0;background:#5DCAA5;transition:width .25s;}
+.via .via-e{color:#ffb4a4;}
+.via-c{border:1px solid #2f6f5c;border-radius:18px;background:var(--bg2);padding:1.15rem 1.25rem .55rem;}
+.via-c .sig-t{display:flex;align-items:center;gap:9px;}.via-c .sig-t svg{width:20px;height:20px;color:var(--teal);flex-shrink:0;}
+.via-m{min-width:44px;height:44px;flex-shrink:0;background:none;border:none;color:var(--text2);font:500 13px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 2px 0 8px;}
+.via-c .sig-a{background:#5DCAA522;}.via-c .sig-a svg{background:none;padding:11px;color:var(--teal);}
+.via-no{border:1px dashed var(--border2);border-radius:12px;padding:1rem 1.1rem;font-size:15px;line-height:1.55;color:var(--text2);}
 /* Barra de «Leer para mí» */
 .voz{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:520;width:min(440px,calc(100vw - 1.5rem));display:flex;align-items:center;gap:2px;padding:8px 6px 8px 8px;background:#1c1c20;border:1px solid rgba(93,202,165,.45);border-radius:18px;box-shadow:0 10px 36px rgba(0,0,0,.75);overflow:hidden;}
 .voz[hidden]{display:none;}
@@ -758,6 +784,7 @@ body.searching .hoy{display:none!important;}
 </div>
 <div class="sr" id="searchResults" role="region" aria-label="Resultados de la búsqueda"></div>
 <div id="inoc" class="inoc"></div>
+<div id="viaje" class="hoy"></div>
 <div id="sigue" class="hoy"></div>
 <div id="hoy" class="hoy"></div>
 <div id="newSection" class="new-section"></div>
@@ -845,6 +872,7 @@ body.searching .hoy{display:none!important;}
   <div class="vid-s" id="vidS"></div>
 </div>
 <audio id="dAudio" preload="metadata" crossorigin="anonymous"></audio>
+<div id="via" class="via-o" hidden><div class="via" role="dialog" aria-modal="true" aria-label="Guardar para el viaje" tabindex="-1"></div></div>
 <div id="lec" class="lec" role="dialog" aria-label="Ajustes de lectura" hidden>
   <div class="lec-h"><b>Ajustes de lectura</b><button type="button" class="lec-x" aria-label="Cerrar">×</button></div>
   <div class="lec-t" role="group" aria-label="Tamaño de letra"><button type="button" aria-label="Letra más pequeña">A−</button><div class="lec-m"><span aria-live="polite"></span><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></div><button type="button" aria-label="Letra más grande">A+</button></div>
@@ -983,7 +1011,7 @@ function driveUrl(url){
   if(m)return WORKER+'/audio?id='+m[1];
   var m2=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if(m2)return WORKER+'/audio?id='+m2[1];
-  return url;
+  return VIAJE.audio(url);
 }
 
 function fmt(s){
@@ -1109,6 +1137,7 @@ function applyCoursesData(data){
   renderCategoryCards();
   renderNewSection();
   applyBooksData(data);
+  VIAJE.pinta();
   document.getElementById('totalBooks').textContent=STATS_MOBILE[2].num=LIB.length||'-';
   SIGUE.pinta();
   if(window.HOY&&HOY.pinta)HOY.pinta();
@@ -1554,6 +1583,7 @@ function openDetail(course,autoplay,source,modo){ /* modo: 'volver' = desde Atr�
     }
   }
 
+  if(VIAJE.puede)panel.appendChild(VIAJE.boton('c',course));
   var subWrap=document.createElement('div');
   subWrap.style.marginBottom='1.5rem';
   subWrap.innerHTML='<div class="detail-section-title">contenido del curso</div><div class="loading"><div class="spinner"></div></div>';
@@ -1646,7 +1676,7 @@ function openDetail(course,autoplay,source,modo){ /* modo: 'volver' = desde Atr�
         subWrap.appendChild(toolWrap);
       }
     })
-    .catch(function(){subWrap.innerHTML='';});
+    .catch(function(){subWrap.innerHTML='';if(VIAJE.puede&&navigator.onLine===false)subWrap.appendChild(VIAJE.falta('Este curso'));});
 }
 
 function abreSub(cid,n){var l=SUBS[cid],b=l&&l[n-1];if(b)openSubpage(b.id,(b.child_page&&b.child_page.title)||'Sin titulo',cid,l,n-1,true);}
@@ -2317,6 +2347,7 @@ function ttsGetVoice(){
     else if(lang==='es-mx')score+=8;
     else if(lang==='es-us'||lang==='es-419')score+=7;
     else if(lang!=='es-es')score+=5;
+    if(navigator.onLine===false&&v.localService)score+=1000; /* sin internet solo sirven las voces del aparato */
     if(score>bestScore){best=v;bestScore=score;}
   });
   return best;
@@ -2331,6 +2362,193 @@ function ttsResetBtn(btn){
 }
 function ttsTexto(btn){return(btn.closest('.detail-panel')||document).querySelector('.notion-content');}
 function ttsRotulo(btn){btn.innerHTML=SIGUE.vozDe(ttsTexto(btn))?TTS_BTN_LABEL.replace('Leer para mí','Continuar donde ibas'):TTS_BTN_LABEL;}
+/* Guardar para el viaje: textos y podcasts de hasta 2 cursos y 2 libros, 7 días, en este aparato.
+   localStorage ms_viaje = {x:{[id]:{k:'c'|'l', t:título, pod:partes guardadas, kb, hasta, ts, u:[claves en la caja]}}}; los archivos van en la caja «mindstack-viaje» y los sirve sw.js */
+var VIAJE=(function(){
+  var CAJA='mindstack-viaje',TOPE={c:2,l:2},DIAS=7,DIA=864e5,R2=/^https:\/\/pub-[0-9a-f]+\.r2\.dev\//,V={x:{}},baja=null,abierto=null,botones=[];
+  var puede='serviceWorker' in navigator&&'caches' in window&&window.isSecureContext,RAIZ=new URL('./',location.href).pathname;
+  var o=document.getElementById('via'),d=o.firstChild;
+  try{var g=JSON.parse(localStorage.getItem('ms_viaje'));if(g&&g.x)V=g;}catch(e){}
+  function guarda(){try{localStorage.setItem('ms_viaje',JSON.stringify(V));}catch(e){}}
+  function ids(k){return Object.keys(V.x).filter(function(i){return !k||V.x[i].k===k;});}
+  function mb(kb){return kb<1024?(kb<103?'menos de 0,1':(kb/1024).toFixed(1).replace('.',','))+' MB':(kb/1024).toFixed(kb<10240?1:0).replace('.',',')+' MB';}
+  function fecha(t){return new Date(t).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'}).replace(/[.,]/g,'').replace(' de ',' ');}
+  function nombre(k,n){return k==='c'?(n===1?'curso':'cursos'):(n===1?'libro':'libros');}
+  function ruta(u){return RAIZ+'viaje'+new URL(u).pathname;}
+  function audio(u){if(!puede||!R2.test(u||''))return u;var p=ruta(u);return ids().some(function(i){return V.x[i].u.indexOf(p)>=0;})?p:u;}
+  function pods(k,x){ /* todas las partes del podcast */
+    var u=k==='c'?x.pod0||x.podcast:x.pod0||x.pod;if(!u)return[];
+    var pp=k==='c'?cursoPartes(x):POD_PARTES[decodeURIComponent(u.split('?')[0].split('/').pop())],b=u.slice(0,u.lastIndexOf('/')+1);
+    return(pp?pp.map(function(p){return b+p[0];}):[u]).filter(function(q){return R2.test(q);});
+  }
+  /* textos: la ficha, sus lecturas, tablas e imágenes */
+  function textos(id,caja,u,alto){
+    var url=WORKER+'/blocks/'+id.replace(/-/g,'');if(u.indexOf(url)>=0)return Promise.resolve(0);
+    return fetch(url,{signal:alto}).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      return r.text().then(function(t){
+        var j=JSON.parse(t),kb=t.length/1024;if(!j.results)throw new Error('vacío');
+        return caja.put(url,new Response(t,{headers:{'Content-Type':'application/json'}})).then(function(){
+          u.push(url);
+          return j.results.reduce(function(p,b){return p.then(function(){
+            if(b.type==='child_page'||b.type==='table'||b.has_children)return textos(b.id,caja,u,alto).then(function(n){kb+=n;});
+            var s=b.type==='image'&&b.image&&((b.image.file||b.image.external||{}).url);
+            if(s)return fetch(s,{mode:'no-cors',signal:alto}).then(function(r){return caja.put(s,r).then(function(){u.push(s);});}).catch(function(e){if(alto.aborted)throw e;});
+          });},Promise.resolve()).then(function(){return kb;});
+        });
+      });
+    });
+  }
+  function pesos(l){return Promise.all(l.map(function(u){return fetch(u,{method:'HEAD'}).then(function(r){return r.ok?(+r.headers.get('content-length')||0)/1024:0;});})).then(function(a){return a.reduce(function(x,y){return x+y;},0);});}
+  /* la página, su letra y el catálogo */
+  function casa(caja,alto){
+    var l=[RAIZ,WORKER+'/courses',new URL('logo-192.png',location.href).href,new URL('herramientas/diccionario-excel.html',location.href).href];
+    document.querySelectorAll('link[href*="fonts.googleapis"][rel=stylesheet]').forEach(function(x){l.push(x.href);});
+    performance.getEntriesByType('resource').forEach(function(x){if(/fonts\.gstatic\.com/.test(x.name)&&l.indexOf(x.name)<0)l.push(x.name);});
+    return Promise.all(l.map(function(u,i){return fetch(u,{signal:alto,cache:i?'default':'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return caja.put(u,r);}).catch(function(e){if(i<2)throw e;});}));
+  }
+  function espera(){ /* el que atiende sin internet debe quedar listo antes de decir «guardado» */
+    return navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(){
+      if(navigator.serviceWorker.controller)return;
+      return new Promise(function(ok){navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});setTimeout(ok,4000);});
+    });
+  }
+  function descarga(k,x,conPod,avisa){
+    var c=new AbortController(),alto=c.signal,u=[],kb=0,l=conPod?pods(k,x):[],tot=0;
+    baja={id:x.id,k:k,x:x,f:0,alto:c};
+    var paso=function(f){baja&&(baja.f=f);avisa(f);};
+    return caches.open(CAJA).then(function(caja){
+      return espera().then(function(){return casa(caja,alto);}).then(function(){paso(.04);return textos(x.id,caja,u,alto);}).then(function(n){
+        kb=n;paso(l.length?.1:.98);return l.length?pesos(l):0;
+      }).then(function(n){
+        tot=n;var ya=0;
+        return l.reduce(function(p,url){return p.then(function(){
+          var r0=ruta(url);
+          return caja.match(r0).then(function(hay){ /* si se cortó, lo que ya bajó no se vuelve a bajar */
+            if(hay)return hay.blob();
+            return fetch(url,{signal:alto}).then(function(r){
+              if(!r.ok)throw new Error(r.status);
+              if(!r.body||!r.body.getReader)return r.blob();
+              var t=[],lee=r.body.getReader(),va=0;
+              return(function sigue(){return Promise.race([lee.read(),new Promise(function(_,no){setTimeout(function(){no(new Error('sin avance'));},3e4);})]).then(function(q){if(q.done)return new Blob(t,{type:'audio/mp4'});t.push(q.value);va+=q.value.length/1024;paso(Math.min(.98,.1+.88*(ya+va)/(tot||1)));return sigue();});})();
+            }).then(function(b){return caja.put(r0,new Response(b,{headers:{'Content-Type':'audio/mp4','Content-Length':String(b.size)}})).then(function(){return b;});});
+          }).then(function(b){ya+=b.size/1024;kb+=b.size/1024;u.push(r0);paso(Math.min(.98,.1+.88*ya/(tot||ya)));});
+        });},Promise.resolve());
+      });
+    }).then(function(){
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+      delete V.med;V.x[x.id]={k:k,t:x.title,pod:l.length,kb:Math.round(kb),ts:Date.now(),hasta:Date.now()+DIAS*DIA,u:u};
+      guarda();baja=null;supTrack('viaje_guardar',{que:x.title.slice(0,90)});todo();
+    },function(e){baja=null;if(alto.aborted)limpia();else{V.med=Date.now();guarda();}todo();throw e;}); /* med: quedó a medias; se conserva un día por si reintenta */
+  }
+  function limpia(){ /* borra lo que ya no usa nadie; sin nada guardado, se va todo */
+    if(!puede||baja)return Promise.resolve();
+    if(!ids().length)return caches.delete(CAJA).then(function(){return navigator.serviceWorker.getRegistrations();}).then(function(l){l.forEach(function(r){if(new URL(r.scope).pathname===RAIZ)r.unregister();});}).catch(function(){});
+    var usa={};ids().forEach(function(i){V.x[i].u.forEach(function(u){usa[new URL(u,location.href).href]=1;});});
+    return caches.open(CAJA).then(function(c){return c.keys().then(function(l){return Promise.all(l.map(function(q){return /\/viaje\/|\/blocks\/|amazonaws|notion/.test(q.url)&&!usa[q.url]?c.delete(q):0;}));});}).catch(function(){});
+  }
+  function quita(id){delete V.x[id];guarda();todo();return limpia();}
+  function todo(){pinta();botones=botones.filter(function(b){return document.contains(b);});botones.forEach(rotulo);if(abierto)cuadro();}
+  /* botón de la ficha */
+  var BAJAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/></svg>',LISTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.6"/></svg>';
+  function rotulo(b){
+    var g=V.x[b.via.x.id],va=baja&&baja.id===b.via.x.id;
+    b.className='via-b'+(g?' si':'');
+    b.innerHTML=(g?LISTO:BAJAR)+'<span></span>';
+    var s=b.lastChild;s.textContent=va?'Guardando: '+Math.round(baja.f*100)+' %':g?'Listo sin internet':'Guardar para el viaje';
+    s.appendChild(libEl('small','',va?'No cierres la página':g?'Hasta el '+fecha(g.hasta)+' · '+mb(g.kb):'Para leer y escuchar sin internet'));
+  }
+  function boton(k,x){var b=libEl('button');b.type='button';b.via={k:k,x:x};b.onclick=function(){abre(k,x,b);};rotulo(b);botones.push(b);return b;}
+  function falta(q){return libEl('div','via-no','No hay internet. '+q+' no lo guardaste para el viaje. Lo que sí llevas está en el inicio, en «Listo sin internet».');}
+  /* cuadro */
+  function abre(k,x,de){abierto={k:k,x:x,de:de,pod:true,kb:null,err:''};o.hidden=false;cuadro();d.focus({preventScroll:true});
+    var l=pods(k,x),a=abierto;if(l.length&&!V.x[x.id])pesos(l).then(function(n){a.kb=n;if(abierto===a&&!baja)cuadro();}).catch(function(){});}
+  function cierra(){if(!abierto)return;var de=abierto.de;abierto=null;o.hidden=true;if(de&&document.contains(de))de.focus({preventScroll:true});}
+  function fila(t,s,der){var f=libEl('div','via-r'),e=libEl('span','',t);if(s)e.appendChild(libEl('small','',s));f.appendChild(e);if(der)f.appendChild(der);return f;}
+  function bot(t,c,f){var b=libEl('button',c,t);b.type='button';b.onclick=f;return b;}
+  function cuadro(){
+    var a=abierto,g=V.x[a.x.id],k=a.k,l=pods(k,a.x),h=libEl('div','via-h');
+    d.innerHTML='';h.appendChild(libEl('b','',g?'Listo sin internet':'Guardar para el viaje'));
+    var x=bot('×','',cierra);x.setAttribute('aria-label','Cerrar');h.appendChild(x);d.appendChild(h);
+    if(baja){
+      d.appendChild(libEl('p','',(baja.id===a.x.id?'Guardando «':'Primero termina de guardarse «')+baja.x.title+'».'));
+      var p=libEl('div','via-p');p.setAttribute('role','progressbar');p.setAttribute('aria-label','Guardando');p.appendChild(libEl('i'));d.appendChild(p);
+      var t=libEl('p','via-t');d.appendChild(t);avance(baja.f);
+      d.appendChild(bot('Cancelar','via-g no',function(){if(baja)baja.alto.abort();}));return;
+    }
+    if(g){
+      d.appendChild(libEl('p','','«'+g.t+'» se abre sin internet hasta el '+fecha(g.hasta)+'. Después se borra solo.'));
+      d.appendChild(fila('Textos y «Leer para mí»'));
+      if(g.pod)d.appendChild(fila('Podcast'+(g.pod>1?' · '+g.pod+' partes':'')));
+      d.appendChild(fila('Ocupa en este aparato','',libEl('em','',mb(g.kb))));
+      if(g.hasta-Date.now()<(DIAS-1)*DIA)d.appendChild(bot('Dejarlo 7 días más','via-g',function(){g.hasta=Date.now()+DIAS*DIA;guarda();todo();}));
+      d.appendChild(bot('Quitar','via-g no',function(){quita(a.x.id);}));return;
+    }
+    var ya=ids(k);
+    if(ya.length>=TOPE[k]){
+      d.appendChild(libEl('p','','Ya llevas '+TOPE[k]+' '+nombre(k,2)+', que es el máximo. Quita uno para guardar este.'));
+      ya.forEach(function(i){d.appendChild(fila(V.x[i].t,mb(V.x[i].kb),bot('Quitar','',function(){quita(i);})));});return;
+    }
+    if(navigator.onLine===false){d.appendChild(libEl('p','','Para guardar necesitas internet. Vuelve a intentarlo cuando tengas señal.'));return;}
+    d.appendChild(libEl('p','','Se abre sin internet durante 7 días y después se borra solo. Hazlo con wifi antes de salir.'));
+    d.appendChild(fila('Textos y «Leer para mí»','',libEl('em','','menos de 2 MB')));
+    if(l.length){
+      var f=fila('Podcast'+(l.length>1?' · '+l.length+' partes':''),'',libEl('em','',a.kb?mb(a.kb):'')),c=libEl('input'),lb=libEl('label');
+      c.type='checkbox';c.checked=a.pod;c.onchange=function(){a.pod=c.checked;};lb.className='via-r';while(f.firstChild)lb.appendChild(f.firstChild);lb.insertBefore(c,lb.firstChild);d.appendChild(lb);
+    }
+    d.appendChild(fila('Llevas '+ya.length+' de '+TOPE[k]+' '+nombre(k,2),k==='l'&&a.x.video?'Los videos de YouTube no se pueden guardar.':''));
+    if(a.err)d.appendChild(libEl('p','via-e',a.err));
+    d.appendChild(bot(a.err?'Intentar de nuevo':'Guardar','via-g',function(){
+      a.err='';var pr=descarga(k,a.x,a.pod&&l.length>0,avance);todo();
+      pr.catch(function(e){if(e&&e.name==='AbortError')return;a.err=e&&/quota/i.test(e.name)?'No hay espacio en este aparato. Prueba sin el podcast.':'Se cortó la descarga. Lo que ya bajó no se pierde.';if(abierto===a)cuadro();});
+    }));
+  }
+  function avance(f){
+    var i=d.querySelector('.via-p i'),t=d.querySelector('.via-t');
+    if(i){i.style.width=f*100+'%';i.parentNode.setAttribute('aria-valuenow',Math.round(f*100));}
+    if(t)t.textContent=Math.round(f*100)+' %. No cierres la página ni bloquees el teléfono.';
+    botones.forEach(function(b){if(baja&&b.via.x.id===baja.id)rotulo(b);});
+  }
+  o.addEventListener('click',function(e){if(e.target===o)cierra();});
+  document.addEventListener('keydown',function(e){
+    if(!abierto)return;
+    if(e.key==='Escape'){e.stopImmediatePropagation();cierra();return;}
+    if(e.key==='Tab'){var l=d.querySelectorAll('button,input'),p=l[0],u=l[l.length-1];if(e.shiftKey?document.activeElement===p||document.activeElement===d:document.activeElement===u){e.preventDefault();(e.shiftKey?u:p).focus();}}
+  },true);
+  window.addEventListener('popstate',cierra);
+  /* tarjeta del inicio */
+  function pinta(){
+    var w=document.getElementById('viaje'),l=ids(),sin=navigator.onLine===false;w.innerHTML='';
+    if(!puede||(!l.length&&!sin))return;
+    var c=libEl('div','via-c'),t=libEl('h2','sig-t');
+    t.innerHTML=LISTO;t.appendChild(document.createTextNode(sin?'Estás sin internet':'Listo sin internet'));c.appendChild(t);
+    c.appendChild(libEl('p','sig-x',l.length?(sin?'Esto es lo que llevas. Lo demás vuelve con la señal.':'Llevas '+['c','l'].map(function(k){return ids(k).length+' de '+TOPE[k]+' '+nombre(k,2);}).join(' y ')+'. Se borra solo al vencer.'):'No guardaste nada para el viaje. Todo vuelve con la señal.'));
+    l.sort(function(a,b){return V.x[b].ts-V.x[a].ts;}).forEach(function(i){
+      var g=V.x[i],x=g.k==='c'?allCourses.find(function(q){return q.id===i;}):LIB.find(function(q){return q.id===i;});if(!x)return;
+      var f=libEl('div','sig-f'),b=libEl('button','sig-b'),n=libEl('span');b.type='button';
+      b.innerHTML='<span class="sig-a">'+(g.k==='c'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 2.6 8.5 2.6 12 0v-5.5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2.5-1.8-6-2-9-1.5v14c3-.5 6.5-.3 9 1.5 2.5-1.8 6-2 9-1.5v-14C18 4 14.5 4.2 12 6zM12 6v14"/></svg>')+'</span>';
+      n.style.minWidth=0;n.appendChild(libEl('span','sig-n',g.t));
+      n.appendChild(libEl('span','sig-d',(g.pod?'Textos y podcast':'Textos')+' · '+mb(g.kb)+' · '+(g.hasta<Date.now()?'vencido':'hasta el '+fecha(g.hasta))));
+      b.appendChild(n);b.onclick=function(){g.k==='c'?openDetail(x):openBook(x);};
+      var m=libEl('button','via-m','Editar');m.type='button';m.setAttribute('aria-label','Renovar o quitar '+g.t);m.onclick=function(){abre(g.k,x,m);};
+      f.appendChild(b);f.appendChild(m);c.appendChild(f);
+    });
+    w.appendChild(c);
+  }
+  if(puede){
+    /* lo vencido se borra al abrir la página con señal: en pleno viaje no se le quita nada a nadie */
+    var vence=function(){if(navigator.onLine===false)return;var n=0;ids().forEach(function(i){if(V.x[i].hasta<Date.now()){delete V.x[i];n++;}});if(n){guarda();pinta();}var med=V.med>Date.now()-DIA;if(V.med&&!med){delete V.med;guarda();n=1;}if(n||!med&&!ids().length&&navigator.serviceWorker.controller)limpia();};
+    vence();
+    if(ids().length)navigator.serviceWorker.register('sw.js').catch(function(){});
+    window.addEventListener('online',function(){vence();pinta();});window.addEventListener('offline',pinta);
+    /* si el audio guardado fallara, se usa el de internet */
+    document.addEventListener('error',function(e){
+      var a=e.target;if(!a||a.id!=='dAudio'||a.src.indexOf(RAIZ+'viaje/')<0||navigator.onLine===false)return;
+      a.src='https://pub-360092bae670491dbc55505f7ffff46c.r2.dev'+new URL(a.src).pathname.slice(RAIZ.length+5);a.play().catch(function(){});
+    },true);
+  }
+  return{puede:puede,audio:audio,boton:boton,falta:falta,pinta:pinta};
+})();
 /* Ajustes de lectura: se guardan en este aparato (localStorage ms_lectura = {t:0..4, c:''|'fuerte'|'claro'}) */
 var LEC=(function(){
   var L={t:0,c:''},N=[100,115,130,160,200],d=document.documentElement,v=document.getElementById('lec'),de=null;
@@ -2703,7 +2921,7 @@ function supMem(v){
 function supWait(d){var m=supMem();if(m)supMem({uso:0,prox:Math.max(m.prox||0,Date.now()+d*864e5)});}
 function supBusy(){
   var a=document.getElementById('dAudio'),e=document.activeElement,m=document.querySelector('.mini-player');
-  return !!VID.id||!!document.querySelector('.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
+  return !!VID.id||!!document.querySelector('.via-o:not([hidden]),.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
 }
 /* supPend: en esta visita hubo algo en «Sigue donde ibas» y la ventana espera a otra visita. Máximo 7 días (m.esp = desde cuándo
    espera): pasado ese tiempo se abre aunque haya pendientes, pero solo si la persona ya retomó algo (supRetomo) y volvió al inicio. */
@@ -3072,7 +3290,7 @@ function libSummary(b,box){
     }
     box.appendChild(c);if(sigue)box.appendChild(sigue);box.appendChild(n);
     if(tabs)marca((quiere||SIGUE.vozVa(b.id))==='fondo'?1:0);else corto();
-  }).catch(function(){});
+  }).catch(function(){if(VIAJE.puede&&navigator.onLine===false&&document.body.contains(box))box.appendChild(VIAJE.falta('El resumen de este libro'));});
 }
 /* Podcast del libro: usa el mismo audio de la página y sigue en el reproductor pequeño al salir de la ficha */
 var LIB_POD=null,LIB_POD_USO=false;
@@ -3129,7 +3347,7 @@ function libPodcast(b,p,viejo){
     var k=-1;pp.forEach(function(x,i){if(da.src.indexOf(x[0])>=0)k=i;});
     if(k<0||k>=pp.length-1)return;
     if(LIB_POD===b&&document.body.contains(w))ir(k+1);
-    else{var r=da.playbackRate;b.pod=base+pp[k+1][0];da.defaultPlaybackRate=r;da.src=b.pod;da.defaultPlaybackRate=1;da.play().catch(function(){});}
+    else{var r=da.playbackRate;b.pod=base+pp[k+1][0];da.defaultPlaybackRate=r;da.src=VIAJE.audio(b.pod);da.defaultPlaybackRate=1;da.play().catch(function(){});}
   }
   if(pp)[].forEach.call(w.querySelectorAll('.lib-partes button'),function(x,i){x.onclick=function(){if(i!==cual)ir(i);};});
   function cuenta(){if(!conto){conto=true;supTrack('libro_podcast',{que:b.title.slice(0,90)});}}
@@ -3141,17 +3359,17 @@ function libPodcast(b,p,viejo){
   }
   /* nada más suena ni quedó a medias: se deja cargado de una vez, igual que en los cursos */
   if(da.paused&&!miniPlayerCourse&&!(document.getElementById('detailOverlay').classList.contains('open')&&da.currentTime>0)){
-    da.src=b.pod;LIB_POD_USO=true;arma();currentAudio=da;
+    da.src=VIAJE.audio(b.pod);LIB_POD_USO=true;arma();currentAudio=da;
     var toca=btn.onclick;
     btn.onclick=function(){if(da.paused){if(ttsBtn)ttsCancel();vidPause();cuenta();}toca();};
     return;
   }
   var mide=new Audio();mide.preload='metadata';
   mide.onloadedmetadata=function(){if(LIB_POD!==b)tm.textContent='0:00 / '+fmt(mide.duration);mide.removeAttribute('src');};
-  mide.src=b.pod;
+  mide.src=VIAJE.audio(b.pod);
   btn.onclick=function(){
     if(ttsBtn)ttsCancel();vidPause();hideMiniPlayer(true);
-    da.src=b.pod;LIB_POD_USO=true;arma();currentAudio=da;
+    da.src=VIAJE.audio(b.pod);LIB_POD_USO=true;arma();currentAudio=da;
     cuenta();
     da.play().catch(function(){da.addEventListener('canplay',function(){da.play().catch(function(){});},{once:true});});
   };
@@ -3302,6 +3520,7 @@ function drawBook(b,fromCourse){
   }
   p.appendChild(libShareBtn(b));
   if(b.pod)libPodcast(b,p);
+  if(VIAJE.puede)p.appendChild(VIAJE.boton('l',b));
   var sum=libEl('div','lib-sum');
   p.appendChild(sum);
   libSummary(b,sum);
@@ -3374,7 +3593,7 @@ var SIGUE=(function(){
     });
     try{localStorage.setItem(K,JSON.stringify(G));}catch(e){}
   }
-  function clave(u){try{u=new URL(u,location.href);return u.pathname+u.search;}catch(e){return u||'';}}
+  function clave(u){try{u=new URL(u,location.href);return u.pathname.replace(/^.*\/viaje(?=\/)/,'')+u.search;}catch(e){return u||'';}}
   function url(c){return c.libro?c.libro.pod:driveUrl(c.podcast);}
   function partes(c){return c.libro?POD_PARTES[(c.libro.pod0||c.libro.pod).split('/').pop()]:cursoPartes(c);}
   function parte(c){var k=-1;(partes(c)||[]).forEach(function(x,i){if(da.src.indexOf(x[0])>=0)k=i;});return k;}
