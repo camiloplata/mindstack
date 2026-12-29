@@ -17,14 +17,14 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://camiloplata.github.io/mindstack/og-navidad.jpg">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" href="logo-192.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDRZRLKV88"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LDRZRLKV88');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--bg2:#111111;--bg3:#181818;--border:#222222;--border2:#2a2a2a;--text:#f0f0f0;--text2:#aaaaaa;--text3:#666666;--purple:#7F77DD;--purple2:#534AB7;--teal:#5DCAA5;}
+:root{--bg:#0a0a0a;--bg2:#111111;--bg3:#181818;--border:#222222;--border2:#2a2a2a;--text:#f0f0f0;--text2:#aaaaaa;--text3:#8c8c8c;--purple:#7F77DD;--purple2:#534AB7;--teal:#5DCAA5;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
 header{padding:1.5rem 2rem;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);z-index:100;}
@@ -162,8 +162,10 @@ audio{display:none;}
 .card-footer{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
 .card-link{font-size:13px;color:var(--purple);display:flex;align-items:center;gap:4px;text-decoration:none;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
 .card-cta{font-size:13px;color:var(--text3);}
-.card-share{padding:4px 6px;border-radius:6px;transition:color 0.15s,background 0.15s;}
+.card-share{padding:4px 6px;border-radius:6px;position:relative;transition:color 0.15s,background 0.15s;}
 .card-share:hover{color:#fff;background:var(--purple);}
+.card-share::after{content:'';position:absolute;inset:-12px -10px;}/* zona de toque de 44 px sin agrandar el dibujo */
+.badge-play{position:relative;}.badge-play::after{content:'';position:absolute;inset:-9px -4px;}
 .detail-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;backdrop-filter:blur(6px);padding:2rem 1rem;overflow-y:auto;}
 .detail-overlay.open{display:flex;align-items:flex-start;justify-content:center;}
 .detail-panel{width:min(780px,96vw);background:var(--bg2);border:0.5px solid var(--border2);border-radius:16px;overflow:visible;padding:2.5rem;margin:auto;animation:fadeUp 0.22s ease;}
@@ -176,6 +178,7 @@ audio{display:none;}
 .subpage-list{display:flex;flex-direction:column;gap:8px;}
 .subpage-item{background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--text2);transition:border-color 0.15s;}
 .subpage-item:hover{border-color:rgba(255,255,255,0.3);color:var(--text);}
+.subpage-min{font-size:12px;color:var(--text3);white-space:nowrap;}.lect-min{font-size:13px;color:var(--text3);margin-bottom:1.5rem;}
 .subpage-title{font-size:14px;color:var(--text);font-weight:500;flex:1;}
 .detail-external{display:flex;gap:8px;margin-top:1.5rem;}
 .about-logo-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0.5rem 0 2rem;}
@@ -655,7 +658,7 @@ body.searching .hoy{display:none!important;}
 <body>
 <header>
   <a class="logo" href="#" onclick="searchReset();window.scrollTo({top:0,behavior:'smooth'});return false;">
-    <div class="logo-icon" style="background:none;padding:0;overflow:hidden;"><img src="logo.png" style="width:48px;height:48px;object-fit:cover;border-radius:10px;display:block;"></div>
+    <div class="logo-icon" style="background:none;padding:0;overflow:hidden;"><img src="logo-192.png" alt="" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:10px;display:block;"></div>
     <div><div class="logo-name">MindStack</div><div class="logo-sub">Resúmenes de lo que aprendo</div></div>
   </a>
   <div class="header-center">
@@ -670,7 +673,7 @@ body.searching .hoy{display:none!important;}
 <div class="stats-bar">
   <div class="stat-item"><div class="stat-num" style="color:#A8D468;">+200h</div><div class="stat-label">invertidas en aprender</div></div>
   <div class="stat-item"><div class="stat-num" style="color:#5DCAA5;" id="totalCourses">-</div><div class="stat-label">resúmenes listos</div></div>
-  <div class="stat-item"><div class="stat-num" style="color:#7F77DD;">~5 min</div><div class="stat-label">por lectura</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:#7F77DD;" id="totalBooks">-</div><div class="stat-label">libros resumidos</div></div>
   <div class="stat-item"><div class="stat-num" style="color:#5BB8D4;">~20 min</div><div class="stat-label">por podcast</div></div>
   <div class="stat-item"><div class="stat-num" style="color:#F0997B;">5</div><div class="stat-label">categorías</div></div>
 </div>
@@ -730,7 +733,7 @@ body.searching .hoy{display:none!important;}
   <div class="detail-panel" id="aboutPanel">
     <button class="detail-close" id="aboutClose">← Volver</button>
     <div class="about-logo-wrap">
-      <img class="about-logo-img" src="logo.png" alt="MindStack">
+      <img class="about-logo-img" src="logo-192.png" alt="MindStack">
       <div class="about-logo-name">MindStack</div>
       <div class="about-tagline">Lo que aprendo, organizado para que a ti también te sirva.</div>
     </div>
@@ -1026,6 +1029,7 @@ function applyCoursesData(data){
   renderCategoryCards();
   renderNewSection();
   applyBooksData(data);
+  document.getElementById('totalBooks').textContent=STATS_MOBILE[2].num=LIB.length||'-';
   if(window.HOY&&HOY.pinta)HOY.pinta();
   var ey=document.getElementById('searchEyebrow');
   if(ey)ey.textContent='Busca entre '+allCourses.length+' cursos'+(LIB.length?' y '+LIB.length+' libros':'');
@@ -1043,7 +1047,7 @@ function applyCoursesData(data){
   if(cParam){
     var cDecoded=cParam;try{cDecoded=decodeURIComponent(cParam);}catch(e){}
     var target=allCourses.find(function(c){return toSlug(c.title)===cParam||c.id===cDecoded;});
-    if(target)openDetail(target);
+    if(target)openDetail(target,false,null,'inicio');
     else showToast('El curso ya no está disponible.');
   }
   libRoute();
@@ -1080,7 +1084,7 @@ function renderNewSection(){
     card.style.setProperty('--hover-color',cat.color);
     var badges='<span class="new-badge">✨ Nuevo</span>';
     if(c.podcast)badges+='<button class="badge badge-audio badge-play">▶ podcast</button>';
-    card.innerHTML='<div class="card-top"><div class="card-icon" style="background:'+cat.color+'22;">'+(esc(c.icon)||getIcon(c.title,cat.icon))+'</div><div class="card-badges">'+badges+'</div></div><div class="card-title">'+esc(c.title)+'</div><div class="card-desc">'+esc(c.desc||'Ver contenido')+'</div><div class="card-footer"><span class="card-cta">ver resumen</span><div style="display:flex;align-items:center;gap:8px;"><button class="card-link card-share" title="Compartir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div></div>';
+    card.innerHTML='<div class="card-top"><div class="card-icon" style="background:'+cat.color+'22;">'+(esc(c.icon)||getIcon(c.title,cat.icon))+'</div><div class="card-badges">'+badges+'</div></div><div class="card-title">'+esc(c.title)+'</div><div class="card-desc">'+esc(c.desc||'Ver contenido')+'</div><div class="card-footer"><span class="card-cta">ver resumen</span><div style="display:flex;align-items:center;gap:8px;"><button class="card-link card-share" title="Compartir" aria-label="Compartir este curso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div></div>';
     (function(course){
       card.onclick=function(){openDetail(course);};
       card.querySelector('.card-share').onclick=function(e){e.stopPropagation();shareCourse(course);};
@@ -1144,7 +1148,7 @@ function renderCourses(courses){
       card.style.setProperty('--hover-color',cat.color);
       var badges='';
       if(c.podcast)badges+='<button class="badge badge-audio badge-play">▶ podcast</button>';
-      card.innerHTML='<div class="card-top"><div class="card-icon" style="background:'+cat.color+'22;">'+(esc(c.icon)||getIcon(c.title,cat.icon))+'</div><div class="card-badges">'+badges+'</div></div><div class="card-title">'+esc(c.title)+'</div><div class="card-desc">'+esc(c.desc||'Ver contenido')+'</div><div class="card-footer"><span class="card-cta">ver resumen</span><div style="display:flex;align-items:center;gap:8px;"><button class="card-link card-share" title="Compartir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div></div>';
+      card.innerHTML='<div class="card-top"><div class="card-icon" style="background:'+cat.color+'22;">'+(esc(c.icon)||getIcon(c.title,cat.icon))+'</div><div class="card-badges">'+badges+'</div></div><div class="card-title">'+esc(c.title)+'</div><div class="card-desc">'+esc(c.desc||'Ver contenido')+'</div><div class="card-footer"><span class="card-cta">ver resumen</span><div style="display:flex;align-items:center;gap:8px;"><button class="card-link card-share" title="Compartir" aria-label="Compartir este curso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div></div>';
       (function(course){
         card.onclick=function(){openDetail(course);};
         card.querySelector('.card-share').onclick=function(e){e.stopPropagation();shareCourse(course);};
@@ -1368,7 +1372,26 @@ document.getElementById('searchResults').addEventListener('keydown',function(e){
 });
 document.getElementById('searchClear').addEventListener('click',function(){searchReset();document.getElementById('searchInput').focus();});
 
-function openDetail(course,autoplay,source){
+/* Lo que se ve en el panel del curso: DET.sub es el bloque abierto (1, 2...) o 0 si está la lista.
+   Cada bloque es un paso del historial, para que Atrás vuelva a la lista y no saque del curso. */
+var DET={id:'',sub:0},SUBS={},LECT={};
+function leeBloque(id){ /* {html, min}; se guarda para no pedirlo dos veces */
+  if(LECT[id]&&Date.now()-LECT[id].t>27e5)delete LECT[id]; /* las imágenes de Notion vencen en una hora */
+  if(LECT[id])return LECT[id];
+  LECT[id]=fetch(WORKER+'/blocks/'+id.replace(/-/g,'')).then(function(r){return r.json();}).then(function(d){
+    if(!d.results)throw new Error('sin contenido');
+    return renderBlocks(d.results);
+  }).then(function(h){
+    var x=document.createElement('div');x.innerHTML=h.replace(/<img /g,'<img data-');
+    var t=ttsExtractSegments(x).map(function(s){return s.text;}).join(' ');
+    x.querySelectorAll('table').forEach(function(q){t+=' '+Array.from(q.querySelectorAll('td,th')).map(function(c){return c.textContent;}).join(' ');});
+    return{html:h,min:Math.max(1,Math.round(t.trim().split(/\s+/).length/200))};
+  }).catch(function(e){delete LECT[id];throw e;});
+  LECT[id].t=Date.now();
+  return LECT[id];
+}
+function minTxt(m){return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');}
+function openDetail(course,autoplay,source,modo){ /* modo: 'volver' = desde Atrás; 'inicio' = al entrar por un enlace */
   if(!course)return;
   if(course.libro){openBook(course.libro);return;}
   savedScrollY=window.scrollY;
@@ -1474,31 +1497,48 @@ function openDetail(course,autoplay,source){
 
   document.getElementById('detailOverlay').classList.add('open');
   document.getElementById('detailOverlay').scrollTop=0;
-  history.pushState({courseId:course.id},'','?c='+toSlug(course.title));
+  var volver=modo==='volver';
+  if(!volver){
+    var ini=modo==='inicio',u='?c='+toSlug(course.title);
+    if(ini)history.replaceState(history.state,'',location.href);
+    else history.pushState({courseId:course.id,mio:1},'',u);
+  }
+  DET={id:course.id,sub:0};
   document.body.style.overflow='hidden';
 
   var cid=course.id;
-  fetch(WORKER+'/blocks/'+cid.replace(/-/g,''))
+  (SUBS[cid]?Promise.resolve(SUBS[cid]):fetch(WORKER+'/blocks/'+cid.replace(/-/g,''))
     .then(function(r){return r.json();})
     .then(function(data){
+      var l=(data.results||[]).filter(function(b){return b.type==='child_page';});
+      if(data.results)SUBS[cid]=l;
+      return l;
+    }))
+    .then(function(subpages){
       if(!document.body.contains(subWrap))return;
-      var subpages=(data.results||[]).filter(function(b){return b.type==='child_page';});
       if(subpages.length){
-        var list=document.createElement('div');
+        var list=document.createElement('div'),minEls=[];
         list.className='subpage-list';
         subpages.forEach(function(sp,idx){
           var t=(sp.child_page&&sp.child_page.title)||'Sin titulo';
           var item=document.createElement('div');
           item.className='subpage-item';
-          item.innerHTML='<span>📄</span><div class="subpage-title">'+esc(t)+'</div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
-          (function(spId,spTitle,courseId,i){
-            item.onclick=function(){openSubpage(spId,spTitle,courseId,subpages,i);};
-          })(sp.id,t,cid,idx);
+          item.innerHTML='<span>📄</span><div class="subpage-title">'+esc(t)+'</div><span class="subpage-min"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg>';
+          minEls.push(item.querySelector('.subpage-min'));
+          item.onclick=function(){openSubpage(sp.id,t,cid,subpages,idx);};
           list.appendChild(item);
         });
-        var readMin=subpages.length*5;
-        subWrap.innerHTML='<div class="detail-section-title">contenido del curso<span style="text-transform:none;letter-spacing:normal;font-size:11px;background:'+catColor+'20;border:0.5px solid '+catColor+'60;color:'+catColor+';border-radius:20px;padding:2px 9px;font-weight:500;">⏱ ~'+readMin+' min</span></div>';
+        subWrap.innerHTML='<div class="detail-section-title">contenido del curso<span class="lect-total" hidden style="text-transform:none;letter-spacing:normal;font-size:11px;background:'+catColor+'20;border:0.5px solid '+catColor+'60;color:'+catColor+';border-radius:20px;padding:2px 9px;font-weight:500;"></span></div>';
         subWrap.appendChild(list);
+        /* tiempo real de cada lectura: se piden de a una; de paso, abrirlas queda instantáneo */
+        var suma=0,tot=subWrap.querySelector('.lect-total');
+        (function mide(k){
+          if(!document.body.contains(list))return;
+          if(k>=subpages.length){if(suma){tot.textContent='⏱ '+minTxt(suma)+(subpages.length>1?' en total':'');tot.hidden=false;}return;}
+          leeBloque(subpages[k].id).then(function(x){suma+=x.min;minEls[k].textContent=minTxt(x.min);mide(k+1);}).catch(function(){suma=NaN;mide(k+1);});
+        })(0);
+        var st=history.state;
+        if(modo==='inicio'&&st&&st.sub&&st.courseId===cid&&subpages[st.sub-1])abreSub(cid,st.sub);
       } else {
         subWrap.innerHTML='';
       }
@@ -1521,12 +1561,20 @@ function openDetail(course,autoplay,source){
     .catch(function(){subWrap.innerHTML='';});
 }
 
-function openSubpage(pageId,title,courseId,subpages,idx){
+function abreSub(cid,n){var l=SUBS[cid],b=l&&l[n-1];if(b)openSubpage(b.id,(b.child_page&&b.child_page.title)||'Sin titulo',cid,l,n-1,true);}
+function openSubpage(pageId,title,courseId,subpages,idx,sinPaso){
+  if(!sinPaso){
+    var est=history.state||{},nue={courseId:courseId,sub:idx+1,mio:est.mio};
+    if(DET.sub)history.replaceState(nue,'',location.href);else history.pushState(nue,'',location.href);
+  }
+  DET={id:courseId,sub:idx+1};
   var panel=document.getElementById('detailPanel');
   panel.innerHTML='';
+  document.getElementById('detailOverlay').scrollTop=0;
   var topTtsBtn=null;
 
   function goBack(){
+    if(history.state&&history.state.sub){history.back();return;}
     var c=null;
     for(var i=0;i<allCourses.length;i++){if(allCourses[i].id===courseId){c=allCourses[i];break;}}
     if(c)openDetail(c);else if(currentCourse)openDetail(currentCourse);
@@ -1547,7 +1595,7 @@ function openSubpage(pageId,title,courseId,subpages,idx){
       var prevBtn=document.createElement('button');
       prevBtn.className='detail-close';
       prevBtn.style.margin='0';
-      prevBtn.textContent='← Atrás';
+      prevBtn.textContent='← Anterior';
       prevBtn.onclick=function(){ttsCancel();openSubpage(prevSp.id,prevTitle,courseId,subpages,idx-1);};
       nav.appendChild(prevBtn);
     }
@@ -1599,15 +1647,15 @@ function openSubpage(pageId,title,courseId,subpages,idx){
   loading.innerHTML='<div class="spinner"></div><div class="loading-text">Cargando...</div>';
   panel.appendChild(loading);
 
-  fetch(WORKER+'/blocks/'+pageId.replace(/-/g,''))
-    .then(function(r){return r.json();})
-    .then(async function(data){
+  leeBloque(pageId)
+    .then(function(d){
       if(!document.body.contains(loading))return;
       loading.remove();
-      var blocks=data.results||[];
+      titleEl.style.marginBottom='.35rem';
+      var mi=document.createElement('div');mi.className='lect-min';mi.textContent='⏱ '+minTxt(d.min)+' de lectura';panel.appendChild(mi);
       var content=document.createElement('div');
       content.className='notion-content';
-      content.innerHTML=await renderBlocks(blocks);
+      content.innerHTML=d.html;
       panel.appendChild(content);
       panel.appendChild(makeNav(true));
       if(topTtsBtn&&!ttsExtractSegments(content).length){
@@ -2243,9 +2291,12 @@ function handleDetailClose(){
 }
 function closeDetailPanel(){
   ttsCancel();
+  var st=history.state;
+  if(st&&st.courseId&&st.mio){history.go(st.sub?-2:-1);return;} /* lo cierra «popstate», más abajo */
   document.getElementById('detailOverlay').classList.remove('open');
   document.body.style.overflow='';
-  history.pushState({},'',location.pathname);
+  DET={id:'',sub:0};
+  history.replaceState({},'',location.pathname);
   handleDetailClose();
 }
 
@@ -2527,17 +2578,29 @@ function shareCourse(course){
 window.addEventListener('popstate',function(){
   ttsCancel();
   closeDict();
-  if(!new URLSearchParams(location.search).get('c')){
-    document.getElementById('detailOverlay').classList.remove('open');
+  var ov=document.getElementById('detailOverlay'),c=new URLSearchParams(location.search).get('c'),st=history.state||{};
+  if(!c){
+    DET={id:'',sub:0};
+    ov.classList.remove('open');
     document.body.style.overflow='';
     handleDetailClose();
+    return;
   }
+  if(st.lib)return; /* un libro abierto encima del curso */
+  var k=allCourses.find(function(x){return st.courseId?x.id===st.courseId:toSlug(x.title)===c;});
+  if(!k)return;
+  if(ov.classList.contains('open')&&DET.id===k.id&&DET.sub===(st.sub||0)){document.body.style.overflow='hidden';return;}
+  if(st.sub&&SUBS[k.id]){
+    if(!ov.classList.contains('open')||DET.id!==k.id)openDetail(k,false,null,'volver');
+    abreSub(k.id,st.sub);
+    document.body.style.overflow='hidden';
+  }else openDetail(k,false,detailSource,'volver');
 });
 
 var STATS_MOBILE=[
   {num:'+200h',label:'invertidas en aprender',color:'#A8D468'},
   {num:'-',label:'resúmenes listos',color:'#5DCAA5'},
-  {num:'~5 min',label:'por lectura',color:'#7F77DD'},
+  {num:'-',label:'libros resumidos',color:'#7F77DD'},
   {num:'~20 min',label:'por podcast',color:'#5BB8D4'},
   {num:'5',label:'categorías',color:'#F0997B'},
   {num:null,label:'escucha · lee · comparte',color:'var(--text)'}
