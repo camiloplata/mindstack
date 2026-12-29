@@ -724,7 +724,8 @@ body.searching .hoy{display:none!important;}
   </div>
   <button class="btn btn-primary sup-btn" onclick="openSupport('inicio')">Invítame un tinto</button>
 </div></div>
-<div class="guides-section" id="guidesSection">
+<!-- Guías ocultas por ahora: para volver a mostrarlas, quitar «hidden» de esta línea -->
+<div class="guides-section" id="guidesSection" hidden>
   <span class="guides-eyebrow">Guías de estudio</span>
   <div class="guides-header">
     <div class="guides-title">¿No sabes por dónde empezar?</div>
@@ -2073,6 +2074,7 @@ renderGuides();
 (function(){
   var guiaParam=new URLSearchParams(location.search).get('guia');
   if(!guiaParam)return;
+  if(document.getElementById('guidesSection').hidden){history.replaceState(null,'',location.pathname);return;} /* enlace viejo: queda en el inicio */
   var units=document.querySelectorAll('.guide-unit');
   GUIDES.forEach(function(g,idx){
     if(g.step===guiaParam&&g.courses&&g.courses.length){
