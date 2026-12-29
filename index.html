@@ -2531,13 +2531,14 @@ function supBusy(){
   var a=document.getElementById('dAudio'),e=document.activeElement,m=document.querySelector('.mini-player');
   return !!VID.id||!!document.querySelector('.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
 }
-var supLast=Date.now();
+var supLast=Date.now(),supPend=false; /* supPend: en esta visita hubo algo en «Sigue donde ibas»; la ventana espera a otra */
 function supTick(){
   var m=supMem(),q=Date.now()-supLast;
   if(!m||document.hidden||APOYO.abierto)return;
+  if(SIGUE.hay())supPend=true;
   var a=document.getElementById('dAudio');
   if(q<60000||(a&&!a.paused)||ttsBtn){m.uso=(m.uso||0)+5;supMem(m);}
-  if(m.uso>=APOYO_AUTO.minutos*60&&Date.now()>=(m.prox||0)&&q>2000&&q<60000&&!supBusy())openSupport('automatico');
+  if(m.uso>=APOYO_AUTO.minutos*60&&Date.now()>=(m.prox||0)&&q>2000&&q<60000&&!supPend&&!supBusy())openSupport('automatico');
 }
 /* Botón flotante (teléfono): aparece al bajar y se quita si estorba o si ya hay otro botón a la vista */
 function supPill(){
@@ -3322,7 +3323,7 @@ var SIGUE=(function(){
     });
     w.appendChild(c);
   }
-  return{pinta:pinta,lee:lee,ponParte:ponParte,lectura:function(cid){return G.l[cid];},
+  return{pinta:pinta,hay:function(){return allCourses.length>0&&filas().length>0;},lee:lee,ponParte:ponParte,lectura:function(cid){return G.l[cid];},
     destino:function(cid,subs){if(!va||va.cid!==cid)return -1;var i=subs.findIndex(function(b){return b.id===va.id;});if(i<0)va=null;return i;},
     olvida:function(cid){if(va&&va.cid!==cid)va=null;}};
 })();
