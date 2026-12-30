@@ -1112,7 +1112,7 @@ var CACHE_KEY='ms_courses_v3';
 var CACHE_TTL=5*60*1000;
 
 /* Cursos ya cargados en Notion que salen solos en una fecha y hora (hora de Colombia). Con ?previa=1 se ven antes. */
-var PROGRAMADOS={'Curso de Lógica de programación':'2026-12-31T08:00:00-05:00','Curso de Finanzas Corporativas para no Financieros con IA':'2027-01-01T20:00:00-05:00'};
+var PROGRAMADOS={'Curso de Lógica de programación':'2026-12-31T08:00:00-05:00','Curso de Finanzas Corporativas para no Financieros con IA':'2027-01-01T20:00:00-05:00','Creación de Contenido para Redes Sociales con IA':'2027-01-01T20:00:00-05:00'};
 function cursoSalio(t){var f=PROGRAMADOS[t];return !f||Date.now()>=Date.parse(f)||/[?&]previa=1/.test(location.search);}
 function yaSalio(p){try{return cursoSalio(p.properties.Name.title[0].plain_text);}catch(e){return true;}}
 function applyCoursesData(data){
