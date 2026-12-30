@@ -960,7 +960,7 @@ var WORKER='https://mindstack-api.skmiloplata.workers.dev';
 var IS_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
 var CATS={
   auto:{label:'Automatizaciones',icon:'⚡',color:'#5BB8D4',kw:['n8n','copilot studio','automatizacion','automatizaciones','workflow automation','power apps','power automate']},
-  ia:{label:'Inteligencia artificial',icon:'🤖',color:'#A8D468',kw:['ia para contabilidad','inteligencia artificial','claude','chatgpt','gemini','prompt','copilot','tips','trucos','pensamiento critico','perplexity','grok','llm','gpt','midjourney','dall-e','stable diffusion','cursor','notebooklm','openai','chatbot','machine learning','vibe coding']},
+  ia:{label:'Inteligencia artificial',icon:'🤖',color:'#A8D468',kw:['ia para contabilidad','contenido para redes','inteligencia artificial','claude','chatgpt','gemini','prompt','copilot','tips','trucos','pensamiento critico','perplexity','grok','llm','gpt','midjourney','dall-e','stable diffusion','cursor','notebooklm','openai','chatbot','machine learning','vibe coding']},
   tools:{label:'Herramientas y productividad',icon:'🛠️',color:'#5DCAA5',kw:['notion','teams','microsoft 365']},
   pro:{label:'Desarrollo profesional',icon:'💼',color:'#F0997B',kw:['linkedin','posicionamiento','profesional','optimizacion','cultura organizacional','liderazgo','recursos humanos','gestion de personas','trabajo en equipo','comunicacion','aprender en linea','aprender online','aprendizaje efectivo','gestion del tiempo','gestion efectiva','tecnicas de estudio','tecnicas efectivas','comprension lectora']},
   tech:{label:'Tecnología y datos',icon:'💻',color:'#E89AC4',kw:['estadistica','ingenieria de software','pensamiento logico','fundamentos']}
@@ -978,6 +978,7 @@ function cycleSearchPlaceholder(){
 }
 
 var ICON_MAP=[
+  ['contenido para redes','🎬'],
   ['chatgpt','💬'],['gemini','♊'],['claude','✨'],['perplexity','🔍'],['grok','🔮'],
   ['midjourney','🎨'],['dall-e','🎨'],['stable diffusion','🎨'],
   ['cursor','🖱️'],['notebooklm','📓'],['copilot studio','🎯'],['copilot','🤝'],
@@ -2845,11 +2846,13 @@ var VID={id:'',f:null,on:false};
 var VID_FUERA=['1TPt-GiTg30','paw7_cZoN1Q','cZEqw_uA7PA']; /* su dueño no deja verlos fuera de YouTube */
 var VID_PARTES={ /* videos que vienen en varias partes: [id, duración]; la primera es la que está en Notion */
   'lKqgiUqCxFc':[['lKqgiUqCxFc','1 h 31 min'],['Orr1XzVkSe4','45 min']],
-  'ZnpFkdgFns4':[['ZnpFkdgFns4','19 min'],['FqH2_qId3D4','18 min'],['nCaTxR_yj9I','25 min'],['aA4MfWwEv7E','29 min']]};
+  'ZnpFkdgFns4':[['ZnpFkdgFns4','19 min'],['FqH2_qId3D4','18 min'],['nCaTxR_yj9I','25 min'],['aA4MfWwEv7E','29 min']],
+  '-Ac6CdiY-4w':[['-Ac6CdiY-4w','1 h 16 min'],['f-x4VXVab7Q','1 h']]};
 var POD_PARTES={ /* podcasts en varias partes: [archivo, título, duración]; la clave es el archivo de la primera, el que está en Notion */
   '07_Pensar_rapido_parte_1.m4a':[['07_Pensar_rapido_parte_1.m4a','Los dos sistemas y los atajos de la mente','13 min'],['07_Pensar_rapido_parte_2.m4a','El exceso de confianza y las decisiones','14 min'],['07_Pensar_rapido_parte_3.m4a','Los dos yo y cómo usar el libro','19 min']],
   'Logica_de_programacion_parte_1.m4a':[['Logica_de_programacion_parte_1.m4a','Pensar en orden y guardar bien los datos','17 min'],['Logica_de_programacion_parte_2.m4a','Textos, decisiones y repeticiones','19 min'],['Logica_de_programacion_parte_3.m4a','Funciones, errores y cómo dirigir a la IA','17 min']],
-  'Finanzas_corporativas_parte_1.m4a':[['Finanzas_corporativas_parte_1.m4a','Entender los números de una empresa','17 min'],['Finanzas_corporativas_parte_2.m4a','Decidir, presentar y hacer seguimiento','17 min']]};
+  'Finanzas_corporativas_parte_1.m4a':[['Finanzas_corporativas_parte_1.m4a','Entender los números de una empresa','17 min'],['Finanzas_corporativas_parte_2.m4a','Decidir, presentar y hacer seguimiento','17 min']],
+  'Redes_con_IA_parte_1.m4a':[['Redes_con_IA_parte_1.m4a','El método, el plan y las piezas','15 min'],['Redes_con_IA_parte_2.m4a','Editar, automatizar y medir','16 min']]};
 function vidId(u){var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m&&VID_FUERA.indexOf(m[1])<0?m[1]:'';}
 function vidCmd(f,a){if(VID.f&&VID.f.contentWindow)VID.f.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'*');}
 function vidPause(){if(VID.f)vidCmd('pauseVideo');}
@@ -4009,7 +4012,8 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
   ['Curso de Power Apps y Power Automate','Lo que haces igual todos los días lo puede hacer un flujo por ti.'],
   ['Automatizaciones con n8n','Conecta tus aplicaciones para que se pasen la información solas.'],
   ['Copilot studio','Crea un asistente que conozca la información de tu trabajo.'],
-  ['Curso de Claude Duet','Le das el objetivo y el trabajo avanza aunque no estés pendiente.']],
+  ['Curso de Claude Duet','Le das el objetivo y el trabajo avanza aunque no estés pendiente.'],
+  ['Creación de Contenido para Redes Sociales con IA','Planeas y creas las publicaciones de la semana sin empezar de cero cada día.']],
   ls:['Hábitos atómicos','Organízate con eficacia','Esencialismo','El principio 80/20','El ejecutivo eficaz'],tm:['Productividad y hábitos']},
  {k:'crear',i:'🛠️',t:'Crear apps y entender la tecnología',c:'#E89AC4',cs:[
   ['Mindstack: Tu Primer Mapa del Mundo Digital','Empieza por el mapa: qué hay dentro de un computador y para qué sirve cada cosa.'],
