@@ -820,6 +820,36 @@ body.searching .hoy{display:none!important;}
 @media(max-width:900px){.hoy-ops{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.hoy{padding:1.1rem 1rem .25rem;}.hoy-c{padding:1.15rem 1rem;}.hoy-top{gap:.8rem;}.hoy-b{width:66px;height:74px;}.hoy-t{font-size:19px;}.hoy-ini .hoy-top{flex-wrap:wrap;}.hoy-ini .hoy-go{width:100%;}.hoy-ops{grid-template-columns:minmax(0,1fr);}.hoy-op{min-height:54px;}.hoy-r-b .btn{flex:1 1 auto;}}
 @media(prefers-reduced-motion:reduce){.hoy *{animation:none!important;transition:none!important;}}
+.guia-l:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.podcast-hint{font-size:17px;line-height:1.5;color:#e4e4e8;text-align:center;}
+.podcast-hint>span{max-width:640px;}
+.guia-l{background:none;border:0;padding:6px 2px;color:#C3BEF4;font:700 17px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+.guia-t{font-family:'Syne',sans-serif;font-size:27px;font-weight:700;line-height:1.2;color:#fff;margin:.4rem 0 .4rem;}
+.guia-x{font-size:17px;line-height:1.5;color:#d6d6da;}
+.guia-p{list-style:none;margin:1.4rem 0 1.3rem;padding:0;}
+.guia-p li{position:relative;display:flex;gap:15px;padding-bottom:1.25rem;}
+.guia-p li:last-child{padding-bottom:0;}
+.guia-p li:not(:last-child):before{content:"";position:absolute;left:20px;top:42px;bottom:0;width:2px;background:#3a3a42;}
+.guia-n{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:var(--c);color:#0d0d10;font:700 19px 'DM Sans',sans-serif;}
+.guia-p b{display:block;font-size:19px;color:#fff;line-height:1.3;}
+.guia-p small{display:block;font-size:16px;line-height:1.5;color:#cfcfd4;margin-top:3px;}
+.guia-u{border:1px solid #3a3a42;border-radius:16px;background:var(--bg3);padding:1.05rem 1.1rem;margin-bottom:1.3rem;}
+.guia-u b{display:block;font-size:18px;color:#fff;line-height:1.3;}
+.guia-u p{font-size:16px;line-height:1.5;color:#cfcfd4;margin:.35rem 0 0;}
+.guia-u svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto .8rem;}
+.guia-b{display:grid;gap:9px;margin-bottom:.4rem;}
+.guia-b button{min-height:56px;border-radius:14px;font:700 18px 'DM Sans',sans-serif;cursor:pointer;border:0;background:#8F86F0;color:#0d0d10;}
+.guia-b button+button{background:none;border:1px solid #55555f;color:#ececf0;font-weight:500;font-size:17px;min-height:50px;}
+@media(max-width:600px){.podcast-hint{padding:1.1rem 1rem;}}
+
+#aboutPanel .guia{display:none;}#aboutPanel.con-guia .guia{display:block;}#aboutPanel.con-guia>:not(.guia):not(.detail-close){display:none;}
+.guia-s{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;margin:0 0 .35rem;}
+.guia-v{list-style:none;margin:0 0 1.4rem;padding:0;}
+.guia-v li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #2a2a30;}
+.guia-v li:last-child{border-bottom:0;}
+.guia-v i{width:50px;height:50px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;background:var(--bg3);border:1px solid #3a3a42;font-style:normal;}
+.guia-v i svg{width:32px;height:32px;}.guia-v i.k{color:#ececf0;font:700 19px 'DM Sans',sans-serif;}
+.guia-v span{font-size:16px;line-height:1.45;color:#cfcfd4;}.guia-v b{display:block;font-size:17px;color:#fff;}
 </style>
 </head>
 <body>
@@ -849,7 +879,7 @@ body.searching .hoy{display:none!important;}
   <div class="stat-mobile-label" id="statMobileLabel">invertidas en aprender</div>
 </div>
 <div class="podcast-hint">
-  <span>Cada resumen trae un podcast para entender el tema rápido. Escúchalo como intro — luego el detalle está en el texto. Sin registro, gratis.</span>
+  <span>Cursos y libros resumidos, para leer o escuchar. Gratis y sin registro. <span style="white-space:nowrap">¿Primera vez? <button type="button" class="guia-l" onclick="openAbout(true)"><span class="nm">Ven, te muestro</span></button></span></span>
 </div>
 <div class="search-wrap">
   <span class="guides-eyebrow search-eyebrow" id="searchEyebrow">Busca resúmenes</span>
@@ -902,6 +932,28 @@ body.searching .hoy{display:none!important;}
 <div class="detail-overlay" id="aboutOverlay">
   <div class="detail-panel" id="aboutPanel">
     <button class="detail-close" id="aboutClose">← Volver</button>
+    <div class="guia" id="guia">
+      <div class="guia-t">Son tres pasos y ya</div>
+      <ol class="guia-p">
+        <li style="--c:#F2B35C"><span class="guia-n">1</span><div><b>Escoge</b><small>Busca un tema. Si no sabes cuál, toca «Escoge por mí» y te recomiendo uno.</small></div></li>
+        <li style="--c:#5DCAA5"><span class="guia-n">2</span><div><b>Escúchalo</b><small>Un audio de unos 20 minutos con las ideas principales del tema.</small></div></li>
+        <li style="--c:#AFA9EC"><span class="guia-n">3</span><div><b>Si te gustó, léelo</b><small>El texto va más a fondo que el audio: explica cada idea con detalle, ejemplos y fuentes.</small></div></li>
+      </ol>
+      <div class="guia-s">Y adentro vas a ver esto</div>
+      <ul class="guia-v">
+        <li><i><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="18" stroke="#3a3a42" stroke-width="4"/><path d="M22 4a18 18 0 0 1 15.6 27" stroke="#5DCAA5" stroke-width="4" stroke-linecap="round"/><path d="M18 15v14l11-7z" fill="#5DCAA5"/></svg></i><span><b>Sigue donde ibas</b>Si paras a la mitad, la página recuerda dónde quedaste. Vuelve desde el mismo celular o computador y continúa ahí.</span></li>
+        <li><i><svg viewBox="0 0 44 44" fill="none" stroke="#5DCAA5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8v19M13.500 19L22 27.500l8.500-8.500M9 35h26"/></svg></i><span><b>Llévalo sin internet</b>Toca «Guardar para el viaje» cuando tengas wifi. Durante 7 días lo lees y lo escuchas sin conexión.</span></li>
+        <li><i><svg viewBox="0 0 44 44" fill="#5DCAA5" aria-hidden="true"><rect x="7" y="18" width="5" height="8" rx="2"/><rect x="15" y="12" width="5" height="20" rx="2"/><rect x="23" y="7" width="5" height="30" rx="2"/><rect x="31" y="14" width="5" height="16" rx="2"/></svg></i><span><b>Que te lo lean</b>¿Quieres leer, pero estás haciendo otra cosa? Toca «Leer para mí» y escuchas el texto.</span></li>
+        <li><i class="k">Aa</i><span><b>Letra a tu medida</b>La agrandas y cambias el fondo, para no cansar la vista.</span></li>
+        <li><i class="k">1x</i><span><b>A tu velocidad</b>¿Vas de afán? Sube la velocidad del audio, hasta el doble.</span></li>
+      </ul>
+      <div class="guia-u">
+        <svg viewBox="0 0 300 96" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#5DCAA5"><rect x="12" y="18" width="86" height="58" rx="9"/><path d="M48 36v22l18-11z" fill="#5DCAA5"/></g><g stroke="#AFA9EC"><path d="M245 28c-10-8-24-10-42-9v52c18-1 32 1 42 9 10-8 24-10 42-9V19c-18-1-32 1-42 9z"/><path d="M245 28v52"/></g><g stroke="#F2B35C"><path d="M118 38h62M170 28l11 10-11 10"/><path d="M182 62h-62M130 52l-11 10 11 10"/></g></svg>
+        <b>Los cursos y los libros están conectados</b>
+        <p>Los cursos te muestran los libros que los amplían. Y cada libro te dice en qué cursos te sirve.</p>
+      </div>
+      <div class="guia-b"><button type="button" onclick="closeAbout();var b=document.querySelector('.hoy-go');if(b)b.click();">Escoge por mí</button><button type="button" onclick="closeAbout()">Prefiero mirar solo</button></div>
+    </div>
     <div class="about-logo-wrap">
       <img class="about-logo-img" src="logo-192.png" alt="MindStack">
       <div class="about-logo-name">MindStack</div>
@@ -2048,7 +2100,9 @@ function filterByCategory(key){
   var idx=order.indexOf(key);
   if(idx>=0&&cards[idx])cards[idx].click();
 }
-function openAbout(){
+function openAbout(guia){
+  document.getElementById('aboutPanel').classList.toggle('con-guia',guia===true);
+  if(guia===true)supTrack('tutorial',{paso:'abrir'});
   var topics=document.getElementById('aboutTopics');
   if(!topics.children.length){
     var all=Object.keys(CATS).map(function(k){return{key:k,icon:CATS[k].icon,label:CATS[k].label,color:CATS[k].color};});
@@ -4184,7 +4238,7 @@ initStatsMobile();
     clearTimeout(tl);tl=setTimeout(calla,4200);
     return true;
   }
-  (function turno(ms){setTimeout(function(){if(veces<0||veces>=FRASES.length)return;turno(llamar()?13000:2500);},ms);})(novVisto?7500:15000); /* primero habla el bombillo */
+  /* Letrero del regalo apagado el 31 dic 2026: competía con «¿Primera vez? Ven, te muestro» */
   document.getElementById('searchInput').addEventListener('focus',calla);
   caja.onclick=function(){
     veces=-1;calla();caja.classList.add('vista');
