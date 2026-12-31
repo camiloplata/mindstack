@@ -1056,7 +1056,7 @@ function cycleSearchPlaceholder(){
 }
 
 var ICON_MAP=[
-  ['contenido para redes','🎬'],
+  ['contenido para redes','🎬'],['conceptos basicos de inteligencia','🍳'],
   ['chatgpt','💬'],['gemini','♊'],['claude','✨'],['perplexity','🔍'],['grok','🔮'],
   ['midjourney','🎨'],['dall-e','🎨'],['stable diffusion','🎨'],
   ['cursor','🖱️'],['notebooklm','📓'],['copilot studio','🎯'],['copilot','🤝'],
@@ -1191,7 +1191,7 @@ var CACHE_KEY='ms_courses_v3';
 var CACHE_TTL=5*60*1000;
 
 /* Cursos ya cargados en Notion que salen solos en una fecha y hora (hora de Colombia). Con ?previa=1 se ven antes. */
-var PROGRAMADOS={'Curso de Lógica de programación':'2026-12-31T08:00:00-05:00','Curso de Finanzas Corporativas para no Financieros con IA':'2027-01-01T20:00:00-05:00','Creación de Contenido para Redes Sociales con IA':'2027-01-01T20:00:00-05:00'};
+var PROGRAMADOS={'Curso de Lógica de programación':'2026-12-31T08:00:00-05:00','Curso de Finanzas Corporativas para no Financieros con IA':'2027-01-01T20:00:00-05:00','Creación de Contenido para Redes Sociales con IA':'2027-01-01T20:00:00-05:00','Curso de Conceptos Básicos de Inteligencia Artificial':'2027-01-08T20:00:00-05:00'};
 function cursoSalio(t){var f=PROGRAMADOS[t];return !f||Date.now()>=Date.parse(f)||/[?&]previa=1/.test(location.search);}
 function yaSalio(p){try{return cursoSalio(p.properties.Name.title[0].plain_text);}catch(e){return true;}}
 function applyCoursesData(data){
@@ -4240,7 +4240,8 @@ initStatsMobile();
    como [título en Notion, razón] y sus libros. Un curso nuevo que no esté aquí entra solo, al final de la necesidad de su categoría. */
 var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'trabajo',tech:'crear'},nec:[
  {k:'ia',i:'🤖',t:'Usar la IA sin enredos',c:'#A8D468',cs:[
-  ['Curso de Introducción a la Inteligencia Artificial (2026-07)','Es el mejor punto de partida: la usas en tareas reales de tu semana desde la primera clase.'],
+  ['Curso de Conceptos Básicos de Inteligencia Artificial','Tokens, agentes, MCP: si asientes en la reunión sin entender esas palabras, empieza por este.'],
+  ['Curso de Introducción a la Inteligencia Artificial (2026-07)','La usas en tareas reales de tu semana desde la primera clase.'],
   ['Inteligencia Artificial para Todos','No pide saber nada técnico. Te da la base para entender de qué habla todo el mundo.'],
   ['Curso de ChatGPT','Es la herramienta más conocida. Aquí le sacas más que respuestas sueltas.'],
   ['Curso de Pensamiento Crítico para usar Inteligencia Artificial','Antes de creerle todo a la IA, conviene saber cuándo dudar.'],
