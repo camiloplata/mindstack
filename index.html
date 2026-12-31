@@ -2700,15 +2700,22 @@ function openDict(){
   var mp=document.getElementById('miniPlayer');
   if(mp.classList.contains('show'))mp.dataset.dictHidden='1';
   mp.style.display='none';
-  document.getElementById('dictFrame').src='herramientas/diccionario-excel.html';
+  /* el marco se crea al abrir y se quita al cerrar: si se le cambia el «src», Safari guarda un paso de más en el historial y «← Volver» parece no responder */
+  dictQuita();
+  var f=document.createElement('iframe');
+  f.id='dictFrame';f.title='Diccionario de Fórmulas Excel';f.style.cssText='width:100%;flex:1;border:none;';f.src='herramientas/diccionario-excel.html';
+  document.getElementById('dictOverlay').appendChild(f);
   document.getElementById('dictOverlay').classList.add('open');
   document.getElementById('dictOverlay').scrollTop=0;
   document.body.style.overflow='hidden';
 }
+function dictQuita(){var f=document.getElementById('dictFrame');if(f)f.remove();}
 function closeDict(){
-  document.getElementById('dictOverlay').classList.remove('open');
-  document.body.style.overflow='';
-  document.getElementById('dictFrame').src='';
+  var o=document.getElementById('dictOverlay');
+  if(!o.classList.contains('open'))return;
+  o.classList.remove('open');
+  document.body.style.overflow=document.getElementById('detailOverlay').classList.contains('open')?'hidden':'';
+  dictQuita();
   var mp=document.getElementById('miniPlayer');
   mp.style.display='';
   delete mp.dataset.dictHidden;
@@ -4557,7 +4564,6 @@ function libroRuta(feliz,px,cierra){
     <button class="detail-close" style="margin:0;" onclick="closeDict()">← Volver al curso</button>
     <span style="font-size:13px;color:var(--text3);">Diccionario de Fórmulas Excel para Análisis Financiero</span>
   </div>
-  <iframe id="dictFrame" src="" style="width:100%;flex:1;border:none;"></iframe>
 </div>
 <div class="toast" id="toast"></div>
 <footer>
