@@ -624,6 +624,29 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .ruta-voz{position:absolute;left:78px;top:-26px;max-width:calc(100% - 100px);background:#fff;color:#0f0f12;font-size:14px;font-weight:500;line-height:1.3;border-radius:12px;padding:8px 13px;opacity:0;transform:translateY(6px) scale(.94);transform-origin:0 100%;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2;}.ruta-voz.ver{opacity:1;transform:none;}.ruta-voz::after{content:"";position:absolute;left:16px;bottom:-5px;width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px;}
 .ruta-cal:not(:empty){margin-top:1.1rem;}.ruta-cal .btn{text-decoration:none;}
 @media(prefers-reduced-motion:reduce){.ruta-lib.salta svg{animation:none;}.ruta-voz{transition:none;}}
+/* Repisa de la ruta (enero): sale cuando se quitan los adornos de Navidad y se guarda sola el 1 de febrero */
+.en-tira{position:relative;border-bottom:.5px solid var(--border);padding:12px 16px 0;overflow:hidden;background:linear-gradient(180deg,#0a0a0a,#121218);}
+.en-in{position:relative;max-width:470px;margin:0 auto;height:150px;}
+.en-fila{position:absolute;left:0;right:0;bottom:9px;display:flex;align-items:flex-end;gap:4px;height:136px;}
+.en-tabla{position:absolute;left:-100vw;right:-100vw;bottom:0;height:9px;background:linear-gradient(#4a4a57,#26262e);}
+.en-l{flex:1 1 0;max-width:30px;min-width:0;background:none;border:0;padding:0;cursor:pointer;display:block;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.en-l svg{display:block;width:100%;overflow:visible;}.en-l:focus-visible,.en-yo:focus-visible,.en-glo:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;border-radius:6px;}
+.en-l.on{transform:translateY(-7px) rotate(-3deg);}.en-l .ab{display:none;}.en-l.on .ab{display:block;}.en-l.on .ce,.en-l.on .zz{display:none;}
+.zz{animation:enZ 3.6s ease-in-out infinite;}@keyframes enZ{0%{opacity:0;transform:translate(0,5px);}35%,65%{opacity:.9;}100%{opacity:0;transform:translate(3px,-8px);}}
+.en-yo{flex:0 0 104px;background:none;border:0;padding:0;cursor:pointer;margin-right:2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.en-yo svg{display:block;width:118px;margin:0 -6px -15px -8px;overflow:visible;transform-origin:50% 90%;}.en-yo.salta svg{animation:rutaS .6s ease-out;}
+.en-glo{position:absolute;left:112px;top:0;background:#fff;color:#0f0f12;font:500 15px/1.3 'DM Sans',sans-serif;border-radius:13px;padding:8px 13px;text-align:left;border:0;z-index:2;cursor:pointer;}
+.en-glo::before{content:'';position:absolute;left:var(--p,10px);bottom:-5px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px;}
+.en-glo u{color:#5b50c9;font-weight:700;text-underline-offset:3px;}
+.en-caja{padding:1.1rem 2rem 0;}.en-caja:empty,body.searching .en-caja{display:none;}
+.en-c{max-width:760px;margin:0 auto;border:1.5px solid transparent;border-radius:18px;padding:1.2rem 1.3rem;background:linear-gradient(#101013,#101013) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}
+.en-k{font-size:14px;color:#C3BEF4;font-weight:500;}.en-t{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;line-height:1.22;margin:5px 0 7px;}.en-x{font-size:16px;line-height:1.55;color:#d3d3da;}
+.en-hoy{margin-top:11px;padding:10px 13px;border-radius:12px;background:#1b1b23;font-size:16px;line-height:1.5;color:#f0f0f0;}.en-hoy b{color:#F2B35C;font-weight:700;}
+.en-b{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;}.en-b .btn{width:auto;min-height:46px;padding:0 20px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;margin:0;}
+.en-o{background:var(--bg3);border:1px solid #3a3a44;color:var(--text);}
+@media(min-width:601px){.en-glo{white-space:nowrap;}}
+@media(max-width:600px){.en-caja{padding:1rem 1rem 0;}.en-c{padding:1.05rem;}.en-yo{flex-basis:88px;}.en-yo svg{width:102px;}.en-glo{left:94px;max-width:calc(100% - 94px);font-size:14px;}.en-fila{gap:3px;}.en-b .btn{flex:1 1 auto;padding:0 12px;}.en-t{font-size:20px;}}
+@media(prefers-reduced-motion:reduce){.zz,.en-yo.salta svg{animation:none;}.zz{opacity:.8;}.en-l{transition:none;}}
 /* Adornos de temporada: salen solos después de FIESTA.hasta */
 .fx-tira{position:relative;height:118px;overflow:hidden;border-bottom:0.5px solid var(--border);}
 .fx-tira>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
@@ -4738,6 +4761,110 @@ function libroRuta(feliz,px,cierra){
     },plano);
   };
   if(LIB.length){RUTA.pinta();if(new URLSearchParams(location.search).get('ruta'))libRoute();}
+})();
+
+var REPISA={dia:null,
+ saludos:['Volviste. Se me notó la emoción.','Hoy también traigo algo.','No te iba a buscar, pero ya que viniste.','Yo sí madrugué.','Son veinte segundos, te lo juro.'],
+ sueno:['Shhh. Estoy concentrado. Vuelve en febrero.','En marzo hablamos, cuando se te acabe el impulso.','Soy de abril. Mientras tanto, pregúntale a la IA.','Me despertaste. Respiro. No pasa nada. Nos vemos en mayo.','¿Negociamos? Me dejas dormir hasta junio.','Lo estoy pensando. Despacio. Vuelve en julio.','¿Me empujaste? Ese es mi trabajo, y es en agosto.','En septiembre doy la cara. Hoy no.','Esto era una prueba, ¿cierto? Nos vemos en octubre.','La ola llega en noviembre. Tranquilo.','Yo aguanto hasta diciembre. ¿Y tú?'],
+ ideas:[
+ ['Empieza tan pequeño que dé risa','Leer una página. Hacer dos flexiones. Lo difícil casi nunca es hacerlo, es arrancar. Por eso el primer paso debería tomar dos minutos o menos.','escoge una sola cosa y recórtala hasta que quepa en dos minutos.'],
+ ['Ponle hora y lugar','«Voy a leer más» se olvida. «Leo a las 9, en la cama» ya es un plan. Cuando llega el momento, no tienes que decidir nada.','escribe qué, a qué hora y dónde.'],
+ ['Pégalo a algo que ya haces','Ya tienes costumbres que no fallan. Úsalas de gancho: después del tinto, leo una página.','completa la frase: después de…, voy a…'],
+ ['Déjalo donde lo veas','Lo que está a la vista se usa. Lo que está en un cajón, se olvida.','deja el libro encima de la almohada.'],
+ ['Esconde lo que te distrae','Resistir cansa. Es más fácil no tener la tentación al frente.','deja el celular en otro cuarto mientras lees.'],
+ ['Piensa en quién quieres ser','No se trata de leer un libro, sino de volverte alguien que lee. Cuando te ves así, abrir el libro es lo normal.','di «yo leo», aunque sea una página.'],
+ ['Júntalo con algo que te guste','Lo que se disfruta se repite. Si escuchas el podcast mientras caminas, son dos por uno.','escoge con qué gusto lo vas a juntar.'],
+ ['Déjate listo lo de mañana','Mañana vas a llegar cansado. Si todo está a la mano, arrancar cuesta menos.','prepara esta noche lo que vas a necesitar.'],
+ ['Lleva la cuenta','Marcar el día cumplido es un premio pequeño, y después da pesar romper la fila.','pon una equis en el calendario.'],
+ ['No faltes dos veces seguidas','Faltar un día es un accidente. Faltar dos ya es el comienzo de otra costumbre.','si ayer no pudiste, haz la versión de dos minutos.'],
+ ['Júntate con quien ya lo hace','Uno termina haciendo lo que es normal en su grupo.','cuéntale a alguien qué estás leyendo.'],
+ ['Mira el camino, no solo la meta','El que gana y el que pierde tenían la misma meta. Lo que cambia es lo que hacen todos los días.','pregúntate qué vas a repetir, no a dónde quieres llegar.'],
+ ['Todo hábito tiene cuatro momentos','Vibra el celular, quieres saber quién es, lo miras y se te quita la duda: señal, deseo, acción y premio. Así se aprende un hábito, bueno o malo.','piensa en uno tuyo y busca qué lo dispara.'],
+ ['Si no te funciona, revisa cuatro cosas','¿Se ve? ¿Provoca? ¿Es fácil? ¿Te deja algo bueno hoy? Casi nunca es falta de carácter: está fallando una de esas cuatro.','busca cuál le falta al tuyo.'],
+ ['Para dejar uno malo, dale la vuelta','Que no se vea, que no provoque, que cueste trabajo y que no traiga premio.','ponle un estorbo a uno que quieras soltar.'],
+ ['No tienes que ganar todos los días','Cada vez que cumples es un voto por la persona que quieres ser. Para ganar no necesitas todos los votos, solo la mayoría.','cuenta cuántos votos llevas esta semana.'],
+ ['Cambia el lugar, no el carácter','En la cafetería de un hospital de Boston pusieron agua junto a las cajas y en las neveras. Nadie pidió nada, y se vendió menos gaseosa y más agua.','mueve una cosa de sitio para que te ayude.'],
+ ['Que el premio llegue hoy','Los malos hábitos pagan de una y cobran después. Los buenos, al revés. Por eso conviene darse un gusto pequeño al terminar.','escoge un premio que no dañe lo que ya lograste.'],
+ ['Todavía no se nota, y es normal','Un hielo no cambia mientras el cuarto se calienta grado por grado. Llega a cero y se derrite. No fue el último grado, fueron todos.','sigue, aunque no veas nada.'],
+ ['Primero, ponte los tenis','«Salir a trotar» empieza por ponerse los tenis. Primero se vuelve costumbre presentarse. Mejorar viene después.','haz solo el primer movimiento.'],
+ ['Hoy es 21, y no pasó nada mágico','Lo de los 21 días no es una regla. En un estudio con 96 personas, a la del medio le tomó 66 días que el hábito saliera solo. A otra le bastaron 18.','si todavía te cuesta, tranquilo: vas bien.'],
+ ['Mira tu día sin regañarte','Antes de cambiar algo, conviene ver qué haces en automático desde que te levantas.','haz la lista y ponle a cada cosa un más, un menos o un igual.'],
+ ['Uno a la vez','Querer cambiarlo todo junto cansa rápido. Uno que dure vale más que cinco que no.','si arrancaste con varios, quédate con uno.'],
+ ['Ten una frase para los días de afán','«Soy de los que revisan antes de enviar». Una frase así decide por ti cuando no hay tiempo de pensar.','escribe la tuya.'],
+ ['Cambia lo grande por tres minutos','«Este año organizo la oficina» depende de un buen fin de semana. «Antes de irme dejo el escritorio limpio» depende de tres minutos.','parte una meta grande hasta que quepa en tres minutos.'],
+ ['Llegar no es el final','Mucha gente entrena para una carrera, la corre y no vuelve a trotar. La meta se acaba, la costumbre no.','piensa qué vas a hacer el día después de lograrlo.'],
+ ['El 1 % es una imagen, no una cuenta','El libro dice que mejorar 1 % diario te deja 37 veces mejor en un año. La cuenta da, pero nadie mejora así. Lo que sí pasa es que lo pequeño se suma.','busca avanzar un poquito, no una cifra.'],
+ ['Súbele un poco','Si los dos minutos ya te salen solos, pásate a diez. Si no, quédate ahí, que también cuenta.','súbele o déjalo igual, pero hazlo.'],
+ ['No todo se arregla con hábitos','Si el problema es un horario imposible o una deuda, no es falta de ganas. Ahí toca cambiar la situación o pedir ayuda.','pregúntate qué no depende solo de ti.'],
+ ['Revisa cómo te fue','Tres preguntas bastan: qué salió bien, qué no y qué vas a cambiar en febrero.','respóndelas en una hoja.'],
+ ['Terminaste enero conmigo','Si te quedó una sola costumbre, aunque sea de dos minutos, ya valió la pena. Mañana se despierta el libro de febrero: Enfócate.','escoge qué te llevas para el resto del año.']]};
+/* ---------- Repisa de la ruta: enero ----------
+   Los 12 libros en fila. El de enero está despierto y regala una idea de Hábitos atómicos al día; los demás duermen hasta su mes.
+   Sale al quitarse los adornos de Navidad y se guarda sola el 1 de febrero. Para otro mes: otras ideas y otro libro despierto. */
+(function(){
+  var hoy=new Date(),DIA=REPISA.dia||hoy.getDate();
+  if(!REPISA.dia&&(fiestaOn()||hoy.getFullYear()!==2027||hoy.getMonth()!==0))return;
+  var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var C=['#AFA9EC','#AFA9EC','#F0997B','#A8D468','#F0997B','#5BB8D4','#7F77DD','#7F77DD','#5DCAA5','#EF9F27','#A8D468','#F0997B'],H=[0,84,70,78,64,88,74,80,68,86,72,82];
+  var n=DIA,abierta=false,tg,tira=libEl('div','en-tira'),caja=libEl('div','en-caja');
+  function lomo(i){
+    var h=H[i]*3,c=C[i];
+    return '<svg viewBox="0 0 72 '+h+'" aria-hidden="true"><rect x="2" y="2" width="68" height="'+(h-2)+'" rx="9" fill="#22222a" stroke="'+c+'" stroke-width="4"/><path d="M2 30H70M2 '+(h-62)+'H70" stroke="'+c+'" stroke-width="5"/>'
+      +'<g class="ce" fill="none" stroke="#c9c9d2" stroke-width="5" stroke-linecap="round"><path d="M14 74q8 8 16 0M42 74q8 8 16 0"/><path d="M31 96h10"/></g>'
+      +'<g class="ab"><circle cx="22" cy="72" r="10" fill="#fff"/><circle cx="50" cy="72" r="10" fill="#fff"/><circle cx="20" cy="74" r="5" fill="#0f0f12"/><circle cx="48" cy="74" r="5" fill="#0f0f12"/><path d="M10 56l20 7M62 56l-20 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M26 102q10-9 20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>'
+      +'<text x="36" y="'+(h-20)+'" text-anchor="middle" fill="'+c+'" font-family="DM Sans,sans-serif" font-weight="700" font-size="32">'+M[i].charAt(0).toUpperCase()+'</text>'
+      +(i%3===1?'<text class="zz" x="48" y="-6" fill="#c9c9d2" font-family="DM Sans,sans-serif" font-weight="700" font-size="32" style="animation-delay:-'+(i*.5)+'s">z</text>':'')+'</svg>';
+  }
+  function boton(t,c,f){var b=libEl('button','btn '+c,t);b.type='button';b.onclick=f;return b;}
+  function comparte(b){
+    var I=REPISA.ideas[n-1],u='https://camiloplata.github.io/mindstack/?idea='+n,t=I[0]+'.\n'+I[1]+'\n\nEs la idea '+n+' de 31, del libro Hábitos atómicos:';
+    supTrack('repisa',{paso:'compartir',dia:n});
+    function copia(){return navigator.clipboard.writeText(t+'\n'+u).then(function(){showToast('Mensaje copiado');},function(){showToast('No se pudo copiar');});}
+    if(matchMedia('(pointer:coarse)').matches&&navigator.share)navigator.share({title:'MindStack',text:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')copia();});
+    else copia();
+  }
+  tira.innerHTML='<div class="en-in"><div class="en-fila"></div><div class="en-tabla"></div></div>';
+  var q=tira.firstChild,f=q.firstChild,yo=libEl('button','en-yo'),g=libEl('button','en-glo');
+  function duerme(){clearTimeout(tg);[].forEach.call(f.querySelectorAll('.on'),function(z){z.classList.remove('on');});}
+  function saluda(){
+    g.style.cssText='';
+    g.innerHTML=abierta?(DIA===31?'Listo. Mañana despierto al de febrero.':'Eso. Mañana te traigo otra.'):(DIA===1?'Arrancó enero y me toca a mí.':REPISA.saludos[DIA%REPISA.saludos.length])+' <u>'+(DIA===1?'Te regalo una idea':'Mira la idea de hoy')+'</u>';
+    yo.setAttribute('aria-expanded',abierta);
+  }
+  function panel(){
+    caja.innerHTML='';if(!abierta)return;
+    var I=REPISA.ideas[n-1],c=libEl('div','en-c'),h=libEl('div','en-hoy'),bs=libEl('div','en-b');
+    c.appendChild(libEl('div','en-k','Hábitos atómicos · día '+n+' de 31'));c.appendChild(libEl('div','en-t',I[0]));c.appendChild(libEl('div','en-x',I[1]));
+    h.appendChild(libEl('b','','Hoy:'));h.appendChild(document.createTextNode(' '+I[2]));c.appendChild(h);
+    bs.appendChild(boton('Abrir el libro','btn-primary',function(){var b=LIB.find(function(x){return norm(x.title)===norm(RUTA.l[0][0]);});if(!b){showToast('Dame un segundo, ya lo traigo');return;}supTrack('repisa',{paso:'libro',dia:n});openBook(b);}));
+    bs.appendChild(boton('Compartir','en-o',comparte));bs.appendChild(boton('Cerrar','en-o',function(){cambia();yo.focus({preventScroll:true});}));
+    c.appendChild(bs);caja.appendChild(c);
+  }
+  function cambia(){
+    duerme();abierta=!abierta;if(!abierta)n=DIA;else supTrack('repisa',{paso:'idea',dia:n});
+    yo.classList.remove('salta');void yo.offsetWidth;yo.classList.add('salta');saluda();panel();
+  }
+  yo.type=g.type='button';yo.setAttribute('aria-label','Hábitos atómicos, el libro de enero: ver la idea de hoy');g.setAttribute('aria-live','polite');
+  yo.innerHTML='<svg viewBox="-168 -146 336 330" aria-hidden="true">'+libroRuta(true)+'</svg>';yo.onclick=cambia;
+  g.onclick=function(){if(f.querySelector('.on')){duerme();saluda();}else cambia();};
+  f.appendChild(yo);
+  REPISA.sueno.forEach(function(t,k){
+    var i=k+1,l=libEl('button','en-l');l.type='button';l.innerHTML=lomo(i);l.setAttribute('aria-label','El libro de '+M[i]+', dormido');
+    l.onclick=function(){
+      duerme();l.classList.add('on');supTrack('repisa',{paso:'despertar',que:M[i]});
+      g.textContent=t;g.style.left='0';g.style.maxWidth='100%';
+      var R=q.getBoundingClientRect(),r=l.getBoundingClientRect(),x=r.left-R.left+r.width/2,w=g.offsetWidth,p=Math.max(0,Math.min(R.width-w,x-w/2));
+      g.style.left=p+'px';g.style.setProperty('--p',Math.max(8,Math.min(w-20,x-p-6))+'px');
+      tg=setTimeout(function(){duerme();saluda();},4200);
+    };
+    f.appendChild(l);
+  });
+  q.appendChild(g);
+  document.querySelector('header').insertAdjacentElement('afterend',tira);tira.insertAdjacentElement('afterend',caja);
+  /* ?idea=5: así llega quien recibe una idea compartida */
+  var ps=new URLSearchParams(location.search),v=+ps.get('idea');
+  if(ps.has('idea')){ps.delete('idea');var s=ps.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);if(v>=1&&v<=DIA&&v%1===0){n=v;abierta=true;}}
+  saluda();panel();
 })();
 </script>
 <div class="platzi-overlay" id="platziOverlay">
