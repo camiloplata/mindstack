@@ -31,11 +31,7 @@ header{padding:1.5rem 2rem;border-bottom:0.5px solid var(--border);display:flex;
 .logo-icon{width:48px;height:48px;background:var(--purple);border-radius:10px;display:flex;align-items:center;justify-content:center;}
 .logo-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;}
 .logo-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);letter-spacing:3px;}
-.logo-sub{font-size:12px;color:var(--text3);margin-top:3px;letter-spacing:0.2px;}
-.header-center{flex:1;text-align:center;padding:0 1.5rem;}
-.slogan{font-size:12px;margin-top:3px;letter-spacing:0.5px;font-family:'Syne',sans-serif;font-weight:700;color:var(--text);opacity:0;animation:sloganIn 0.8s ease 0.3s forwards;}
-@keyframes sloganIn{to{opacity:1;}}
-.search-wrap{padding:1.25rem 2rem;border-bottom:0.5px solid var(--border);}
+.search-wrap{padding:1.25rem 2rem .4rem;}
 @keyframes searchGradient{0%{background-position:0% center;}100%{background-position:300% center;}}
 .search-border{border-radius:11px;padding:1.5px;background:linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27,#AFA9EC);background-size:300% 100%;animation:searchGradient 4s linear infinite;}
 .search-border.solid{animation:none;background:var(--search-accent,var(--purple));transition:background 0.4s ease;}
@@ -78,16 +74,6 @@ body.searching #newSection,body.searching #libHome,body.searching .sup-home,body
 @media(min-width:861px){.sr-cols.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.sr-cols:not(.two) .sr-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
 @media(max-width:860px){.sr-cols.flip .sr-g:first-child{order:2;}}
 @media(max-width:600px){.sr{padding:1rem 1rem 3rem;}.search-box input{font-size:16px;}}
-.stats-bar{display:flex;border-bottom:0.5px solid var(--border);}
-.stat-item{flex:1;padding:1.75rem 2rem;border-right:0.5px solid var(--border);}
-.stat-item:last-child{border-right:none;}
-.stat-num{font-family:'Syne',sans-serif;font-size:35px;font-weight:700;}
-.stat-label{font-size:15px;color:var(--text3);margin-top:4px;}
-.stats-mobile{display:none;padding:1.75rem 2rem;border-bottom:0.5px solid var(--border);align-items:center;justify-content:center;flex-direction:column;text-align:center;}
-.stat-mobile-num{font-family:'Syne',sans-serif;font-size:35px;font-weight:700;transition:opacity 0.35s;}
-.stat-mobile-label{font-size:15px;color:var(--text3);margin-top:4px;transition:opacity 0.35s;}
-.stat-mobile-num.fade,.stat-mobile-label.fade{opacity:0;}
-.podcast-hint{padding:1.25rem 2rem;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:var(--text2);}
 .new-section{padding:1.5rem 2rem 0.5rem;}
 .new-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:6px;margin-top:-6px;padding-bottom:14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
 .new-carousel::-webkit-scrollbar{height:4px;}
@@ -204,14 +190,12 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 .cup .st{animation:cupSt 2.8s ease-in-out infinite;}.cup .st2{animation-delay:.6s;}
 @keyframes cupSt{0%,100%{opacity:.35;transform:translateY(1.5px);}50%{opacity:1;transform:translateY(-1px);}}
 .sup-grad{border:1.5px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27,#AFA9EC) border-box;}
-.sup-top,.sup-pill,.sup-card,.sup-band,.sup-about{display:none;}
-.sup-top{align-items:center;gap:7px;border-radius:9px;color:var(--text);font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;padding:7px 14px;white-space:nowrap;}
-.sup-top:hover,.sup-pill:hover{filter:brightness(1.2);}
-.sup-top .cup,.sup-pill .cup{width:20px;height:20px;color:#EF9F27;}
+.sup-pill,.sup-card,.sup-band,.sup-about{display:none;}
+.sup-pill:hover{filter:brightness(1.2);}
+.sup-pill .cup{width:20px;height:20px;color:#EF9F27;}
 .sup-pill{position:fixed;right:1rem;bottom:1.1rem;z-index:90;align-items:center;gap:8px;border-radius:30px;color:var(--text);font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;padding:11px 17px;box-shadow:0 8px 28px rgba(0,0,0,.7);opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;}
 .sup-pill.show{opacity:1;transform:none;visibility:visible;}
 .sup-on .sup-card{display:flex;}.sup-on .sup-band{display:flex;}.sup-on .sup-about{display:block;}
-@media(min-width:601px){.sup-on .sup-top{display:inline-flex;}}
 @media(min-width:601px){.sup-home{padding:1.5rem 2rem .5rem;}}
 .sup-card{align-items:center;gap:1.25rem;border-radius:16px;padding:1.4rem 1.5rem;flex-wrap:wrap;}
 .sup-card>.cup{width:46px;height:46px;flex-shrink:0;}
@@ -271,7 +255,7 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
   .sup-pc.has{display:flex;}.sup-qrb,.sup-qrm{display:none;}
   .sup-modal.done{width:430px;}
 }
-#supOverlay button:focus-visible,.sup-top:focus-visible,.sup-pill:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
+#supOverlay button:focus-visible,.sup-pill:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
 @media(prefers-reduced-motion:reduce){.cup .st{animation:none;}.sup-modal{animation:none;}}
 .lib-afil{font-size:12px;color:#8a8a8a;margin:-1.1rem 0 1rem;line-height:1.5;}
 .about-divider{height:0.5px;background:var(--border2);margin:1.75rem 0;}
@@ -285,7 +269,6 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 .about-footer{text-align:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);letter-spacing:3px;padding:1.5rem 0 0.5rem;border-top:0.5px solid var(--border2);margin-top:2rem;}
 .guides-section{padding:1.5rem 2rem 0;}
 .guides-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);display:block;margin-bottom:6px;}
-.search-eyebrow{margin-bottom:10px;}
 .guides-header{margin-bottom:1.25rem;}
 .guides-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
 .guides-subtitle{font-size:13px;color:var(--text3);}
@@ -363,7 +346,7 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 .platzi-modal-cancel:hover{color:var(--text);}
 .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--bg3);border:0.5px solid var(--border2);border-radius:8px;padding:8px 18px;font-size:13px;color:var(--text);z-index:400;opacity:0;transition:opacity 0.2s;pointer-events:none;}
 .toast.show{opacity:1;}
-.about-trigger{background:none;border:0.5px solid var(--border2);border-radius:8px;color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;padding:8px 16px;transition:color 0.15s,border-color 0.15s;white-space:nowrap;}
+.about-trigger{background:none;border:1px solid #5b55a8;border-radius:9px;color:#fff;font-size:14px;min-height:40px;font-family:'DM Sans',sans-serif;cursor:pointer;padding:8px 16px;transition:color 0.15s,border-color 0.15s;white-space:nowrap;}
 .dict-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:210;flex-direction:column;}
 .dict-overlay.open{display:flex;}
 .dict-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:0.5px solid var(--border);flex-shrink:0;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);}
@@ -377,13 +360,7 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 @media(max-width:600px){
   .mini-player{left:1rem;right:1rem;width:auto;}
   header{padding:1rem;}
-  .header-center{display:none;}
-  .search-wrap{padding:1rem;}
-  .stat-item{padding:1rem;}
-  .stats-bar{display:none;}
-  .stats-mobile{display:flex;}
-  .stat-num{font-size:27px;}
-  .stat-label{font-size:13px;}
+  .search-wrap{padding:1rem 1rem .4rem;}
   .guides-section{padding:1rem 1rem 0;}
   .guide-course-mini{min-width:140px;}
   .new-section{padding:1rem 1rem 0.25rem;}
@@ -624,29 +601,21 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .ruta-voz{position:absolute;left:78px;top:-26px;max-width:calc(100% - 100px);background:#fff;color:#0f0f12;font-size:14px;font-weight:500;line-height:1.3;border-radius:12px;padding:8px 13px;opacity:0;transform:translateY(6px) scale(.94);transform-origin:0 100%;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2;}.ruta-voz.ver{opacity:1;transform:none;}.ruta-voz::after{content:"";position:absolute;left:16px;bottom:-5px;width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px;}
 .ruta-cal:not(:empty){margin-top:1.1rem;}.ruta-cal .btn{text-decoration:none;}
 @media(prefers-reduced-motion:reduce){.ruta-lib.salta svg{animation:none;}.ruta-voz{transition:none;}}
-/* Repisa de la ruta (enero): sale cuando se quitan los adornos de Navidad y se guarda sola el 1 de febrero */
-.en-tira{position:relative;border-bottom:.5px solid var(--border);padding:12px 16px 0;overflow:hidden;background:linear-gradient(180deg,#0a0a0a,#121218);}
-.en-in{position:relative;max-width:470px;margin:0 auto;height:150px;}
-.en-fila{position:absolute;left:0;right:0;bottom:9px;display:flex;align-items:flex-end;gap:4px;height:136px;}
-.en-tabla{position:absolute;left:-100vw;right:-100vw;bottom:0;height:9px;background:linear-gradient(#4a4a57,#26262e);}
-.en-l{flex:1 1 0;max-width:30px;min-width:0;background:none;border:0;padding:0;cursor:pointer;display:block;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
-.en-l svg{display:block;width:100%;overflow:visible;}.en-l:focus-visible,.en-yo:focus-visible,.en-glo:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;border-radius:6px;}
-.en-l.on{transform:translateY(-7px) rotate(-3deg);}.en-l .ab{display:none;}.en-l.on .ab{display:block;}.en-l.on .ce,.en-l.on .zz{display:none;}
-.zz{animation:enZ 3.6s ease-in-out infinite;}@keyframes enZ{0%{opacity:0;transform:translate(0,5px);}35%,65%{opacity:.9;}100%{opacity:0;transform:translate(3px,-8px);}}
-.en-yo{flex:0 0 104px;background:none;border:0;padding:0;cursor:pointer;margin-right:2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
-.en-yo svg{display:block;width:118px;margin:0 -6px -15px -8px;overflow:visible;transform-origin:50% 90%;}.en-yo.salta svg{animation:rutaS .6s ease-out;}
-.en-glo{position:absolute;left:112px;top:0;background:#fff;color:#0f0f12;font:500 15px/1.3 'DM Sans',sans-serif;border-radius:13px;padding:8px 13px;text-align:left;border:0;z-index:2;cursor:pointer;}
-.en-glo::before{content:'';position:absolute;left:var(--p,10px);bottom:-5px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px;}
-.en-glo u{color:#5b50c9;font-weight:700;text-underline-offset:3px;}
-.en-caja{padding:1.1rem 2rem 0;}.en-caja:empty,body.searching .en-caja{display:none;}
-.en-c{max-width:760px;margin:0 auto;border:1.5px solid transparent;border-radius:18px;padding:1.2rem 1.3rem;background:linear-gradient(#101013,#101013) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27) border-box;}
-.en-k{font-size:14px;color:#C3BEF4;font-weight:500;}.en-t{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;line-height:1.22;margin:5px 0 7px;}.en-x{font-size:16px;line-height:1.55;color:#d3d3da;}
-.en-hoy{margin-top:11px;padding:10px 13px;border-radius:12px;background:#1b1b23;font-size:16px;line-height:1.5;color:#f0f0f0;}.en-hoy b{color:#F2B35C;font-weight:700;}
-.en-b{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;}.en-b .btn{width:auto;min-height:46px;padding:0 20px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;margin:0;}
-.en-o{background:var(--bg3);border:1px solid #3a3a44;color:var(--text);}
-@media(min-width:601px){.en-glo{white-space:nowrap;}}
-@media(max-width:600px){.en-caja{padding:1rem 1rem 0;}.en-c{padding:1.05rem;}.en-yo{flex-basis:88px;}.en-yo svg{width:102px;}.en-glo{left:94px;max-width:calc(100% - 94px);font-size:14px;}.en-fila{gap:3px;}.en-b .btn{flex:1 1 auto;padding:0 12px;}.en-t{font-size:20px;}}
-@media(prefers-reduced-motion:reduce){.zz,.en-yo.salta svg{animation:none;}.zz{opacity:.8;}.en-l{transition:none;}}
+/* Idea del día: una línea debajo del buscador, que se abre al tocarla (enero, Hábitos atómicos) */
+.idea{padding:0 2rem;max-width:calc(760px + 4rem);margin:0 auto;}.idea:empty,body.searching .idea{display:none;}
+.idea-l{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:8px 0;background:none;border:0;color:var(--text);font:500 15px/1.35 'DM Sans',sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.idea-l span{min-width:0;text-align:center;text-wrap:balance;}.idea b{color:#F2B35C;font-weight:700;}.idea-l i{font-style:normal;color:#C3BEF4;text-decoration:underline;text-underline-offset:3px;flex-shrink:0;}
+.idea-l:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;border-radius:8px;}
+.idea-a{margin:2px 0 8px;padding:14px 16px;background:#17171c;border:1px solid #2c2c35;border-radius:14px;}
+.idea-a p{font-size:16px;line-height:1.55;color:#d3d3da;}.idea-a p+p{margin-top:9px;color:#f0f0f0;}
+.idea-b{display:flex;gap:9px;margin-top:13px;}.idea-b .btn{width:auto;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;margin:0;}
+.idea-b .idea-c{background:var(--bg3);border:1px solid #3a3a44;color:var(--text);}
+/* Presentación: una sola frase antes del buscador */
+.frase{text-align:center;padding:2.2rem 2rem .5rem;}body.searching .frase{display:none;}
+.frase h1{font-family:'Syne',sans-serif;font-weight:700;font-size:30px;line-height:1.2;color:#fff;max-width:620px;margin:0 auto;text-wrap:balance;}.frase p{font-size:16px;color:#c9c9d0;margin-top:8px;}
+.search-wrap .search-container{max-width:760px;margin:0 auto;}
+.guia-q{display:block;width:100%;margin-top:14px;padding:12px;background:none;border:0;color:#C3BEF4;font:500 16px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+@media(max-width:600px){.frase{padding:1.5rem 1rem .2rem;}.frase h1{font-size:23px;}.idea{padding:0 1rem;}.idea-b .btn{flex:1;}}
 /* Adornos de temporada: salen solos después de FIESTA.hasta */
 .fx-tira{position:relative;height:118px;overflow:hidden;border-bottom:0.5px solid var(--border);}
 .fx-tira>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
@@ -719,7 +688,6 @@ body.searching .fx-libro{display:none;}
 @media(prefers-reduced-motion:reduce){.nov,.nov-c{transition:none;}}
 @media(max-width:600px){.fx-tira{height:104px;}.fx-globo.inv{top:50%;}.fx-bom{width:84px;height:92px;margin-left:-42px;}.fx-globo{left:calc(50% + 46px);top:28px;max-width:calc(50vw - 56px);}.fx-caja{width:55px;height:52px;right:8px;}.fx-llama{left:auto;top:auto;right:73px;bottom:calc(100% + 5px);max-width:none;}.fx-libro{flex-direction:column;align-items:stretch;gap:.8rem;}.fx-libro-a .btn{flex:1;justify-content:center;}}
 @media(prefers-reduced-motion:reduce){.fx-mini,.fx-bom,.fx-bom.fx-sacude,.fx-on .fx-mini .fx-luz,.fx-caja.fx-salta svg,.fx-caja.asoma svg,.fx-caja::before,.fx-libro{animation:none;}.fx-tapa{transition:none;}}
-@media(max-width:370px){.search-eyebrow{font-size:10px;letter-spacing:.6px;}}
 /* ---------- ¿Qué aprendo hoy? ---------- */
 .sig-c{border:1px solid var(--border2);border-radius:18px;background:var(--bg2);padding:1.15rem 1.25rem .55rem;scroll-margin-top:90px;}
 .sig-t{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin:0;}.sig-x{font-size:14px;line-height:1.5;color:var(--text2);margin:3px 0 .6rem;}
@@ -812,8 +780,8 @@ body.searching .hoy{display:none!important;}
 .hoy-c:before{content:"";position:absolute;left:-60px;top:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(239,159,39,.30),rgba(239,159,39,0) 68%);opacity:0;transition:opacity .5s;pointer-events:none;}
 .hoy-c.on:before{opacity:1;}
 .hoy-top{position:relative;display:flex;align-items:center;gap:1.1rem;}
-.hoy-b{width:84px;height:92px;flex-shrink:0;overflow:visible;}
-.hoy-c.piensa .hoy-b{animation:hoyP .16s linear infinite alternate;}@keyframes hoyP{from{transform:rotate(-4deg);}to{transform:rotate(4deg);}}
+.hoy-b{width:72px;height:72px;flex-shrink:0;overflow:visible;}.hoy-ag{transform-origin:32px 32px;}
+.hoy-c.piensa .hoy-ag{animation:hoyP .6s linear infinite;}@keyframes hoyP{to{transform:rotate(360deg);}}
 .hoy-c.on .hoy-b{animation:hoyS .5s ease-out;}@keyframes hoyS{0%{transform:scale(.86);}45%{transform:scale(1.12);}100%{transform:none;}}
 .hoy-h{flex:1;min-width:0;}
 .hoy-t{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;line-height:1.25;color:var(--text);outline:none;}
@@ -840,12 +808,8 @@ body.searching .hoy{display:none!important;}
 .hoy .hoy-otra{background:transparent;color:var(--text);border:1px solid #3a3a3a;}
 .hoy-3{display:grid;gap:9px;margin-top:1.15rem;}
 @media(max-width:900px){.hoy-ops{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:600px){.hoy{padding:1.1rem 1rem .25rem;}.hoy-c{padding:1.15rem 1rem;}.hoy-top{gap:.8rem;}.hoy-b{width:66px;height:74px;}.hoy-t{font-size:19px;}.hoy-ini .hoy-top{flex-wrap:wrap;}.hoy-ini .hoy-go{width:100%;}.hoy-ops{grid-template-columns:minmax(0,1fr);}.hoy-op{min-height:54px;}.hoy-r-b .btn{flex:1 1 auto;}}
+@media(max-width:600px){.hoy{padding:1.1rem 1rem .25rem;}.hoy-c{padding:1.15rem 1rem;}.hoy-top{gap:.8rem;}.hoy-b{width:58px;height:58px;}.hoy-t{font-size:19px;}.hoy-ini .hoy-top{flex-wrap:wrap;}.hoy-ini .hoy-go{width:100%;}.hoy-ops{grid-template-columns:minmax(0,1fr);}.hoy-op{min-height:54px;}.hoy-r-b .btn{flex:1 1 auto;}}
 @media(prefers-reduced-motion:reduce){.hoy *{animation:none!important;transition:none!important;}}
-.guia-l:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-.podcast-hint{font-size:17px;line-height:1.5;color:#e4e4e8;text-align:center;}
-.podcast-hint>span{max-width:640px;}
-.guia-l{background:none;border:0;padding:6px 2px;color:#C3BEF4;font:700 17px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
 .guia-t{font-family:'Syne',sans-serif;font-size:27px;font-weight:700;line-height:1.2;color:#fff;margin:.4rem 0 .4rem;}
 .guia-x{font-size:17px;line-height:1.5;color:#d6d6da;}
 .guia-p{list-style:none;margin:1.4rem 0 1.3rem;padding:0;}
@@ -862,7 +826,6 @@ body.searching .hoy{display:none!important;}
 .guia-b{display:grid;gap:9px;margin-bottom:.4rem;}
 .guia-b button{min-height:56px;border-radius:14px;font:700 18px 'DM Sans',sans-serif;cursor:pointer;border:0;background:#8F86F0;color:#0d0d10;}
 .guia-b button+button{background:none;border:1px solid #55555f;color:#ececf0;font-weight:500;font-size:17px;min-height:50px;}
-@media(max-width:600px){.podcast-hint{padding:1.1rem 1rem;}}
 
 #aboutPanel .guia{display:none;}#aboutPanel.con-guia .guia{display:block;}#aboutPanel.con-guia>:not(.guia):not(.detail-close){display:none;}
 .guia-s{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;margin:0 0 .35rem;}
@@ -878,33 +841,17 @@ body.searching .hoy{display:none!important;}
 <header>
   <a class="logo" href="#" onclick="searchReset();window.scrollTo({top:0,behavior:'smooth'});return false;">
     <div class="logo-icon" style="background:none;padding:0;overflow:hidden;"><img src="logo-192.png" alt="" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:10px;display:block;"></div>
-    <div><div class="logo-name">MindStack</div><div class="logo-sub">Resúmenes de lo que aprendo</div></div>
+    <div><div class="logo-name">MindStack</div></div>
   </a>
-  <div class="header-center">
-    <div style="font-size:12px;color:var(--text);line-height:1.6;">Aprendo y resumo lo que me parece útil. Si algo de esto te sirve, genial.</div>
-    <div class="slogan">escucha · lee · comparte</div>
-  </div>
   <div style="display:flex;align-items:center;gap:14px;">
-    <button class="sup-top sup-grad" onclick="openSupport('encabezado')"><svg class="cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>Invítame un tinto</button>
-    <button class="about-trigger" onclick="openAbout()">¿Qué es esto?</button>
+    <button class="about-trigger" onclick="openAbout(true)">¿Primera vez?</button>
   </div>
 </header>
-<div class="stats-bar">
-  <div class="stat-item"><div class="stat-num" style="color:#A8D468;">+200h</div><div class="stat-label">invertidas en aprender</div></div>
-  <div class="stat-item"><div class="stat-num" style="color:#5DCAA5;" id="totalCourses">-</div><div class="stat-label">resúmenes listos</div></div>
-  <div class="stat-item"><div class="stat-num" style="color:#7F77DD;" id="totalBooks">-</div><div class="stat-label">libros resumidos</div></div>
-  <div class="stat-item"><div class="stat-num" style="color:#5BB8D4;">~20 min</div><div class="stat-label">por podcast</div></div>
-  <div class="stat-item"><div class="stat-num" style="color:#F0997B;">5</div><div class="stat-label">categorías</div></div>
-</div>
-<div class="stats-mobile" id="statsMobile">
-  <div class="stat-mobile-num" id="statMobileNum" style="color:#A8D468;">+200h</div>
-  <div class="stat-mobile-label" id="statMobileLabel">invertidas en aprender</div>
-</div>
-<div class="podcast-hint">
-  <span>Cursos y libros resumidos, para leer o escuchar. Gratis y sin registro. <span style="white-space:nowrap">¿Primera vez? <button type="button" class="guia-l" onclick="openAbout(true)"><span class="nm">Ven, te muestro</span></button></span></span>
+<div class="frase">
+  <h1 id="frase">Cursos y libros, resumidos para leer o escuchar</h1>
+  <p>Gratis y sin registro.</p>
 </div>
 <div class="search-wrap">
-  <span class="guides-eyebrow search-eyebrow" id="searchEyebrow">Busca resúmenes</span>
   <div class="search-container">
     <div class="search-border" id="searchBorder">
       <div class="search-box">
@@ -915,6 +862,7 @@ body.searching .hoy{display:none!important;}
     </div>
   </div>
 </div>
+<div id="idea" class="idea"></div>
 <div class="sr" id="searchResults" role="region" aria-label="Resultados de la búsqueda"></div>
 <div id="inoc" class="inoc"></div>
 <div id="viaje" class="hoy"></div>
@@ -975,6 +923,7 @@ body.searching .hoy{display:none!important;}
         <p>Los cursos te muestran los libros que los amplían. Y cada libro te dice en qué cursos te sirve.</p>
       </div>
       <div class="guia-b"><button type="button" onclick="closeAbout();var b=document.querySelector('.hoy-go');if(b)b.click();">Escoge por mí</button><button type="button" onclick="closeAbout()">Prefiero mirar solo</button></div>
+      <button type="button" class="guia-q" onclick="openAbout()">Qué es MindStack y quién la hace</button>
     </div>
     <div class="about-logo-wrap">
       <img class="about-logo-img" src="logo-192.png" alt="MindStack">
@@ -995,7 +944,8 @@ body.searching .hoy{display:none!important;}
     <div class="about-divider"></div>
     <div class="about-section">
       <div class="about-label">Quién soy y por qué la estoy construyendo</div>
-      <p class="about-body">+ de 15 años estructurando datos en construcción. Un primer intento de aprender en línea que fue un fiasco. Ocho años de desconfianza hasta entender que el problema no era yo — era la metodología.</p>
+      <p class="about-body">Aprendo y resumo lo que me parece útil. Ya van más de 200 horas. Si algo de esto te sirve, genial.</p>
+      <p class="about-body" style="margin-top:.75rem;">+ de 15 años estructurando datos en construcción. Un primer intento de aprender en línea que fue un fiasco. Ocho años de desconfianza hasta entender que el problema no era yo — era la metodología.</p>
       <p class="about-highlight">Cuando lo resolví, construí esto: mi forma de aprender, organizada para que a ti también te sirva.</p>
       <div style="display:flex;align-items:center;gap:7px;color:var(--text3);font-size:13px;margin-top:1rem;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--purple);flex-shrink:0;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -1286,19 +1236,15 @@ function applyCoursesData(data){
         cat:getCat((pr.Name.title[0]&&pr.Name.title[0].plain_text)||'')
       };
     });
-  document.getElementById('totalCourses').textContent=allCourses.length;
-  STATS_MOBILE[1].num=allCourses.length;
   clearTimeout(searchPlaceholderTimer);
   searchPlaceholderTimer=setTimeout(cycleSearchPlaceholder,3200);
   renderCategoryCards();
   renderNewSection();
   applyBooksData(data);
   VIAJE.pinta();
-  document.getElementById('totalBooks').textContent=STATS_MOBILE[2].num=LIB.length||'-';
   SIGUE.pinta();
   if(window.HOY&&HOY.pinta)HOY.pinta();
-  var ey=document.getElementById('searchEyebrow');
-  if(ey)ey.textContent='Busca entre '+allCourses.length+' cursos'+(LIB.length?' y '+LIB.length+' libros':'');
+  if(LIB.length)document.getElementById('frase').textContent=allCourses.length+' cursos y '+LIB.length+' libros, resumidos para leer o escuchar';
   SR.voc=null;
   if(document.getElementById('searchInput').value.trim())searchRun();
   suppressNextScroll=true;
@@ -3189,51 +3135,6 @@ window.addEventListener('popstate',function(){
   }else openDetail(k,false,detailSource,'volver');
 });
 
-var STATS_MOBILE=[
-  {num:'+200h',label:'invertidas en aprender',color:'#A8D468'},
-  {num:'-',label:'resúmenes listos',color:'#5DCAA5'},
-  {num:'-',label:'libros resumidos',color:'#7F77DD'},
-  {num:'~20 min',label:'por podcast',color:'#5BB8D4'},
-  {num:'5',label:'categorías',color:'#F0997B'},
-  {num:null,label:'escucha · lee · comparte',color:'var(--text)'}
-];
-function initStatsMobile(){
-  var numEl=document.getElementById('statMobileNum');
-  var lblEl=document.getElementById('statMobileLabel');
-  if(!numEl||!lblEl)return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var idx=0;
-  setInterval(function(){
-    numEl.classList.add('fade');
-    lblEl.classList.add('fade');
-    setTimeout(function(){
-      idx=(idx+1)%STATS_MOBILE.length;
-      var s=STATS_MOBILE[idx];
-      if(s.num===null){
-        numEl.style.fontSize='22px';
-        numEl.style.fontFamily="'Syne',sans-serif";
-        numEl.style.fontWeight='700';
-        numEl.style.lineHeight='1.4';
-        numEl.style.letterSpacing='0.5px';
-        numEl.textContent=s.label;
-        numEl.style.color=s.color;
-        lblEl.style.display='none';
-      } else {
-        numEl.style.fontSize='35px';
-        numEl.style.fontFamily="'Syne',sans-serif";
-        numEl.style.fontWeight='700';
-        numEl.style.lineHeight='';
-        numEl.style.letterSpacing='';
-        numEl.textContent=s.num;
-        numEl.style.color=s.color;
-        lblEl.textContent=s.label;
-        lblEl.style.display='';
-      }
-      numEl.classList.remove('fade');
-      lblEl.classList.remove('fade');
-    },350);
-  },3000);
-}
 /* ===== Biblioteca de libros (datos: tabla "Biblioteca" en Notion) ===== */
 var LIB=[],libQuery='',libTema='',LIB_TOP=3;
 function libText(p){return p&&(p.rich_text||p.title)?(p.rich_text||p.title).map(function(x){return x.plain_text;}).join(''):'';}
@@ -4066,7 +3967,6 @@ var SIGUE=(function(){
 })();
 window.addEventListener('popstate',libRoute);
 fetchCourses();
-initStatsMobile();
 
 /* ---------- Adornos de temporada: bombillo, regalo y acompañante del puntero ----------
    Se quitan solos en FIESTA.hasta. Para quitarlos antes, borre este bloque y el CSS .fx- */
@@ -4385,7 +4285,13 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
   var FORMAS=[['leer','📖','Leer algo corto','El resumen de un libro, unos 2 minutos'],['oir','🎧','Escuchar','Un podcast, unos 20 minutos'],['curso','🎓','Aprender con calma','Un curso, a tu ritmo']];
   var nec=null,forma='',vistas=[],turno=0;
   function memoria(v){try{if(v)localStorage.setItem(HOY.mem,JSON.stringify(v));return JSON.parse(localStorage.getItem(HOY.mem)||'[]')||[];}catch(e){return memoria.v||[];}}
-  /* Bombillo propio: no depende de los adornos de temporada */
+  /* Brújula: la aguja gira mientras busca y cambia de color al encontrar */
+  function brujula(m){
+    return '<defs><linearGradient id="hoyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".5" stop-color="#5BB8D4"/><stop offset="1" stop-color="#5DCAA5"/></linearGradient></defs>'
+      +'<circle cx="32" cy="32" r="27" fill="#17171d" stroke="'+(m==='on'?'#F2B35C':'url(#hoyG)')+'" stroke-width="3.5"/><path d="M32 10.500v4M32 49.500v4M10.500 32h4M49.500 32h4" stroke="#77778a" stroke-width="2.6" stroke-linecap="round"/>'
+      +'<g class="hoy-ag"><path d="M43.500 20.500L35.700 35.700L28.300 28.300Z" fill="#F0997B"/><path d="M20.500 43.500L35.700 35.700L28.300 28.300Z" fill="#dcdce4"/></g><circle cx="32" cy="32" r="2.600" fill="#17171d"/>';
+  }
+  /* Bombillo: solo lo usa la broma de los Inocentes */
   var F_='M-62-78C-112-20-104 66 0 168C104 66 112-20 62-78Z';
   function bombi(m){
     var on=m==='on',ink='#0f0f12',w='#f4f4f6',c=on?'#FFD68A':'#8d8d9c',e='',up=m!=='off';
@@ -4425,7 +4331,7 @@ var HOY={max:3,mem:'ms_hoy',cat:{ia:'ia',auto:'tiempo',tools:'tiempo',pro:'traba
   function marco(cara,t,s,clase){
     caja.innerHTML='';
     var c=libEl('div','hoy-c '+(clase||'')),top=libEl('div','hoy-top'),h=libEl('div','hoy-h'),tt=libEl('div','hoy-t',t),b=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    b.setAttribute('class','hoy-b');b.setAttribute('viewBox','-168 -146 336 320');b.setAttribute('aria-hidden','true');b.innerHTML=bombi(cara);
+    b.setAttribute('class','hoy-b');b.setAttribute('viewBox','0 0 64 64');b.setAttribute('aria-hidden','true');b.innerHTML=brujula(cara);
     tt.setAttribute('role','heading');tt.setAttribute('aria-level','2');tt.tabIndex=-1;
     h.appendChild(tt);if(s)h.appendChild(libEl('div','hoy-s',s));
     top.appendChild(b);top.appendChild(h);c.appendChild(top);caja.appendChild(c);
@@ -4763,10 +4669,7 @@ function libroRuta(feliz,px,cierra){
   if(LIB.length){RUTA.pinta();if(new URLSearchParams(location.search).get('ruta'))libRoute();}
 })();
 
-var REPISA={dia:null,
- saludos:['Volviste. Se me notó la emoción.','Hoy también traigo algo.','No te iba a buscar, pero ya que viniste.','Yo sí madrugué.','Son veinte segundos, te lo juro.'],
- sueno:['Shhh. Estoy concentrado. Vuelve en febrero.','En marzo hablamos, cuando se te acabe el impulso.','Soy de abril. Mientras tanto, pregúntale a la IA.','Me despertaste. Respiro. No pasa nada. Nos vemos en mayo.','¿Negociamos? Me dejas dormir hasta junio.','Lo estoy pensando. Despacio. Vuelve en julio.','¿Me empujaste? Ese es mi trabajo, y es en agosto.','En septiembre doy la cara. Hoy no.','Esto era una prueba, ¿cierto? Nos vemos en octubre.','La ola llega en noviembre. Tranquilo.','Yo aguanto hasta diciembre. ¿Y tú?'],
- ideas:[
+var IDEAS=[
  ['Empieza tan pequeño que dé risa','Leer una página. Hacer dos flexiones. Lo difícil casi nunca es hacerlo, es arrancar. Por eso el primer paso debería tomar dos minutos o menos.','escoge una sola cosa y recórtala hasta que quepa en dos minutos.'],
  ['Ponle hora y lugar','«Voy a leer más» se olvida. «Leo a las 9, en la cama» ya es un plan. Cuando llega el momento, no tienes que decidir nada.','escribe qué, a qué hora y dónde.'],
  ['Pégalo a algo que ya haces','Ya tienes costumbres que no fallan. Úsalas de gancho: después del tinto, leo una página.','completa la frase: después de…, voy a…'],
@@ -4797,74 +4700,36 @@ var REPISA={dia:null,
  ['Súbele un poco','Si los dos minutos ya te salen solos, pásate a diez. Si no, quédate ahí, que también cuenta.','súbele o déjalo igual, pero hazlo.'],
  ['No todo se arregla con hábitos','Si el problema es un horario imposible o una deuda, no es falta de ganas. Ahí toca cambiar la situación o pedir ayuda.','pregúntate qué no depende solo de ti.'],
  ['Revisa cómo te fue','Tres preguntas bastan: qué salió bien, qué no y qué vas a cambiar en febrero.','respóndelas en una hoja.'],
- ['Terminaste enero conmigo','Si te quedó una sola costumbre, aunque sea de dos minutos, ya valió la pena. Mañana se despierta el libro de febrero: Enfócate.','escoge qué te llevas para el resto del año.']]};
-/* ---------- Repisa de la ruta: enero ----------
-   Los 12 libros en fila. El de enero está despierto y regala una idea de Hábitos atómicos al día; los demás duermen hasta su mes.
-   Sale al quitarse los adornos de Navidad y se guarda sola el 1 de febrero. Para otro mes: otras ideas y otro libro despierto. */
+ ['Terminaste enero conmigo','Si te quedó una sola costumbre, aunque sea de dos minutos, ya valió la pena. Mañana se despierta el libro de febrero: Enfócate.','escoge qué te llevas para el resto del año.']];
+/* ---------- Idea del día ----------
+   Una línea debajo del buscador con una idea de Hábitos atómicos por día. Se quita sola el 1 de febrero.
+   ?idea=5 abre esa idea: así llega quien la recibe compartida. */
 (function(){
-  var hoy=new Date(),DIA=REPISA.dia||hoy.getDate();
-  if(!REPISA.dia&&(fiestaOn()||hoy.getFullYear()!==2027||hoy.getMonth()!==0))return;
-  var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  var C=['#AFA9EC','#AFA9EC','#F0997B','#A8D468','#F0997B','#5BB8D4','#7F77DD','#7F77DD','#5DCAA5','#EF9F27','#A8D468','#F0997B'],H=[0,84,70,78,64,88,74,80,68,86,72,82];
-  var n=DIA,abierta=false,tg,tira=libEl('div','en-tira'),caja=libEl('div','en-caja');
-  function lomo(i){
-    var h=H[i]*3,c=C[i];
-    return '<svg viewBox="0 0 72 '+h+'" aria-hidden="true"><rect x="2" y="2" width="68" height="'+(h-2)+'" rx="9" fill="#22222a" stroke="'+c+'" stroke-width="4"/><path d="M2 30H70M2 '+(h-62)+'H70" stroke="'+c+'" stroke-width="5"/>'
-      +'<g class="ce" fill="none" stroke="#c9c9d2" stroke-width="5" stroke-linecap="round"><path d="M14 74q8 8 16 0M42 74q8 8 16 0"/><path d="M31 96h10"/></g>'
-      +'<g class="ab"><circle cx="22" cy="72" r="10" fill="#fff"/><circle cx="50" cy="72" r="10" fill="#fff"/><circle cx="20" cy="74" r="5" fill="#0f0f12"/><circle cx="48" cy="74" r="5" fill="#0f0f12"/><path d="M10 56l20 7M62 56l-20 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M26 102q10-9 20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>'
-      +'<text x="36" y="'+(h-20)+'" text-anchor="middle" fill="'+c+'" font-family="DM Sans,sans-serif" font-weight="700" font-size="32">'+M[i].charAt(0).toUpperCase()+'</text>'
-      +(i%3===1?'<text class="zz" x="48" y="-6" fill="#c9c9d2" font-family="DM Sans,sans-serif" font-weight="700" font-size="32" style="animation-delay:-'+(i*.5)+'s">z</text>':'')+'</svg>';
-  }
+  var caja=document.getElementById('idea'),d=new Date(),DIA=d.getDate(),n=DIA,abierta=false,ps=new URLSearchParams(location.search),v=+ps.get('idea');
+  if(ps.has('idea')){ps.delete('idea');var s=ps.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}
+  if(!caja||d.getFullYear()!==2027||d.getMonth()!==0)return;
+  if(v>=1&&v<=DIA&&v%1===0){n=v;abierta=true;}
   function boton(t,c,f){var b=libEl('button','btn '+c,t);b.type='button';b.onclick=f;return b;}
-  function comparte(b){
-    var I=REPISA.ideas[n-1],u='https://camiloplata.github.io/mindstack/?idea='+n,t=I[0]+'.\n'+I[1]+'\n\nEs la idea '+n+' de 31, del libro Hábitos atómicos:';
-    supTrack('repisa',{paso:'compartir',dia:n});
+  function comparte(){
+    var I=IDEAS[n-1],u='https://camiloplata.github.io/mindstack/?idea='+n,t=I[0]+'.\n'+I[1]+'\n\nEs la idea '+n+' de 31, del libro Hábitos atómicos:';
+    supTrack('idea',{paso:'compartir',dia:n});
     function copia(){return navigator.clipboard.writeText(t+'\n'+u).then(function(){showToast('Mensaje copiado');},function(){showToast('No se pudo copiar');});}
     if(matchMedia('(pointer:coarse)').matches&&navigator.share)navigator.share({title:'MindStack',text:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')copia();});
     else copia();
   }
-  tira.innerHTML='<div class="en-in"><div class="en-fila"></div><div class="en-tabla"></div></div>';
-  var q=tira.firstChild,f=q.firstChild,yo=libEl('button','en-yo'),g=libEl('button','en-glo');
-  function duerme(){clearTimeout(tg);[].forEach.call(f.querySelectorAll('.on'),function(z){z.classList.remove('on');});}
-  function saluda(){
-    g.style.cssText='';
-    g.innerHTML=abierta?(DIA===31?'Listo. Mañana despierto al de febrero.':'Eso. Mañana te traigo otra.'):(DIA===1?'Arrancó enero y me toca a mí.':REPISA.saludos[DIA%REPISA.saludos.length])+' <u>'+(DIA===1?'Te regalo una idea':'Mira la idea de hoy')+'</u>';
-    yo.setAttribute('aria-expanded',abierta);
+  function pinta(foco){
+    var I=IDEAS[n-1],l=libEl('button','idea-l'),s=libEl('span');caja.innerHTML='';
+    s.appendChild(libEl('b','',n===DIA?'Idea de hoy:':'Idea del día '+n+':'));s.appendChild(document.createTextNode(' '+I[0]));
+    l.type='button';l.appendChild(s);l.appendChild(libEl('i','',abierta?'Cerrar':'Ver'));l.setAttribute('aria-expanded',abierta);
+    l.onclick=function(){abierta=!abierta;if(abierta)supTrack('idea',{paso:'abrir',dia:n});else n=DIA;pinta(true);};
+    caja.appendChild(l);if(foco)l.focus({preventScroll:true});
+    if(!abierta)return;
+    var a=libEl('div','idea-a'),p=libEl('p'),b=libEl('div','idea-b');
+    a.appendChild(libEl('p','',I[1]));p.appendChild(libEl('b','','Hoy:'));p.appendChild(document.createTextNode(' '+I[2]));a.appendChild(p);
+    b.appendChild(boton('Abrir el libro','btn-primary',function(){var x=LIB.find(function(x){return norm(x.title)===norm(RUTA.l[0][0]);});if(!x){showToast('Dame un segundo, ya lo traigo');return;}supTrack('idea',{paso:'libro',dia:n});openBook(x);}));
+    b.appendChild(boton('Compartir','idea-c',comparte));a.appendChild(b);caja.appendChild(a);
   }
-  function panel(){
-    caja.innerHTML='';if(!abierta)return;
-    var I=REPISA.ideas[n-1],c=libEl('div','en-c'),h=libEl('div','en-hoy'),bs=libEl('div','en-b');
-    c.appendChild(libEl('div','en-k','Hábitos atómicos · día '+n+' de 31'));c.appendChild(libEl('div','en-t',I[0]));c.appendChild(libEl('div','en-x',I[1]));
-    h.appendChild(libEl('b','','Hoy:'));h.appendChild(document.createTextNode(' '+I[2]));c.appendChild(h);
-    bs.appendChild(boton('Abrir el libro','btn-primary',function(){var b=LIB.find(function(x){return norm(x.title)===norm(RUTA.l[0][0]);});if(!b){showToast('Dame un segundo, ya lo traigo');return;}supTrack('repisa',{paso:'libro',dia:n});openBook(b);}));
-    bs.appendChild(boton('Compartir','en-o',comparte));bs.appendChild(boton('Cerrar','en-o',function(){cambia();yo.focus({preventScroll:true});}));
-    c.appendChild(bs);caja.appendChild(c);
-  }
-  function cambia(){
-    duerme();abierta=!abierta;if(!abierta)n=DIA;else supTrack('repisa',{paso:'idea',dia:n});
-    yo.classList.remove('salta');void yo.offsetWidth;yo.classList.add('salta');saluda();panel();
-  }
-  yo.type=g.type='button';yo.setAttribute('aria-label','Hábitos atómicos, el libro de enero: ver la idea de hoy');g.setAttribute('aria-live','polite');
-  yo.innerHTML='<svg viewBox="-168 -146 336 330" aria-hidden="true">'+libroRuta(true)+'</svg>';yo.onclick=cambia;
-  g.onclick=function(){if(f.querySelector('.on')){duerme();saluda();}else cambia();};
-  f.appendChild(yo);
-  REPISA.sueno.forEach(function(t,k){
-    var i=k+1,l=libEl('button','en-l');l.type='button';l.innerHTML=lomo(i);l.setAttribute('aria-label','El libro de '+M[i]+', dormido');
-    l.onclick=function(){
-      duerme();l.classList.add('on');supTrack('repisa',{paso:'despertar',que:M[i]});
-      g.textContent=t;g.style.left='0';g.style.maxWidth='100%';
-      var R=q.getBoundingClientRect(),r=l.getBoundingClientRect(),x=r.left-R.left+r.width/2,w=g.offsetWidth,p=Math.max(0,Math.min(R.width-w,x-w/2));
-      g.style.left=p+'px';g.style.setProperty('--p',Math.max(8,Math.min(w-20,x-p-6))+'px');
-      tg=setTimeout(function(){duerme();saluda();},4200);
-    };
-    f.appendChild(l);
-  });
-  q.appendChild(g);
-  document.querySelector('header').insertAdjacentElement('afterend',tira);tira.insertAdjacentElement('afterend',caja);
-  /* ?idea=5: así llega quien recibe una idea compartida */
-  var ps=new URLSearchParams(location.search),v=+ps.get('idea');
-  if(ps.has('idea')){ps.delete('idea');var s=ps.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);if(v>=1&&v<=DIA&&v%1===0){n=v;abierta=true;}}
-  saluda();panel();
+  pinta();
 })();
 </script>
 <div class="platzi-overlay" id="platziOverlay">
