@@ -190,11 +190,7 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 .cup .st{animation:cupSt 2.8s ease-in-out infinite;}.cup .st2{animation-delay:.6s;}
 @keyframes cupSt{0%,100%{opacity:.35;transform:translateY(1.5px);}50%{opacity:1;transform:translateY(-1px);}}
 .sup-grad{border:1.5px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(90deg,#AFA9EC,#5BB8D4,#5DCAA5,#F0997B,#EF9F27,#AFA9EC) border-box;}
-.sup-pill,.sup-card,.sup-band,.sup-about{display:none;}
-.sup-pill:hover{filter:brightness(1.2);}
-.sup-pill .cup{width:20px;height:20px;color:#EF9F27;}
-.sup-pill{position:fixed;right:1rem;bottom:1.1rem;z-index:90;align-items:center;gap:8px;border-radius:30px;color:var(--text);font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;padding:11px 17px;box-shadow:0 8px 28px rgba(0,0,0,.7);opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;}
-.sup-pill.show{opacity:1;transform:none;visibility:visible;}
+.sup-card,.sup-band,.sup-about{display:none;}
 .sup-on .sup-card{display:flex;}.sup-on .sup-band{display:flex;}.sup-on .sup-about{display:block;}
 @media(min-width:601px){.sup-home{padding:1.5rem 2rem .5rem;}}
 .sup-card{align-items:center;gap:1.25rem;border-radius:16px;padding:1.4rem 1.5rem;flex-wrap:wrap;}
@@ -211,7 +207,7 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
 .btn-primary.sup-btn{background:#655CC8;}.sup-inbook .sup-card-t{font-size:16px;}
 .sup-band{align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;border-top:0.5px solid var(--border);padding:1.5rem 0;}
 .sup-band p{font-size:14px;color:var(--text2);line-height:1.6;margin:0;}
-@media(max-width:600px){.sup-on .sup-pill{display:inline-flex;}.sup-home{padding:1.25rem 1rem 1rem;}.sup-card{padding:1.2rem;gap:1rem;}.sup-card>.cup{align-self:flex-start;width:38px;height:38px;}.sup-card>.btn{width:100%;}#supBanks{gap:5px;}#supBanks button{padding:8px 9px;}}
+@media(max-width:600px){.sup-home{padding:1.25rem 1rem 1rem;}.sup-card{padding:1.2rem;gap:1rem;}.sup-card>.cup{align-self:flex-start;width:38px;height:38px;}.sup-card>.btn{width:100%;}#supBanks{gap:5px;}#supBanks button{padding:8px 9px;}}
 #supOverlay{overflow-y:auto;overscroll-behavior:contain;}
 .sup-modal{position:relative;border-radius:18px;padding:1.6rem 1.4rem 1.2rem;width:min(430px,100%);margin:auto;outline:none;animation:fadeUp .2s ease;}
 .sup-x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:none;color:var(--text2);font-size:24px;line-height:1;cursor:pointer;border-radius:10px;}
@@ -255,7 +251,7 @@ body.vid-on .detail-overlay{padding-bottom:300px;}
   .sup-pc.has{display:flex;}.sup-qrb,.sup-qrm{display:none;}
   .sup-modal.done{width:430px;}
 }
-#supOverlay button:focus-visible,.sup-pill:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
+#supOverlay button:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
 @media(prefers-reduced-motion:reduce){.cup .st{animation:none;}.sup-modal{animation:none;}}
 .lib-afil{font-size:12px;color:#8a8a8a;margin:-1.1rem 0 1rem;line-height:1.5;}
 .about-divider{height:0.5px;background:var(--border2);margin:1.75rem 0;}
@@ -601,21 +597,20 @@ footer{border-top:0.5px solid var(--border);padding:3rem 2rem 2rem;margin-top:1r
 .ruta-voz{position:absolute;left:78px;top:-26px;max-width:calc(100% - 100px);background:#fff;color:#0f0f12;font-size:14px;font-weight:500;line-height:1.3;border-radius:12px;padding:8px 13px;opacity:0;transform:translateY(6px) scale(.94);transform-origin:0 100%;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2;}.ruta-voz.ver{opacity:1;transform:none;}.ruta-voz::after{content:"";position:absolute;left:16px;bottom:-5px;width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px;}
 .ruta-cal:not(:empty){margin-top:1.1rem;}.ruta-cal .btn{text-decoration:none;}
 @media(prefers-reduced-motion:reduce){.ruta-lib.salta svg{animation:none;}.ruta-voz{transition:none;}}
-/* Idea del día: una línea debajo del buscador, que se abre al tocarla (enero, Hábitos atómicos) */
-.idea{padding:0 2rem;max-width:calc(760px + 4rem);margin:0 auto;}.idea:empty,body.searching .idea{display:none;}
-.idea-l{display:block;width:100%;min-height:46px;padding:10px 0;background:none;border:0;color:var(--text);font:500 15px/1.5 'DM Sans',sans-serif;text-align:center;text-wrap:balance;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-.idea b{color:#F2B35C;font-weight:700;}.idea-l i{font-style:normal;color:#C3BEF4;text-decoration:underline;text-underline-offset:3px;margin-left:9px;white-space:nowrap;}
-.idea-l:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;border-radius:8px;}
-.idea-a{margin:2px 0 8px;padding:14px 16px;background:#17171c;border:1px solid #2c2c35;border-radius:14px;}
-.idea-a p{font-size:16px;line-height:1.55;color:#d3d3da;}.idea-a p+p{margin-top:9px;color:#f0f0f0;}
-.idea-b{display:flex;gap:9px;margin-top:13px;}.idea-b .btn{width:auto;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;justify-content:center;border-radius:11px;margin:0;}
-.idea-b .idea-c{background:var(--bg3);border:1px solid #3a3a44;color:var(--text);}
+/* Cabecera y «Invítame un tinto» después de escuchar o leer */
+.cab-b{display:flex;align-items:center;gap:10px;flex-shrink:0;}.about-trigger.que{border-color:#34343e;color:#d0d0d8;}.about-trigger:focus-visible{outline:2px solid #AFA9EC;outline-offset:2px;}
+@media(max-width:600px){.cab-b{gap:6px;}.cab-b .about-trigger{padding:8px;font-size:13px;letter-spacing:-.1px;}.logo{gap:7px;}.logo-icon{width:36px!important;height:36px!important;}.logo-icon img{width:36px!important;height:36px!important;}.logo-name{font-size:14px;letter-spacing:.4px;}}
+@media(max-width:367px){.logo-name{display:none;}}
+.tinto{display:flex;gap:12px;align-items:flex-start;background:#1a1712;border:1px solid #4a3a1e;border-radius:14px;padding:14px;margin:14px 0 4px;animation:hoyIn .35s ease-out;}.tinto .cup{width:30px;height:30px;color:#EF9F27;flex-shrink:0;}
+.tinto b{display:block;font-size:16px;font-weight:700;color:#f0f0f0;}.tinto p{font-size:15px;line-height:1.5;color:#d3d3da;margin-top:2px;}.tinto-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;}.tinto-b .btn{width:auto;min-height:44px;padding:0 16px;font-size:15px;font-weight:500;justify-content:center;border-radius:10px;margin:0;}.tinto-no{background:none;border:1px solid #3a3a44;color:var(--text);}
+.tinto.fijo{position:fixed;right:1.5rem;z-index:495;width:min(360px,calc(100vw - 2rem));margin:0;box-shadow:0 12px 40px #000c;}@media(max-width:600px){.tinto.fijo{right:1rem;}}
+.tinto-l{border-top:1px solid var(--border2);margin:1.75rem 0 .5rem;padding-top:1rem;font-size:16px;line-height:1.5;color:#c9c9d0;}.tinto-l button{background:none;border:0;padding:8px 2px;color:#F2B35C;font:500 16px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+@media(prefers-reduced-motion:reduce){.tinto{animation:none;}}
 /* Presentación: una sola frase antes del buscador */
 .frase{text-align:center;padding:2.2rem 2rem .5rem;}body.searching .frase{display:none;}
 .frase h1{font-family:'Syne',sans-serif;font-weight:700;font-size:30px;line-height:1.2;color:#fff;max-width:620px;margin:0 auto;text-wrap:balance;}.frase p{font-size:16px;color:#c9c9d0;margin-top:8px;}
 .search-wrap .search-container{max-width:760px;margin:0 auto;}
-.guia-q{display:block;width:100%;margin-top:14px;padding:12px;background:none;border:0;color:#C3BEF4;font:500 16px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
-@media(max-width:600px){.frase{padding:1.5rem 1rem .2rem;}.frase h1{font-size:23px;}.idea{padding:0 1rem;}.idea-b .btn{flex:1;}}
+@media(max-width:600px){.frase{padding:1.5rem 1rem .2rem;}.frase h1{font-size:23px;}}
 /* Adornos de temporada: salen solos después de FIESTA.hasta */
 .fx-tira{position:relative;height:118px;overflow:hidden;border-bottom:0.5px solid var(--border);}
 .fx-tira>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
@@ -843,8 +838,9 @@ body.searching .hoy{display:none!important;}
     <div class="logo-icon" style="background:none;padding:0;overflow:hidden;"><img src="logo-192.png" alt="" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:10px;display:block;"></div>
     <div><div class="logo-name">MindStack</div></div>
   </a>
-  <div style="display:flex;align-items:center;gap:14px;">
+  <div class="cab-b">
     <button class="about-trigger" onclick="openAbout(true)">¿Primera vez?</button>
+    <button class="about-trigger que" onclick="openAbout()">¿Qué es esto?</button>
   </div>
 </header>
 <div class="frase">
@@ -862,7 +858,6 @@ body.searching .hoy{display:none!important;}
     </div>
   </div>
 </div>
-<div id="idea" class="idea"></div>
 <div class="sr" id="searchResults" role="region" aria-label="Resultados de la búsqueda"></div>
 <div id="inoc" class="inoc"></div>
 <div id="viaje" class="hoy"></div>
@@ -923,7 +918,6 @@ body.searching .hoy{display:none!important;}
         <p>Los cursos te muestran los libros que los amplían. Y cada libro te dice en qué cursos te sirve.</p>
       </div>
       <div class="guia-b"><button type="button" onclick="closeAbout();var b=document.querySelector('.hoy-go');if(b)b.click();">Escoge por mí</button><button type="button" onclick="closeAbout()">Prefiero mirar solo</button></div>
-      <button type="button" class="guia-q" onclick="openAbout()">Qué es MindStack y quién la hace</button>
     </div>
     <div class="about-logo-wrap">
       <img class="about-logo-img" src="logo-192.png" alt="MindStack">
@@ -1016,7 +1010,6 @@ body.searching .hoy{display:none!important;}
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cupG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#AFA9EC"/><stop offset=".35" stop-color="#5BB8D4"/><stop offset=".6" stop-color="#5DCAA5"/><stop offset="1" stop-color="#EF9F27"/></linearGradient></defs></svg>
-<button class="sup-pill sup-grad" id="supPill" onclick="openSupport('flotante')"><svg class="cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>Invítame un tinto</button>
 <div class="platzi-overlay" id="inocOverlay" role="dialog" aria-modal="true" aria-labelledby="inocT">
   <div class="sup-modal sup-grad">
     <button class="sup-x" id="inocX" aria-label="Cerrar">×</button>
@@ -1541,7 +1534,6 @@ function searchRun(){
   group('Cursos','curso',r.c,false,'cursos');
   group('Libros','libro',r.b,true,'libros');
   out.appendChild(cols);
-  supPill();
 }
 function srTab(t){
   SR.tab=t;searchRun();
@@ -1880,6 +1872,7 @@ function openSubpage(pageId,title,courseId,subpages,idx,sinPaso){
       content.innerHTML=d.html;
       content.voz={id:courseId,t:pageId,b:title};
       panel.appendChild(content);
+      var ti=d.min>=4&&tintoLectura();if(ti)panel.appendChild(ti);
       panel.appendChild(makeNav(true));
       var conVoz=subpages&&SIGUE.lee(courseId,subpages,idx,content,d.min);
       if(topTtsBtn&&!ttsExtractSegments(content).length){
@@ -2839,8 +2832,8 @@ document.addEventListener('click',function(e){
 });
 
 /* Apoyo por Bre-B. Para apagarlo, dejar la llave vacía. qr: imagen del QR oficial que da el banco.
-   La ventana se abre sola tras "minutos" de uso y no vuelve antes de "dias" ("gracias" días si marcó Ya lo envié). dias:0 la apaga. */
-var APOYO_AUTO={minutos:3,dias:7,gracias:90};
+   No se abre sola: se ofrece al terminar un podcast o una lectura (ver «Tinto después de dar»). dias: cuánto se calla después de ofrecerlo; gracias: cuánto si marcó Ya lo envié. */
+var APOYO_AUTO={dias:7,gracias:90};
 var APOYO={llave:'@JPR982',qr:'qr-bre-b.svg',nombre:'Jose Camilo Plata',valor:5000,banco:0,abierto:false};
 var SUP_AMT=[[5000,'Un tinto'],[10000,'Tinto con pandebono'],[20000,'Dosis industrial'],[0,'Tú mides la dosis']];
 var SUP_BANK=[
@@ -2878,7 +2871,7 @@ function openSupport(from,noPush){
   if(!APOYO.llave||APOYO.abierto)return;
   APOYO.abierto=true;APOYO.foco=document.activeElement;APOYO.scroll=document.body.style.overflow;
   supDraw();supProgress();supView(false);
-  document.getElementById('supTitle').textContent=from==='automatico'?'Pausa para un tinto':'Invítame un tinto';
+  document.getElementById('supTitle').textContent='Invítame un tinto';
   document.getElementById('supOverlay').classList.add('open');
   document.getElementById('supOverlay').scrollTop=0;
   document.body.style.overflow='hidden';
@@ -2886,7 +2879,6 @@ function openSupport(from,noPush){
   if(!noPush)history.pushState(Object.assign({},history.state,{sup:1}),'',location.href);
   supTrack('apoyo_abrir',{origen:from||'enlace'});
   supWait(APOYO_AUTO.dias);
-  supPill();
 }
 function supHide(){
   if(!APOYO.abierto)return;
@@ -2894,7 +2886,6 @@ function supHide(){
   document.getElementById('supOverlay').classList.remove('open');
   document.body.style.overflow=APOYO.scroll||'';
   if(APOYO.foco&&APOYO.foco.focus)APOYO.foco.focus({preventScroll:true});
-  supPill();
 }
 function closeSupport(){
   if(history.state&&history.state.sup)history.back();
@@ -2991,7 +2982,7 @@ function vidOpen(url,title,color){
   },250);};
   s.appendChild(f);
   b.classList.add('show');document.body.classList.add('vid-on');
-  supPill();supTrack('video_ver',{titulo:title});
+  supTrack('video_ver',{titulo:title});
   return true;
 }
 function vidSize(big){
@@ -3003,7 +2994,6 @@ function vidClose(){
   clearInterval(VID.t);VID.id='';VID.f=null;VID.on=false;
   document.getElementById('vidS').innerHTML='';vidSize(false);
   document.getElementById('vid').classList.remove('show');document.body.classList.remove('vid-on');
-  supPill();
 }
 window.addEventListener('message',function(e){
   if(!VID.f||e.source!==VID.f.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;
@@ -3028,7 +3018,7 @@ document.getElementById('libPanel').addEventListener('click',function(e){
   var h=document.querySelector('#libPanel .detail-title'),c=document.querySelector('#libPanel .detail-cat');
   if(vidOpen(a.href,a.classList.contains('lib-lk')&&h?h.textContent:a.textContent,LIB_COLOR[c&&c.textContent]))e.preventDefault();
 });
-/* Apertura automática: cuenta solo uso real y espera una pausa (nada abierto, sin audio, sin escribir) */
+/* Memoria del tinto: prox = antes de esa fecha no se vuelve a ofrecer */
 function supMem(v){
   try{
     if(v)localStorage.setItem('ms_apoyo',JSON.stringify(v));
@@ -3036,32 +3026,6 @@ function supMem(v){
   }catch(e){return null;}
 }
 function supWait(d){var m=supMem();if(m)supMem({uso:0,prox:Math.max(m.prox||0,Date.now()+d*864e5)});}
-function supBusy(){
-  var a=document.getElementById('dAudio'),e=document.activeElement,m=document.querySelector('.mini-player');
-  return !!VID.id||!!document.querySelector('.via-o:not([hidden]),.detail-overlay.open,.platzi-overlay.open,.dict-overlay.open')||(a&&!a.paused)||!!ttsBtn||(m&&getComputedStyle(m).display!=='none')||(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));
-}
-/* supPend: en esta visita hubo algo en «Sigue donde ibas» y la ventana espera a otra visita. Máximo 7 días (m.esp = desde cuándo
-   espera): pasado ese tiempo se abre aunque haya pendientes, pero solo si la persona ya retomó algo (supRetomo) y volvió al inicio. */
-var supLast=Date.now(),supPend=false,supRetomo=false,SUP_ESPERA=7*864e5;
-function supTick(){
-  var m=supMem(),q=Date.now()-supLast;
-  if(!m||document.hidden||APOYO.abierto)return;
-  if(SIGUE.hay())supPend=true;
-  var a=document.getElementById('dAudio');
-  if(q<60000||(a&&!a.paused)||ttsBtn){m.uso=(m.uso||0)+5;supMem(m);}
-  if(m.uso<APOYO_AUTO.minutos*60||Date.now()<(m.prox||0))return;
-  if(supPend){
-    if(!m.esp){m.esp=Date.now();supMem(m);}
-    if(!supRetomo||Date.now()-m.esp<SUP_ESPERA)return;
-  }
-  if(q>2000&&q<60000&&!supBusy())openSupport('automatico');
-}
-/* Botón flotante (teléfono): aparece al bajar y se quita si estorba o si ya hay otro botón a la vista */
-function supPill(){
-  var p=document.getElementById('supPill'),m=document.querySelector('.mini-player');
-  function seen(id){var r=document.getElementById(id).getBoundingClientRect();return r.height&&r.top<innerHeight-40&&r.bottom>60;}
-  p.classList.toggle('show',!!APOYO.llave&&!APOYO.abierto&&!VID.id&&scrollY>260&&!document.body.classList.contains('searching')&&!seen('supHome')&&!seen('supBand')&&!(m&&getComputedStyle(m).display!=='none'));
-}
 if(APOYO.llave){
   document.body.classList.add('sup-on');
   document.getElementById('supKey').textContent=APOYO.llave;
@@ -3077,7 +3041,6 @@ if(APOYO.llave){
     if(e.shiftKey&&(a===f[0]||a===document.getElementById('supModal'))){e.preventDefault();f[f.length-1].focus();}
     else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}
   });
-  window.addEventListener('scroll',supPill,{passive:true});
   if(APOYO.qr){
     var sq=document.getElementById('supQr'),sm=document.getElementById('supQrM'),sb=document.getElementById('supQrBtn');
     sq.querySelector('img').src=sm.querySelector('img').src=APOYO.qr;sq.classList.add('has');
@@ -3086,10 +3049,6 @@ if(APOYO.llave){
       if(!sm.hidden){sm.scrollIntoView({block:'nearest',behavior:'smooth'});supTrack('apoyo_qr');}
     };
   }else document.getElementById('supQrBtn').remove();
-  if(APOYO_AUTO.dias){
-    ['pointerdown','keydown','wheel','touchmove','scroll'].forEach(function(n){window.addEventListener(n,function(){supLast=Date.now();},{passive:true,capture:true});});
-    setInterval(supTick,5000);
-  }
   /* enlace directo ?apoyo=1, o el teléfono recargó la página mientras la persona estaba en su banco */
   if(new URLSearchParams(location.search).get('apoyo')||(history.state&&history.state.sup))setTimeout(function(){openSupport('enlace',true);},0);
 }
@@ -3458,6 +3417,33 @@ function libSummary(b,box){
     if(tabs)marca((quiere||SIGUE.vozVa(b.id))==='fondo'?1:0);else corto();
   }).catch(function(){if(VIAJE.puede&&navigator.onLine===false&&document.body.contains(box))box.appendChild(VIAJE.falta('El resumen de este libro'));});
 }
+/* ---------- Tinto después de dar ----------
+   Se ofrece al terminar un podcast completo (la última parte, si tiene varias) y al final de las lecturas de los cursos. */
+var TINTO_SVG='<svg class="cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M17 14c-2.4-2.6 2.4-4.4 0-8"/><path class="st st2" d="M26 14c-2.4-2.6 2.4-4.4 0-8"/><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9z"/><path d="M34 23h2.5a5 5 0 0 1 0 10H33.6"/></svg>';
+function tintoCalla(){var m=supMem();return !APOYO.llave||!m?Infinity:(m.prox||0)-Date.now();}
+function tintoQuita(){[].forEach.call(document.querySelectorAll('.tinto'),function(x){x.remove();});}
+function tintoPodcast(da){
+  var f=decodeURIComponent(da.src.split('?')[0].split('/').pop()),oido=0,i;
+  for(i in POD_PARTES){var k=POD_PARTES[i].findIndex(function(x){return x[0]===f;});if(k>=0&&k<POD_PARTES[i].length-1)return;} /* sigue otra parte */
+  for(i=0;i<da.played.length;i++)oido+=da.played.end(i)-da.played.start(i);
+  if(oido<60||tintoCalla()>0)return;
+  tintoQuita();
+  var c=libEl('div','tinto'),x=libEl('div'),b=libEl('div','tinto-b'),si=libEl('button','btn btn-primary','Te invito uno'),no=libEl('button','btn tinto-no','Ahora no'),m=document.querySelector('.mini-player');
+  c.setAttribute('role','status');c.innerHTML=TINTO_SVG;
+  x.appendChild(libEl('b','','Lo escuchaste completo.'));x.appendChild(libEl('p','','Si te sirvió, invítame un tinto. Y si no, igual gracias por quedarte.'));
+  si.type=no.type='button';si.onclick=function(){tintoQuita();openSupport('podcast');};no.onclick=function(){supWait(APOYO_AUTO.dias);tintoQuita();supTrack('apoyo_ahora_no',{origen:'podcast'});};
+  b.appendChild(si);b.appendChild(no);x.appendChild(b);c.appendChild(x);
+  var p=miniPlayerCourse?null:document.querySelector(LIB_POD?'#libPanel .lib-pod .player':'#detailPanel .player');
+  if(p&&p.getBoundingClientRect().height)p.insertAdjacentElement('afterend',c);
+  else{c.classList.add('fijo');var h=m?m.getBoundingClientRect():{height:0};c.style.bottom=(h.height?innerHeight-h.top+10:16)+'px';document.body.appendChild(c);}
+  supWait(1);supTrack('apoyo_ofrece',{origen:'podcast'});
+}
+document.getElementById('dAudio').addEventListener('ended',function(){tintoPodcast(this);});
+document.getElementById('dAudio').addEventListener('play',tintoQuita);
+function tintoLectura(){
+  if(tintoCalla()>30*864e5)return null; /* ya invitó uno hace poco */
+  var l=libEl('p','tinto-l','¿Te sirvió? Esto lo hago de noche y con tinto. '),b=libEl('button','','Invítame uno');b.type='button';b.onclick=function(){openSupport('lectura');};l.appendChild(b);return l;
+}
 /* Podcast del libro: usa el mismo audio de la página y sigue en el reproductor pequeño al salir de la ficha */
 var LIB_POD=null,LIB_POD_USO=false;
 function libPodCurso(b){return{id:b.id,title:b.title,podcast:b.pod,cat:'pro',libro:b};}
@@ -3779,7 +3765,6 @@ var SIGUE=(function(){
     else return;
     guarda();
   }
-  da.addEventListener('play',function(){if(aviso)supRetomo=true;}); /* sonó algo que estaba a medias */
   da.addEventListener('timeupdate',function(){if(!da.paused&&Date.now()-ult>5000){ult=Date.now();anota();}});
   da.addEventListener('pause',function(){anota();pinta();});
   da.addEventListener('ended',function(){anota(true);},true);
@@ -3824,7 +3809,6 @@ var SIGUE=(function(){
   function vozPunto(cont,seg){
     var g=vozDe(cont),i=g?g.s:0;if(!g)return{s:0,at:0};
     var n=cont.parentNode.querySelector('.voz-nota');if(n)n.remove();
-    supRetomo=true;
     if(!seg[i]||seg[i].text.slice(0,30)!==g.h)i=seg.findIndex(function(q){return q.text.slice(0,30)===g.h;}); /* el texto cambió */
     return i<0?{s:0,at:0}:{s:i,at:g.at<seg[i].text.length?g.at:0};
   }
@@ -3866,7 +3850,7 @@ var SIGUE=(function(){
       else{
         var n=libEl('div','sig-nota'),b=libEl('button','','Seguir donde ibas');b.type='button';n.style.margin='-1.1rem 0 1rem';
         n.appendChild(libEl('span','','Ibas en el '+Math.round(g.f*100)+' %'));n.appendChild(b);
-        b.onclick=function(){supRetomo=true;salta(g.i);n.remove();};cont.parentNode.insertBefore(n,cont);
+        b.onclick=function(){salta(g.i);n.remove();};cont.parentNode.insertBefore(n,cont);
       }
     }
     function fin(){
@@ -3920,7 +3904,6 @@ var SIGUE=(function(){
     return o.sort(function(p,q){return q.ts-p.ts;}).slice(0,3);
   }
   function abre(x){
-    supRetomo=true;
     supTrack('sigue',{tipo:x.z==='a'?'podcast':x.z==='o'?'voz':'lectura',que:x.c.title.slice(0,90)});
     if(x.z==='o'){
       if(window.speechSynthesis)try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;window.speechSynthesis.speak(u);}catch(e){} /* el iPhone pide que la voz nazca del toque */
@@ -4669,68 +4652,6 @@ function libroRuta(feliz,px,cierra){
   if(LIB.length){RUTA.pinta();if(new URLSearchParams(location.search).get('ruta'))libRoute();}
 })();
 
-var IDEAS=[
- ['Empieza tan pequeño que dé risa','Leer una página. Hacer dos flexiones. Lo difícil casi nunca es hacerlo, es arrancar. Por eso el primer paso debería tomar dos minutos o menos.','escoge una sola cosa y recórtala hasta que quepa en dos minutos.'],
- ['Ponle hora y lugar','«Voy a leer más» se olvida. «Leo a las 9, en la cama» ya es un plan. Cuando llega el momento, no tienes que decidir nada.','escribe qué, a qué hora y dónde.'],
- ['Pégalo a algo que ya haces','Ya tienes costumbres que no fallan. Úsalas de gancho: después del tinto, leo una página.','completa la frase: después de…, voy a…'],
- ['Déjalo donde lo veas','Lo que está a la vista se usa. Lo que está en un cajón, se olvida.','deja el libro encima de la almohada.'],
- ['Esconde lo que te distrae','Resistir cansa. Es más fácil no tener la tentación al frente.','deja el celular en otro cuarto mientras lees.'],
- ['Piensa en quién quieres ser','No se trata de leer un libro, sino de volverte alguien que lee. Cuando te ves así, abrir el libro es lo normal.','di «yo leo», aunque sea una página.'],
- ['Júntalo con algo que te guste','Lo que se disfruta se repite. Si escuchas el podcast mientras caminas, son dos por uno.','escoge con qué gusto lo vas a juntar.'],
- ['Déjate listo lo de mañana','Mañana vas a llegar cansado. Si todo está a la mano, arrancar cuesta menos.','prepara esta noche lo que vas a necesitar.'],
- ['Lleva la cuenta','Marcar el día cumplido es un premio pequeño, y después da pesar romper la fila.','pon una equis en el calendario.'],
- ['No faltes dos veces seguidas','Faltar un día es un accidente. Faltar dos ya es el comienzo de otra costumbre.','si ayer no pudiste, haz la versión de dos minutos.'],
- ['Júntate con quien ya lo hace','Uno termina haciendo lo que es normal en su grupo.','cuéntale a alguien qué estás leyendo.'],
- ['Mira el camino, no solo la meta','El que gana y el que pierde tenían la misma meta. Lo que cambia es lo que hacen todos los días.','pregúntate qué vas a repetir, no a dónde quieres llegar.'],
- ['Todo hábito tiene cuatro momentos','Vibra el celular, quieres saber quién es, lo miras y se te quita la duda: señal, deseo, acción y premio. Así se aprende un hábito, bueno o malo.','piensa en uno tuyo y busca qué lo dispara.'],
- ['Si no te funciona, revisa cuatro cosas','¿Se ve? ¿Provoca? ¿Es fácil? ¿Te deja algo bueno hoy? Casi nunca es falta de carácter: está fallando una de esas cuatro.','busca cuál le falta al tuyo.'],
- ['Para dejar uno malo, dale la vuelta','Que no se vea, que no provoque, que cueste trabajo y que no traiga premio.','ponle un estorbo a uno que quieras soltar.'],
- ['No tienes que ganar todos los días','Cada vez que cumples es un voto por la persona que quieres ser. Para ganar no necesitas todos los votos, solo la mayoría.','cuenta cuántos votos llevas esta semana.'],
- ['Cambia el lugar, no el carácter','En la cafetería de un hospital de Boston pusieron agua junto a las cajas y en las neveras. Nadie pidió nada, y se vendió menos gaseosa y más agua.','mueve una cosa de sitio para que te ayude.'],
- ['Que el premio llegue hoy','Los malos hábitos pagan de una y cobran después. Los buenos, al revés. Por eso conviene darse un gusto pequeño al terminar.','escoge un premio que no dañe lo que ya lograste.'],
- ['Todavía no se nota, y es normal','Un hielo no cambia mientras el cuarto se calienta grado por grado. Llega a cero y se derrite. No fue el último grado, fueron todos.','sigue, aunque no veas nada.'],
- ['Primero, ponte los tenis','«Salir a trotar» empieza por ponerse los tenis. Primero se vuelve costumbre presentarse. Mejorar viene después.','haz solo el primer movimiento.'],
- ['Hoy es 21, y no pasó nada mágico','Lo de los 21 días no es una regla. En un estudio con 96 personas, a la del medio le tomó 66 días que el hábito saliera solo. A otra le bastaron 18.','si todavía te cuesta, tranquilo: vas bien.'],
- ['Mira tu día sin regañarte','Antes de cambiar algo, conviene ver qué haces en automático desde que te levantas.','haz la lista y ponle a cada cosa un más, un menos o un igual.'],
- ['Uno a la vez','Querer cambiarlo todo junto cansa rápido. Uno que dure vale más que cinco que no.','si arrancaste con varios, quédate con uno.'],
- ['Ten una frase para los días de afán','«Soy de los que revisan antes de enviar». Una frase así decide por ti cuando no hay tiempo de pensar.','escribe la tuya.'],
- ['Cambia lo grande por tres minutos','«Este año organizo la oficina» depende de un buen fin de semana. «Antes de irme dejo el escritorio limpio» depende de tres minutos.','parte una meta grande hasta que quepa en tres minutos.'],
- ['Llegar no es el final','Mucha gente entrena para una carrera, la corre y no vuelve a trotar. La meta se acaba, la costumbre no.','piensa qué vas a hacer el día después de lograrlo.'],
- ['El 1 % es una imagen, no una cuenta','El libro dice que mejorar 1 % diario te deja 37 veces mejor en un año. La cuenta da, pero nadie mejora así. Lo que sí pasa es que lo pequeño se suma.','busca avanzar un poquito, no una cifra.'],
- ['Súbele un poco','Si los dos minutos ya te salen solos, pásate a diez. Si no, quédate ahí, que también cuenta.','súbele o déjalo igual, pero hazlo.'],
- ['No todo se arregla con hábitos','Si el problema es un horario imposible o una deuda, no es falta de ganas. Ahí toca cambiar la situación o pedir ayuda.','pregúntate qué no depende solo de ti.'],
- ['Revisa cómo te fue','Tres preguntas bastan: qué salió bien, qué no y qué vas a cambiar en febrero.','respóndelas en una hoja.'],
- ['Terminaste enero conmigo','Si te quedó una sola costumbre, aunque sea de dos minutos, ya valió la pena. Mañana se despierta el libro de febrero: Enfócate.','escoge qué te llevas para el resto del año.']];
-/* ---------- Idea del día ----------
-   Una línea debajo del buscador con una idea de Hábitos atómicos por día. Se quita sola el 1 de febrero.
-   ?idea=5 abre esa idea: así llega quien la recibe compartida. */
-(function(){
-  var caja=document.getElementById('idea'),d=new Date(),DIA=d.getDate(),n=DIA,abierta=false,ps=new URLSearchParams(location.search),v=+ps.get('idea');
-  if(ps.has('idea')){ps.delete('idea');var s=ps.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}
-  if(!caja||d.getFullYear()!==2027||d.getMonth()!==0)return;
-  if(v>=1&&v<=DIA&&v%1===0){n=v;abierta=true;}
-  function boton(t,c,f){var b=libEl('button','btn '+c,t);b.type='button';b.onclick=f;return b;}
-  function comparte(){
-    var I=IDEAS[n-1],u='https://camiloplata.github.io/mindstack/?idea='+n,t=I[0]+'.\n'+I[1]+'\n\nEs la idea '+n+' de 31, del libro Hábitos atómicos:';
-    supTrack('idea',{paso:'compartir',dia:n});
-    function copia(){return navigator.clipboard.writeText(t+'\n'+u).then(function(){showToast('Mensaje copiado');},function(){showToast('No se pudo copiar');});}
-    if(matchMedia('(pointer:coarse)').matches&&navigator.share)navigator.share({title:'MindStack',text:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')copia();});
-    else copia();
-  }
-  function pinta(foco){
-    var I=IDEAS[n-1],l=libEl('button','idea-l'),s=libEl('span');caja.innerHTML='';
-    s.appendChild(libEl('b','',n===DIA?'Idea de hoy:':'Idea del día '+n+':'));s.appendChild(document.createTextNode(' '+I[0]));
-    l.type='button';l.appendChild(s);l.appendChild(libEl('i','',abierta?'Cerrar':'Ver'));l.setAttribute('aria-expanded',abierta);
-    l.onclick=function(){abierta=!abierta;if(abierta)supTrack('idea',{paso:'abrir',dia:n});else n=DIA;pinta(true);};
-    caja.appendChild(l);if(foco)l.focus({preventScroll:true});
-    if(!abierta)return;
-    var a=libEl('div','idea-a'),p=libEl('p'),b=libEl('div','idea-b');
-    a.appendChild(libEl('p','',I[1]));p.appendChild(libEl('b','','Hoy:'));p.appendChild(document.createTextNode(' '+I[2]));a.appendChild(p);
-    b.appendChild(boton('Abrir el libro','btn-primary',function(){var x=LIB.find(function(x){return norm(x.title)===norm(RUTA.l[0][0]);});if(!x){showToast('Dame un segundo, ya lo traigo');return;}supTrack('idea',{paso:'libro',dia:n});openBook(x);}));
-    b.appendChild(boton('Compartir','idea-c',comparte));a.appendChild(b);caja.appendChild(a);
-  }
-  pinta();
-})();
 </script>
 <div class="platzi-overlay" id="platziOverlay">
   <div class="platzi-modal">
