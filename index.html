@@ -6,17 +6,16 @@
 <meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <title>MindStack — Lo que aprendo, organizado para que a ti también te sirva</title>
 <meta name="description" content="Resúmenes de cursos de tecnología, IA y productividad. Escucha el podcast, lee el resumen y comparte lo que aprendiste.">
-<!-- Temporada: el 2 de enero de 2027, volver a og-image.jpg y a los textos de <title> y description -->
-<meta property="og:title" content="MindStack: este regalo no se devuelve">
-<meta property="og:description" content="45 cursos y 158 libros para leer o escuchar. Gratis y sin registro.">
-<meta property="og:image" content="https://camiloplata.github.io/mindstack/og-navidad.jpg">
+<meta property="og:title" content="MindStack — Lo que aprendo, organizado para que a ti también te sirva">
+<meta property="og:description" content="Resúmenes de cursos de tecnología, IA y productividad. Escucha el podcast, lee el resumen y comparte lo que aprendiste.">
+<meta property="og:image" content="https://camiloplata.github.io/mindstack/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Un bombillo navideño feliz sale de un regalo del que vuelan libros y cursos">
+<meta property="og:image:alt" content="MindStack: resúmenes de cursos y libros para leer o escuchar">
 <meta property="og:url" content="https://camiloplata.github.io/mindstack/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://camiloplata.github.io/mindstack/og-navidad.jpg">
+<meta name="twitter:image" content="https://camiloplata.github.io/mindstack/og-image.jpg">
 <link rel="icon" type="image/png" href="logo-192.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDRZRLKV88"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LDRZRLKV88');</script>
@@ -2954,7 +2953,7 @@ function supCopy(){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(APOYO.llave).then(ok,manual);else manual();
 }
 /* Tarjeta de temporada para compartir la página. Después de "hasta" se comparte solo el texto con el enlace. */
-var FIESTA={img:'mindstack-navidad.jpg',hasta:new Date(2027,0,3),texto:'Este año no regalo medias. Regalo 45 cursos y 158 libros para leer o escuchar, gratis y sin registro:',file:null};
+var FIESTA={img:'mindstack-navidad.jpg',hasta:new Date('2027-01-01T20:00:00-05:00'),texto:'Este año no regalo medias. Regalo 45 cursos y 158 libros para leer o escuchar, gratis y sin registro:',file:null};
 function fiestaOn(){return FIESTA.img&&Date.now()<FIESTA.hasta;}
 function fiestaFile(){
   if(!fiestaOn())return Promise.resolve(null);
